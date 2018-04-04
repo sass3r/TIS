@@ -10,7 +10,20 @@
 | and give it the controller to call when that URI is requested.
 |
 */
+use App\Area;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::get('areas',function(){
+    $areas = Area::whereNull('subarea_id')->get();
+    dd($areas);
+
+});
+
+Route::get('subareas',function(){
+    $subareas = Area::whereNotNull('subarea_id')->get();
+    dd($subareas);
+
 });
