@@ -26,7 +26,7 @@ class ControllerArea extends Controller
      */
     public function create(Request $request)
     {
-        \Excel::load($request->excel,function($reader){
+        Excel::load($request->excel,function($reader){
             $excel = $reader->get();
 
             $reader->each(function($show){
