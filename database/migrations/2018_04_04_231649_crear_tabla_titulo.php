@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CrearTablaTitulo extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('Titulo', function (Blueprint $table){
+            $table->increments('id');
+            $table->integer('profesional_id');
+            $table->foreign('profesional_id')->references('id')->on('Profesional');
+            $table->string('profesion')->nullable();
+            $table->enum('grado_academico',['Lic.','Ing.','Msc.','Msc. Lic.','Msc. Ing.','PhD.']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::drop('Titulo');
+    }
+}
