@@ -22,11 +22,10 @@ Route::get('areas',function(){
 
 });
 
-Route::post('/import-excel', 'ControllerArea@create');
+Route::post('/import-excel', 'ControllerArea@importarCSV');
 
 Route::get('subareas',function(){
     $subareas = Area::whereNotNull('subarea_id')->get();
     dd($subareas);
 
 });
-  
