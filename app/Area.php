@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Area extends Model
 {
     protected $table = 'Area';
+    protected $primaryKey = 'codigo';
+
+    public function insertar(){
+
+    }
 }

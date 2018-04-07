@@ -14,10 +14,13 @@ class CrearTablaArea extends Migration
     {
         Schema::create('Area', function (Blueprint $table){
             $table->increments('id');
+            $table->integer('codigo')->unique();
             $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->integer('subarea_id')->nullable();
             $table->foreign('subarea_id')->references('id')->on('Area');
+            $table->timestamp('updated_at');
+            $table->timestamp('created_at');
         });
     }
 

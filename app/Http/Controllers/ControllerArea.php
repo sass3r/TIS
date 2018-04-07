@@ -12,38 +12,33 @@ use App\Area;
 
 class ControllerArea extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
         //
     }
     public function create(Request $request)
     {
-
+      //
     }
 
     public function importarCSV(Request $request)
     {
         \Excel::load($request->excel,function($reader){
             $excel = $reader->get();
-            dd($excel);/*
-            $reader->each(function($row){
+            $excelArea = $excel['3'];
+            foreach($excelArea as $row) {
                 $area = new Area;
-                $area->nombre = $row->nombre;
-                $area->descripcion = $row->descripcion;
-                if($row->subarea_id != null){
-                    $area->subarea_id = $row->subarea_id;
-                    dd($row->nombre,$row->descripcion);
-                }
+                $area->codigo = $row->codigo;
+                $area->nombre =$row->nombre;
+                $area->descripcion =$row->descripcion;
+                $area->subarea_id =$row->codigo_subarea;
                 $area->save();
-            });*/
+            }
+            dd($area);
         });
       return "importacion terminada";
     }
+
     public function store(Request $request)
     {
         //
@@ -55,7 +50,7 @@ class ControllerArea extends Controller
 
     public function edit($id)
     {
-
+        //
     }
 
     public function update(Request $request, $id)
