@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
 
         // $this->call('UserTableSeeder');
         $this->call('AreaSeeder');
+        $this->call('ProfesionalSeeder');
+        $this->call('TituloSeeder');
 
         Model::reguard();
     }

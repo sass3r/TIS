@@ -11,6 +11,8 @@
 |
 */
 use App\Area;
+use App\Profesional;
+use App\Titulo;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,4 +30,48 @@ Route::get('subareas',function(){
     $subareas = Area::whereNotNull('subarea_id')->get();
     dd($subareas);
 
+});
+
+Route::get('profesional_titulo',function(){
+    $titulos = Titulo::all();
+    $profesionales = Profesional::all();
+    $profesional_titulo = Array();
+    foreach($profesionales as $profesional){
+        $id_prof = $profesional['id'];
+        foreach($titulos as $titulo){
+            $prof_id = $titulo['profesional_id'];
+            if($id_prof == $prof_id){
+                array_push($profesional_titulo,array(
+                    'profesional' => $profesional,
+                    'titulo' => $titulo
+                ));
+            }
+        }
+    }
+    dd($profesional_titulo);
+});
+
+Route::get('profesionales',function(){
+    $profesionales = Profesional::all();
+    dd($profesionales);
+});
+
+Route::get('profesional/{id}',function($id){
+    $profesional = Profesional::find($id);
+    dd($profesional);
+});
+
+Route::get('titulos',function(){
+    $titulos = Titulo::all();
+    dd($titulos);
+});
+
+Route::get('titulo/{id}',function($id){
+    $titulo = Titulo::find($id);
+    dd($titulo);
+});
+
+Route::get('profesionalTieneTitulo/{id}',function($id){
+    $profesional = Profesional::find($id)->titulos();
+    dd($profesional);
 });
