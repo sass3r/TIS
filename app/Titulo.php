@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Titulo extends Model
 {
-    protected $table = 'Titulo';
+    protected $table = 'titulos';
+    protected $primaryKey = 'id';
 
     public function profesional(){
         return $this->belongsTo('App\Profesional');
