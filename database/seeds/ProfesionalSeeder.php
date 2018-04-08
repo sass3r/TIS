@@ -13,7 +13,7 @@ class ProfesionalSeeder extends Seeder
     public function run()
     {
         $faker = Faker::create();
-        DB::table('Profesional')->insert(array(
+        DB::table('profesionales')->insert(array(
             'nombre' => 'Pablo Ramon',
             'apellido_paterno' => 'Azero',
             'apellido_materno' => 'Azero',
@@ -25,7 +25,7 @@ class ProfesionalSeeder extends Seeder
             'docente' => True,
             'estado' => 'Habilitado'
         ));
-        DB::table('Profesional')->insert(array(
+        DB::table('profesionales')->insert(array(
             'nombre' => 'Vladimir',
             'apellido_paterno' => 'Costas',
             'apellido_materno' => 'Costas',
@@ -37,7 +37,7 @@ class ProfesionalSeeder extends Seeder
             'docente' => True,
             'estado' => 'Habilitado'
         ));
-        DB::table('Profesional')->insert(array(
+        DB::table('profesionales')->insert(array(
             'nombre' => 'Corina Justina',
             'apellido_paterno' => 'Flores',
             'apellido_materno' => 'Flores',
