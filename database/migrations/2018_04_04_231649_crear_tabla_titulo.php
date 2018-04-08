@@ -12,10 +12,10 @@ class CrearTablaTitulo extends Migration
      */
     public function up()
     {
-        Schema::create('Titulo', function (Blueprint $table){
+        Schema::create('titulos', function (Blueprint $table){
             $table->increments('id');
             $table->integer('profesional_id');
-            $table->foreign('profesional_id')->references('id')->on('Profesional');
+            $table->foreign('profesional_id')->references('id')->on('profesionales');
             $table->string('profesion')->nullable();
             $table->enum('grado_academico',['Lic.','Ing.','Msc.','Msc. Lic.','Msc. Ing.','PhD.']);
             $table->timestamp('updated_at');
@@ -30,6 +30,6 @@ class CrearTablaTitulo extends Migration
      */
     public function down()
     {
-        Schema::drop('Titulo');
+        Schema::drop('titulos');
     }
 }

@@ -12,7 +12,7 @@ class CrearTablaProfesional extends Migration
      */
     public function up()
     {
-        Schema::create('Profesional', function (Blueprint $table){
+        Schema::create('profesionales', function (Blueprint $table){
             $table->increments('id');
             $table->string('codigo_sis')->nullable();
             $table->string('ci')->nullable();
@@ -39,6 +39,6 @@ class CrearTablaProfesional extends Migration
      */
     public function down()
     {
-        Schema::drop('Profesional');
+        Schema::drop('profesionales');
     }
 }

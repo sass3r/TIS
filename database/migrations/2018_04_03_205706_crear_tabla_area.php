@@ -12,15 +12,15 @@ class CrearTablaArea extends Migration
      */
     public function up()
     {
-        Schema::create('Area', function (Blueprint $table){
+        Schema::create('areas', function (Blueprint $table){
             $table->increments('id');
-            $table->integer('codigo')->unique();
+            //$table->integer('codigo')->nullable();
             $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->integer('subarea_id')->nullable();
-            $table->foreign('subarea_id')->references('id')->on('Area');
-            $table->timestamp('updated_at');
-            $table->timestamp('created_at');
+            $table->foreign('subarea_id')->references('id')->on('areas');
+            $table->timestamp('updated_at')->nullable();
+            $table->timestamp('created_at')->nullable();
         });
     }
 
@@ -31,6 +31,6 @@ class CrearTablaArea extends Migration
      */
     public function down()
     {
-        Schema::drop('Area');
+        Schema::drop('areas');
     }
 }
