@@ -24,8 +24,11 @@ Route::get('areas',function(){
 
 });
 
-Route::post('/import-excel', 'ControllerArea@importarCSV');
+//Route::post('/import-excel', 'ControllerArea@importarCSV');
+Route::post('/import-profesional', 'ControllerProfesional@importarCSV');
+//Route::post('/import-excel', 'ControllerCocente@importarCSV');
 
+/*
 Route::get('subareas',function(){
     $subareas = Area::whereNotNull('subarea_id')->get();
     dd($subareas);
@@ -75,3 +78,4 @@ Route::get('profesionalTieneTitulo/{id}',function($id){
     $profesional = Profesional::find($id)->titulos();
     dd($profesional);
 });
+*/

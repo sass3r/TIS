@@ -18,6 +18,8 @@ class CrearTablaTitulo extends Migration
             $table->foreign('profesional_id')->references('id')->on('Profesional');
             $table->string('profesion')->nullable();
             $table->enum('grado_academico',['Lic.','Ing.','Msc.','Msc. Lic.','Msc. Ing.','PhD.']);
+            $table->timestamp('updated_at');
+            $table->timestamp('created_at');
         });
     }
 

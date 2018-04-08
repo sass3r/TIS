@@ -27,6 +27,8 @@ class CrearTablaProfesional extends Migration
             $table->string('fotografia')->nullable();
             $table->boolean('docente');
             $table->enum('estado',['Habilitado','Deshabilitado']);
+            $table->timestamp('updated_at');
+            $table->timestamp('created_at');
         });
     }
 
