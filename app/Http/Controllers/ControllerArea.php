@@ -60,17 +60,21 @@ class ControllerArea extends Controller
                 }
                 $area->save();
             }
+
+            Log::info("relacionando subareas pendientes");
+            foreach($pendientes as $pendiente){
+              $area_id = $pendiente['id'];
+              $subarea_id = intval($pendiente['subarea_id']);
+              $area = Area::find($area_id);
+              Log::info("Actualizando " . $area->nombre . " id " . $area->id);
+              Log::info("Relacionando subarea_id " . $subarea_id  );
+              $area->update([
+                  'subarea_id' => $subarea_id
+              ]);
+            }
+            Log::info("importacion terminada");
             dd($pendientes);
         });
-        Log::info("relacionando subareas pendientes");
-        foreach($pendientes as $pendiente){
-          $area_id = $pendiente->id;
-          $subarea_id = $pendiente->subarea_id;
-          $area = Area::find($area_id);
-          $area->subarea_id = $subarea_id;
-          $area->save();
-        }
-        Log::info("importacion terminada");
     }
 
     public function store(Request $request)
