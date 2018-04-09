@@ -12,4 +12,8 @@ class Profesional extends Model
     public function titulos(){
         return $this->hasMany('App\Titulo');
     }
+
+    public function asignaAreas(){
+      return $this->hasMany('App\AsignaArea');
+    }
 }
