@@ -11,8 +11,8 @@ class Area extends Model
     protected $fillable = ['nombre','descripcion','subarea_id'];
     protected $primaryKey = 'id';
 
-    public function insertar(){
-
+    public function proyecto(){
+        return $this->hasMeny('App\Perfil_proyecto');
     }
 
     public function nextval(){
