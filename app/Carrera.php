@@ -4,12 +4,12 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Objetivo_especifico extends Model
+class Carrera extends Model
 {
-    protected $table = 'objetivos_especificos';
+    protected $table = 'carreras';
     protected $primaryKey = 'id';
 
     public function proyectos(){
-        return $this->belongsTo('Perfil_proyecto');
+      return $this->hasMany('App\PerfilProyecto');
     }
 }

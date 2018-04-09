@@ -4,9 +4,9 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Perfil_proyecto extends Model
+class PerfilProyecto extends Model
 {
-    protected  $table = 'proyectos';
+    protected $table = 'proyectos';
     protected $primaryKey = 'id';
 
     public function modalidad(){
@@ -18,11 +18,11 @@ class Perfil_proyecto extends Model
     public function area(){
         return $this->belongsTo('App\Area');
     }
-    public function estudiante(){
-        return $this->hasMeny('App\Estudiante');
+    public function estudiantes(){
+        return $this->hasMany('App\Estudiante');
     }
-    public function objetivos_esp(){
-        return $this->hasMeny('App\Objetivo_especifico');
+    public function objetivos_especificos(){
+        return $this->hasMany('App\ObjetivoEspecifico');
     }
 
 }
