@@ -73,8 +73,8 @@ class ControllerArea extends Controller
               ]);
             }
             Log::info("importacion terminada");
-            dd($pendientes);
         });
+        return "importacion terminada";
     }
 
     public function store(Request $request)

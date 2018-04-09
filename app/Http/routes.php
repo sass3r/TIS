@@ -15,7 +15,12 @@ use App\Profesional;
 use App\Titulo;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('migraciones');
+});
+
+Route::get('migraciones', function (){
+    return view('migraciones');
+
 });
 
 Route::get('areas',function(){
@@ -24,9 +29,8 @@ Route::get('areas',function(){
 
 });
 
-//Route::post('/import-excel', 'ControllerArea@importarCSV');
+Route::post('/import-area', 'ControllerArea@importarCSV');
 Route::post('/import-profesional', 'ControllerProfesional@importarCSV');
-//Route::post('/import-excel', 'ControllerCocente@importarCSV');
 
 /*
 Route::get('subareas',function(){
