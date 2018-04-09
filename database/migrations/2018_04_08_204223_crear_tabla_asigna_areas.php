@@ -18,8 +18,8 @@ class CrearTablaAsignaAreas extends Migration
             $table->foreign('profesional_id')->references('id')->on('profesionales');
             $table->integer('area_id');
             $table->foreign('area_id')->references('id')->on('areas');
-            $table->timestamps('created_at');
-            $table->timestamps('updated_at');
+            $table->timestamp('created_at');
+            $table->timestamp('updated_at');
         });
     }
 

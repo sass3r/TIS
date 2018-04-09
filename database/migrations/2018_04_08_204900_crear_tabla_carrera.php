@@ -12,6 +12,8 @@ class CrearTablaCarrera extends Migration
         $table->increments('id');
         $table->integer('codigo_carrea');
         $table->string('nombre');
+        $table->timestamp('created_at');
+        $table->timestamp('updated_at');
       });
     }
 

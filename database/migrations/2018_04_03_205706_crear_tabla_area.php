@@ -14,7 +14,6 @@ class CrearTablaArea extends Migration
     {
         Schema::create('areas', function (Blueprint $table){
             $table->increments('id');
-            //$table->integer('codigo')->nullable();
             $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->integer('subarea_id')->nullable();

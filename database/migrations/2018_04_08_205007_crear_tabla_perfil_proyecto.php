@@ -3,7 +3,7 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CrearTablaPerfilproyecto extends Migration
+class CrearTablaPerfilProyecto extends Migration
 {
     public function up()
     {
@@ -12,7 +12,8 @@ class CrearTablaPerfilproyecto extends Migration
           $table->string('titulo');
           $table->string('objetivo_general');
           $table->string('descripcion');
-          $table->date('fecha');
+          $table->date('fecha_inicio');
+          $table->integer('periodo');
           
           $table->integer('area_id');
           $table->foreign('area_id')->references('id')->on('areas');

@@ -21,7 +21,6 @@ class CrearTablaEstudiante extends Migration
             $table->string('email')->nullable();
             $table->string('fotografia')->nullable();
             //$table->string('carrera')->nullable();
-            $table->boolean('docente');
             $table->integer('proyecto_id');
             $table->foreign('proyecto_id')->references('id')->on('proyectos');
             $table->timestamp('updated_at');

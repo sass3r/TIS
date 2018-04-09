@@ -17,10 +17,10 @@ class CrearTablaAsignaTutores extends Migration
             $table->integer('profesional_id');
             $table->foreign('profesional_id')->references('id')->on('profesionales');
             $table->integer('proyecto_id');
-            $table->foreign('proyecto_id')->references('id')->on('perfil_proyectos');
+            $table->foreign('proyecto_id')->references('id')->on('proyectos');
             $table->boolean('tutor');
-            $table->timestamps('created_at');
-            $table->timestamps('updated_at');
+            $table->timestamp('created_at');
+            $table->timestamp('updated_at');
         });
     }
 
