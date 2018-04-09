@@ -12,7 +12,7 @@ use App\Http\Controllers\Controller;
 use App\PerfilProyecto;
 
 
-class ControllerProyectofinal extends Controller
+class ControllerProyectoFinal extends Controller
 {
     public function index()
     {
