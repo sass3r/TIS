@@ -15,6 +15,10 @@ class Area extends Model
         return $this->hasMany('App\PerfilProyecto');
     }
 
+    public function asignaAreas(){
+      return $this->hasMany('App\AsignaArea');
+    }
+
     public function nextval(){
       $query = "SELECT nextval('areas_id_seq')";
       $next_id = DB::select($query);
