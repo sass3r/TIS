@@ -25,19 +25,24 @@ Route::get('migraciones', function (){
 Route::get('proyecto-informatica', function () {
     return view('welcome');
 });
+Route::get('profesionales/asignar-area', function () {
+    return view('asignacionAreaProfesional');
+});
+
+Route::get('areas/search/{param}','ControllerArea@search');
+Route::get('profesionales/search/{param}','ControllerProfesional@search');
+Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
+Route::post('import-area', 'ControllerArea@importarCSV');
+Route::post('import-profesional', 'ControllerProfesional@importarCSV');
+Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarCSV');
+Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarCSV');
+/*
 Route::get('areas',function(){
     $areas = Area::whereNull('subarea_id')->get();
     dd($areas);
 
 });
 
-Route::get('areas/search/{param}','ControllerArea@search');
-Route::get('profesionales/search/{param}','ControllerProfesional@search');
-Route::post('/import-area', 'ControllerArea@importarCSV');
-Route::post('/import-profesional', 'ControllerProfesional@importarCSV');
-Route::post('/proyecto-informatica', 'ControllerProyectoFinal@importarCSV');
-Route::post('/proyecto-sistemas', 'ControllerProyectoFinal@importarCSV');
-/*
 Route::get('subareas',function(){
     $subareas = Area::whereNotNull('subarea_id')->get();
     dd($subareas);
