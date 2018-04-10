@@ -15,8 +15,16 @@ class ControllerArea extends Controller
 {
     public function index()
     {
-        //
+        $area = Arrea::all();
+        return $area;
     }
+
+    public function buscar($area){
+      $busar= Area->where('nombre',$area)
+                  ->get();
+      return $buscar;
+    } 
+
     public function create(Request $request)
     {
       //

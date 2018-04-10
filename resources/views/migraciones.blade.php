@@ -1,14 +1,14 @@
 @extends('app')
 @section('content')
-            <div class="row"> 
+            <div class="row">
               <div class="col s6 offset-s3">
               <br>
               <div class="card">
                 <div class="card-content">
-                  <div class="container"> 
+                  <div class="container">
                     <br><br>
                     <h4>Migrar registros</h4>
-                    <form class="form-excel"  method="post" action="{{ url('import/area') }}" enctype="multipart/form-data">
+                    <form class="form-excel"  method="post" action="{{ url('proyecto-informatica') }}" enctype="multipart/form-data">
 
                       {{csrf_field()}}
 
@@ -20,10 +20,12 @@
                           <ul id="dropdown2" class="dropdown-content">
                             <li><a class="import-area" href="#!">Areas</a></li>
                             <li><a class="import-profesional" href="#!">Profesionales</a></li>
+                            <li><a class="proyecto-informatica" href="#!">ProyectoInformatica</a></li>
+                            <li><a class="proyecto-sistemas" href="#!">ProyectoSistemas</a></li>
                           </ul>
                         </div>
                       </div>
-                      
+
                       <div class="row">
                         <div class="input-field col s12">
                           <input id="excelFile" name="excel" type="file" class="validate"/>
@@ -48,7 +50,7 @@
                 </div>
               </div>
             </div>
-          </div> 
+          </div>
         </div>
-        
+
 @stop

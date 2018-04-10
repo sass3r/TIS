@@ -21,7 +21,6 @@ class ControllerProfesional extends Controller
         \Excel::load($request->excel,function($reader){
             $excel = $reader->get();
             $excelProfesional = $excel['2'];
-            // dd($excelProfesional);
             foreach ($excelProfesional as $row) {
                 $profesional = new Profesional;
                 $titulo = new Titulo;
