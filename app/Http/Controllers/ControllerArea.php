@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -15,19 +16,56 @@ class ControllerArea extends Controller
 {
     public function index()
     {
-        $area = Arrea::all();
-        return $area;
+        $areas = Area::all();
+        return Response::json($areas,200);
     }
 
     public function buscar($area){
-      $busar= Area->where('nombre',$area)
+      $buscar= Area->where('nombre',$area)
                   ->get();
-      return $buscar;
-    } 
+      return Response::json($buscar,200);
+    }
 
     public function create(Request $request)
     {
       //
+    }
+
+    public function store(Request $request)
+    {
+        //
+    }
+    public function show($id)
+    {
+        //
+    }
+
+    public function edit($id)
+    {
+        //
+    }
+
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    public function destroy($id)
+    {
+        //
+    }
+
+    public function search($termino)
+    {
+        $termino = $this->normaliza($termino);
+        Log::info("Busqueda " . $termino);
+        $keywords = [$termino.'%','%'.$termino.'%','%'.$termino];
+        $areas = Area::where(function($query) use ($keywords) {
+            foreach($keywords as $keyword){
+                $query->orWhere('index','like',$keyword);
+            }
+        })->paginate(10);
+        return Response::json($areas,200);
     }
 
     public function importarCSV(Request $request)
@@ -47,7 +85,11 @@ class ControllerArea extends Controller
                   $id_actual = $area->setval($codigo_area);
                   Log::info("setval " . $id_actual);
                 }
-                $area->nombre =$row->nombre;
+                $nombre = $row->nombre;
+                $nombre_normal = $this->normaliza($nombre);
+                Log::info("nombre_normal: " . $nombre_normal);
+                $area->nombre = $nombre;
+                $area->index = $nombre_normal;
                 $descripcion = $row->descripcion;
                 if($descripcion != null){
                   $area->descripcion = $descripcion;
@@ -85,27 +127,12 @@ class ControllerArea extends Controller
         return "importacion terminada";
     }
 
-    public function store(Request $request)
-    {
-        //
-    }
-    public function show($id)
-    {
-        //
-    }
-
-    public function edit($id)
-    {
-        //
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
+    public function normaliza($cadena){
+        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
+        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
+        $cadena = utf8_decode($cadena);
+        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
+        $cadena = strtolower($cadena);
+        return utf8_encode($cadena);
     }
 }
