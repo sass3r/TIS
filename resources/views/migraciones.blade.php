@@ -20,8 +20,8 @@
                           <ul id="dropdown2" class="dropdown-content">
                             <li><a class="import-area" href="#!">Areas</a></li>
                             <li><a class="import-profesional" href="#!">Profesionales</a></li>
-                            <li><a class="proyecto-informatica" href="#!">ProyectoInformatica</a></li>
-                            <li><a class="proyecto-sistemas" href="#!">ProyectoSistemas</a></li>
+                            <li><a class="proyecto-informatica" href="#!">Proyectos Informatica</a></li>
+                            <li><a class="proyecto-sistemas" href="#!">Proyectos Sistemas</a></li>
                           </ul>
                         </div>
                       </div>
@@ -45,8 +45,7 @@
                       <br>
 
                     </form>
-
-                  </div><!--End Container-->
+                  </div>
                 </div>
               </div>
             </div>
