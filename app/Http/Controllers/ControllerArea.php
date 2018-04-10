@@ -21,7 +21,7 @@ class ControllerArea extends Controller
     }
 
     public function buscar($area){
-      $buscar= Area->where('nombre',$area)
+      $buscar= Area::where('nombre',$area)
                   ->get();
       return Response::json($buscar,200);
     }
