@@ -34,7 +34,7 @@ Route::get('profesionales/search/{param}','ControllerProfesional@search');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarCSV');
 Route::post('import-profesional', 'ControllerProfesional@importarCSV');
-// Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarCSV');
+Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarCSVinformatica');
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarCSVsistemas');
 /*
 Route::get('areas',function(){

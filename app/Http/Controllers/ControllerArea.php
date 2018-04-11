@@ -93,7 +93,7 @@ class ControllerArea extends Controller
                   $id_actual = $area->setval($codigo_area);
                   Log::info("setval " . $id_actual);
                 }
-                $nombre = $row->nombre;
+                $nombre = trim($row->nombre);
                 $nombre_normal = $this->normaliza($nombre);
                 Log::info("nombre_normal: " . $nombre_normal);
                 $area->nombre = $nombre;

@@ -17,7 +17,7 @@ use App\ObjetivoEspecifico;
 use App\AsignaTutor;
 use App\Profesional;
 use App\Area;
-use log;
+use Log;
 use DB;
 class ControllerProyectoFinal extends Controller
 {
@@ -35,7 +35,7 @@ class ControllerProyectoFinal extends Controller
             foreach ($perfil as $lista) {
                 $asignarTutor = new AsignaTutor;
                 $proyecto = new PerfilProyecto;
-                $proyecto->titulo = $lista->titulo_proyecto_final;
+                $proyecto->titulo = trim($lista->titulo_proyecto_final);
                 $proyecto->objetivo_general = $lista->objetivo_general;
                 // dd($proyecto);
                 $nombre = Carrera::where('nombre',$lista->carrera)->get()->last();
@@ -71,7 +71,8 @@ class ControllerProyectoFinal extends Controller
 
                 if($nombreArea == NULL){
                   $area = new Area;
-                  $area->nombre = $lista->area;
+                  $area->nombre = trim($lista->area);
+                  $area->index = $this->normaliza($lista->area);
                   $area->save();
                   $proyecto->area_id = $area->id;
                   // dd($area->nombre);
@@ -87,6 +88,14 @@ class ControllerProyectoFinal extends Controller
                                                   ->last();
                 if($nombreProfesional == NULL){
                     $profesional = new Profesional();
+                    $nombre = $lista->nombre_tutor;
+                    $apellido_paterno = $lista->apellido_paterno_tutor;
+                    $apellido_materno = $lista->apellido_materno_tutor;
+                    $nombre_normal = $this->normaliza($nombre);
+                    $apellido_paterno_normal = $this->normaliza($apellido_paterno);
+                    $apellido_materno_normal = $this->normaliza($apellido_materno);
+                    $index = $nombre_normal . " " . $apellido_paterno_normal . " " .$apellido_materno_normal;
+                    $profesional->index = $index;
                     $profesional->nombre = $lista->nombre_tutor;
                     $profesional->apellido_paterno = $lista->apellido_paterno_tutor;
                     $profesional->apellido_materno = $lista->apellido_materno_tutor;
@@ -122,25 +131,36 @@ class ControllerProyectoFinal extends Controller
     public function importarCSVinformatica(Request $request)
     {
 
-          \Excel::load($request->excel,function($reader){
+        \Excel::load($request->excel,function($reader){
+              Log::info("Migrando proyectos de informatica");
               $excel = $reader->get();
               $perfil = $excel['0'];
-              // dd($perfil);
+              Log::info("Cantidad de registros a importar " . count($perfil));
+              //dd($perfil);
               foreach ($perfil as $lista) {
+                  Log::info("Migrando proyecto: " .$lista->titulo_proyecto_final);
+                  //fixed!
+                  if($lista->titulo_proyecto_final == NULL){
+                      Log::info("Se encontro una fila nula abortar operacion todos los proyectos fueron migrados");
+                      break;
+                  }
                   $asignarTutor = new AsignaTutor;
                   $proyecto = new PerfilProyecto;
-                  $proyecto->titulo = $lista->titulo_proyecto_final;
+                  $proyecto->titulo = trim($lista->titulo_proyecto_final);
                   $proyecto->objetivo_general = $lista->objetivo_general;
                   // dd($proyecto);
                   $nombre = Carrera::where('nombre',$lista->carrera)->get()->last();
                   if($nombre == NULL){
                     $carrera = new Carrera;
                     $carrera->nombre = $lista->carrera;
+                    Log::info("Carrera no encontrada crear:" .$lista->carrera);
                     $carrera->save();
                     $proyecto->carrera_id = $carrera->id;
+                    Log::info("Carrera creada id: " .$carrera->id);
                     // dd($proyecto->carrera_id);                  // dd($carrera->nombre);
                   }
                   else{
+                      Log::info("Carrera encontrada nombre: " . $nombre->nombre . " id:" . $nombre->id);
                       $proyecto->carrera_id = $nombre->id;
                       // dd($proyecto);
                   }
@@ -165,7 +185,8 @@ class ControllerProyectoFinal extends Controller
 
                   if($nombreArea == NULL){
                     $area = new Area;
-                    $area->nombre = $lista->area;
+                    $area->nombre = trim($lista->area);
+                    $area->index = $this->normaliza($lista->area);
                     $area->save();
                     $proyecto->area_id = $area->id;
                     // dd($area->nombre);
@@ -181,6 +202,14 @@ class ControllerProyectoFinal extends Controller
                                                     ->last();
                   if($nombreProfesional == NULL){
                       $profesional = new Profesional();
+                      $nombre = $lista->nombre_tutor;
+                      $apellido_paterno = $lista->apellido_paterno_tutor;
+                      $apellido_materno = $lista->apellido_materno_tutor;
+                      $nombre_normal = $this->normaliza($nombre);
+                      $apellido_paterno_normal = $this->normaliza($apellido_paterno);
+                      $apellido_materno_normal = $this->normaliza($apellido_materno);
+                      $index = $nombre_normal . " " . $apellido_paterno_normal . " " .$apellido_materno_normal;
+                      $profesional->index = $index;
                       $profesional->nombre = $lista->nombre_tutor;
                       $profesional->apellido_paterno = $lista->apellido_paterno_tutor;
                       $profesional->apellido_materno = $lista->apellido_materno_tutor;
@@ -209,10 +238,19 @@ class ControllerProyectoFinal extends Controller
                   $estudiante->save();
 
               }
-          });
+        });
+        Log::info("importacion de proyectos terminada");
         return "importacion terminada";
       }
 
+    public function normaliza($cadena){
+        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
+        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
+        $cadena = utf8_decode($cadena);
+        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
+        $cadena = strtolower($cadena);
+        return utf8_encode($cadena);
+    }
 
     public function create()
     {
