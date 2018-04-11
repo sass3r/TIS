@@ -30,11 +30,11 @@ class ControllerArea extends Controller
     {
       $nombre = $request->nombre;
       $descripcion = $request->descripcion;
-      $subarea = $request->subarea_id;
+      //$subarea = $request->subarea_id;
       $area = new Area;
       $area->nombre = $nombre;
       $area->descripcion = $descripcion;
-      $area->subarea_id = $subarea;
+      //$area->subarea_id = $subarea;
       $area->save();
       return "Area registrada satisfactoriamente";
     }

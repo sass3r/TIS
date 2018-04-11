@@ -26,7 +26,7 @@ class ControllerProfesional extends Controller
         $apellido_paterno = $request->apellido_paterno;
         $apellido_materno = $request->apellido_materno;
         $index = $nombre . " " . $apellido_paterno . " " . $apellido_materno;
-        $index = $this->normalize($index);
+        $index = $this->normaliza($index);
         $carga_horaria = $request->carga_horaria;
         $nombre_cuenta = $request->nombre_cuenta;
         $telefono = $request->telefono;
@@ -34,7 +34,7 @@ class ControllerProfesional extends Controller
         $email = $request->email;
         $fotografia = $request->fotografia;
         $docente = $request->docente;
-        $estado = $request->estado;
+        $estado = 'Habilitado';
         $titulo = new Titulo;
         $profesional = new Profesional;
         $profesional->codigo_sis = $codigo_sis;
@@ -52,9 +52,9 @@ class ControllerProfesional extends Controller
         $profesional->docente = $docente;
         $profesional->estado = $estado;
         $profesional->save();
-        $titulo->profesional_id = $profesional->id;
-        $titulo->grado_academico = $grado_academico;
-        $titulo->save();
+        //$titulo->profesional_id = $profesional->id;
+        //$titulo->grado_academico = $grado_academico;
+        //$titulo->save();
         return "Profesional registrado satisfactoriamente";
     }
 

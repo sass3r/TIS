@@ -20,17 +20,34 @@ Route::get('/', function () {
 
 Route::get('migraciones', function (){
     return view('migraciones');
-
 });
+
 Route::get('proyecto', function () {
     return view('welcome');
 });
+
 Route::get('profesionales/asignar-area', function () {
     return view('asignacionAreaProfesional');
 });
 
+Route::get('profesionales/asignar-area', function () {
+    return view('asignacionAreaProfesional');
+});
+
+Route::get('profesionales/registrar',function(){
+    return view('registrarProfesional');
+
+});
+
+Route::get('areas/registrar',function(){
+    return view('registrarArea');
+
+});
+
 Route::get('areas/search/{param}','ControllerArea@search');
 Route::get('profesionales/search/{param}','ControllerProfesional@search');
+Route::post('profesionales/registrar','ControllerProfesional@create');
+Route::post('areas/registrar','ControllerArea@create');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarCSV');
 Route::post('import-profesional', 'ControllerProfesional@importarCSV');

@@ -46,6 +46,8 @@
         <script type="text/javascript" src="{{ asset('js/materialize.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/migraciones/events.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/profesionales/events.js') }}"></script>
+        <script type="text/javascript" src="{{ asset('js/profesionales/registrar.js') }}"></script>
+        <script type="text/javascript" src="{{ asset('js/areas/registrar.js') }}"></script>
     </body>
 
     <footer class="page-footer #d32f2f red darken-2">
