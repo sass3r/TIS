@@ -46,6 +46,7 @@ class ControllerAsignaArea extends Controller
         $asignaArea->profesional_id = $profesional_id;
         $asignaArea->area_id = $area_id;
         $asignaArea->save();
+        return "Asignacion de area registrada satisfactoriamente";
     }
 
     /**
