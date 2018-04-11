@@ -28,7 +28,15 @@ class ControllerArea extends Controller
 
     public function create(Request $request)
     {
-      //
+      $nombre = $request->nombre;
+      $descripcion = $request->descripcion;
+      $subarea = $request->subarea_id;
+      $area = new Area;
+      $area->nombre = $nombre;
+      $area->descripcion = $descripcion;
+      $area->subarea_id = $subarea;
+      $area->save();
+      return "Area registrada satisfactoriamente";
     }
 
     public function store(Request $request)
