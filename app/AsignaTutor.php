@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class AsignaTutor extends Model
 {
-    protected $table = 'asignartutores';
+    protected $table = 'asigna_tutores';
     protected $primaryKey = 'id';
 
     public function profesional(){

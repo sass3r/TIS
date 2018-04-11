@@ -12,7 +12,7 @@ class CrearTablaAsignaTutores extends Migration
      */
     public function up()
     {
-        Schema::create('asignartutores', function (Blueprint $table) {
+        Schema::create('asigna_tutores', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('profesional_id');
             $table->foreign('profesional_id')->references('id')->on('profesionales');

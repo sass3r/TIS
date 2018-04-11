@@ -14,7 +14,7 @@ class CrearTablaEstudiante extends Migration
             $table->string('ci')->nullable();
             $table->string('nombre');
             $table->string('apellido_paterno');
-            $table->string('apellido_materno');
+            $table->string('apellido_materno')->nullable();
             $table->string('nombre_cuenta')->nullable();
             $table->string('telefono')->nullable();
             $table->string('direccion')->nullable();

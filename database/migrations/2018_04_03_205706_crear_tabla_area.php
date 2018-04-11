@@ -18,7 +18,7 @@ class CrearTablaArea extends Migration
             $table->text('descripcion')->nullable();
             $table->integer('subarea_id')->nullable();
             $table->foreign('subarea_id')->references('id')->on('areas');
-            $table->string('index');
+            $table->string('index')->nullable();
             $table->timestamp('updated_at')->nullable();
             $table->timestamp('created_at')->nullable();
         });
