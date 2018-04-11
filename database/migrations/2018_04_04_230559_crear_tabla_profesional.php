@@ -14,7 +14,7 @@ class CrearTablaProfesional extends Migration
             $table->string('ci')->nullable();
             $table->string('nombre');
             $table->string('apellido_paterno');
-            $table->string('apellido_materno');
+            $table->string('apellido_materno')->nullable();
             $table->enum('carga_horaria',['Tiempo Completo','Tiempo Parcial'])->nullable();
             $table->string('nombre_cuenta')->nullable();
             $table->string('telefono')->nullable();

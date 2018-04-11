@@ -9,6 +9,8 @@ class PerfilProyecto extends Model
     protected $table = 'proyectos';
     protected $primaryKey = 'id';
 
+    protected $fillable =['id','modalidad_id','titulo'];
+
     public function modalidad(){
         return $this->belongsTo('App\Modalidad');
     }
@@ -23,6 +25,9 @@ class PerfilProyecto extends Model
     }
     public function objetivos_especificos(){
         return $this->hasMany('App\ObjetivoEspecifico');
+    }
+    public function asignaTutor(){
+      return $this->hasMeny('App\AsignaTutor');
     }
 
 }

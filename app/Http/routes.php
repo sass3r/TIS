@@ -22,7 +22,7 @@ Route::get('migraciones', function (){
     return view('migraciones');
 
 });
-Route::get('proyecto-informatica', function () {
+Route::get('proyecto', function () {
     return view('welcome');
 });
 Route::get('areas',function(){
@@ -33,8 +33,8 @@ Route::get('areas',function(){
 
 Route::post('/import-area', 'ControllerArea@importarCSV');
 Route::post('/import-profesional', 'ControllerProfesional@importarCSV');
-Route::post('/proyecto-informatica', 'ControllerProyectoFinal@importarCSV');
-Route::post('/proyecto-sistemas', 'ControllerProyectoFinal@importarCSV');
+Route::post('/proyecto-sistemas', 'ControllerProyectoFinal@importarCSVsistemas');
+Route::post('/proyecto-informatica', 'ControllerProyectoFinal@importarCSVinformatica');
 /*
 Route::get('subareas',function(){
     $subareas = Area::whereNotNull('subarea_id')->get();

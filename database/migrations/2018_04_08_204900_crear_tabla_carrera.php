@@ -10,10 +10,10 @@ class CrearTablaCarrera extends Migration
     {
       Schema::create('carreras',function(Blueprint $table){
         $table->increments('id');
-        $table->integer('codigo_carrea');
+        $table->integer('codigo_carrea')->nullable();;
         $table->string('nombre');
-        $table->timestamp('created_at');
         $table->timestamp('updated_at');
+        $table->timestamp('created_at');
       });
     }
 

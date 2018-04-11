@@ -10,11 +10,11 @@ class CrearTablaPerfilProyecto extends Migration
         Schema::create('proyectos',function(Blueprint $table){
           $table->increments('id');
           $table->string('titulo');
-          $table->string('objetivo_general');
-          $table->string('descripcion');
-          $table->date('fecha_inicio');
-          $table->integer('periodo');
-          
+          $table->string('objetivo_general')->nullable();
+          $table->string('descripcion')->nullable();
+          $table->date('fecha_inicio')->nullable();
+          $table->integer('periodo')->nullable();
+
           $table->integer('area_id');
           $table->foreign('area_id')->references('id')->on('areas');
 
