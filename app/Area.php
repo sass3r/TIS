@@ -8,7 +8,11 @@ use DB;
 class Area extends Model
 {
     protected $table = 'areas';
+<<<<<<< HEAD
     protected $fillable = ['id','nombre','descripcion','subarea_id'];
+=======
+    protected $fillable = ['nombre','descripcion','subarea_id','index'];
+>>>>>>> 97da06e922f24cc427bb135e048484048d9c27c4
     protected $primaryKey = 'id';
 
     public function proyectos(){
