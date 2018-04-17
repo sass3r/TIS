@@ -12,7 +12,7 @@
                 height: 100%;
                 color: #B0BEC5;
                 display: table;
-                font-weight: 100; 
+                font-weight: 100;
                 font-family: 'Lato';
             }
 
@@ -47,7 +47,7 @@
     </body>
 <!-- primera importacion de csv area-->
 <div class="links">
-    <form method="post" action="{{url('proyecto-sistemas')}}" enctype="multipart/form-data">
+    <form method="post" action="{{url('proyecto-informatica')}}" enctype="multipart/form-data">
         {{csrf_field()}}
         <input type="file" name="excel">
         <br><br>

@@ -230,12 +230,23 @@ class ControllerProyectoFinal extends Controller
                   }
 
                   // dd($asignarTutor);
-                  $estudiante = new Estudiante;
-                  $estudiante->proyecto_id = $proyecto->id;
-                  $estudiante->nombre = $lista->nombre_postulante;
-                  $estudiante->apellido_paterno = $lista->apellido_paterno_postulante;
-                  $estudiante->apellido_materno = $lista->apellido_materno_postulante;
-                  $estudiante->save();
+                  $nombreEstudiante = Estudiante::where('nombre',$lista->nombre_postulante)
+                                                    ->where('apellido_paterno',$lista->apellido_paterno_postulante)
+                                                    ->get()
+                                                    ->last();
+
+                  if($nombreEstudiante ==  null){
+                      $estudiante = new Estudiante;
+                      $estudiante->proyecto_id = $proyecto->id;
+                      $estudiante->nombre = $lista->nombre_postulante;
+                      $estudiante->apellido_paterno = $lista->apellido_paterno_postulante;
+                      $estudiante->apellido_materno = $lista->apellido_materno_postulante;
+                      $estudiante->save();
+                    }
+                    else{
+                      $estudiante->proyecto_id = $proyecto->id;
+                      $estudiante->save();
+                    }
 
               }
         });
