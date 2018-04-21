@@ -15,8 +15,38 @@ use App\Profesional;
 use App\Titulo;
 
 Route::get('/', function () {
-    return view('migraciones');
+    return view('index');
 });
+
+//
+Route::get('asigTribunal', function () {
+    return view('asigTribunal');
+});
+
+Route::get('asigTribunal/proponerTrib', function () {
+    return view('proponerTrib');
+});
+
+Route::get('gestorDatos', function () {
+    return view('gestorDatos');
+});
+
+Route::get('profPropuestos', function () {
+    return view('profPropuestos');
+});
+
+/*trial to erase*/
+
+Route::get('registrarArea',function(){
+    return view('registrarArea');
+});
+
+Route::get('registrarProfesional',function(){
+    return view('registrarProfesional');
+});
+
+/*end changes*/
+//
 
 Route::get('migraciones', function (){
     return view('migraciones');
