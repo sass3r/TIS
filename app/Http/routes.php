@@ -15,7 +15,7 @@ use App\Profesional;
 use App\Titulo;
 
 Route::get('/', function () {
-    return view('migraciones');
+    return view('index');
 });
 
 //
