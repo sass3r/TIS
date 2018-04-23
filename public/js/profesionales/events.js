@@ -75,7 +75,7 @@ function search_area(termino){
            window.model_area[nombre] = id;
            console.log(nombre);
            console.log(id);
-       
+
        });
 
     };

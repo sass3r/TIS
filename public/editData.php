@@ -18,7 +18,7 @@
             <meta http-equiv="X-UA-Compatible" content="IE=edge">
             <meta name="description" content="Sistema de asignacion de tribunal, para defensa de proyectos finales de grado de las carreras de Lic. Informatica y Lic. Sistemas en la Universidad Mayor De San Simon">
             <meta name="keywords" content="asignacion de tribunal, umss, proyectos finales de grado, Lic. Informatica, Lic. Sistemas">
-      
+
         </head>
         <body>
             <header>  
