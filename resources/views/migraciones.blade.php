@@ -13,15 +13,16 @@
 
               {{csrf_field()}}
 
-              <div class="input-field col s12 m12">
-                <select>
-                  <option value="" disabled selected>Seleccione categor&iacute;a</option>
-                  <option value="1"><a class="import-area" href="#!">&Aacute;reas</a></option>
-                  <option value="2"><a class="import-profesional" href="#!">Profesionales</a></option>
-                  <option value="4"><a class="proyecto-sistemas" href="#!">Proyectos Sistemas</a></option>
-                  <option value="3"><a class="proyecto-informatica" href="#!">Proyectos Inform&aacute;tica</a></option>
-                  
-                </select>
+              <div class="row">
+                <div class="input-field col s12 m12">
+                  <select>
+                    <option value="" disabled selected>Seleccione categor&iacute;a</option>
+                    <option value="1"><a class="import-area" href="#!">&Aacute;reas</a></option>
+                    <option value="2"><a class="import-profesional" href="#!">Profesionales</a></option>
+                    <option value="4"><a class="proyecto-sistemas" href="#!">Proyectos Sistemas</a></option>
+                    <option value="3"><a class="proyecto-informatica" href="#!">Proyectos Inform&aacute;tica</a></option>  
+                  </select>
+                </div>   
               </div>
             
               <div class="row">
