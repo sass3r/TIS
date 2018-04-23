@@ -18,8 +18,9 @@
                   <option value="" disabled selected>Seleccione categor&iacute;a</option>
                   <option value="1"><a class="import-area" href="#!">&Aacute;reas</a></option>
                   <option value="2"><a class="import-profesional" href="#!">Profesionales</a></option>
-                  <option value="3"><a class="proyecto-informatica" href="#!">Proyectos Inform&aacute;tica</a></option>
                   <option value="4"><a class="proyecto-sistemas" href="#!">Proyectos Sistemas</a></option>
+                  <option value="3"><a class="proyecto-informatica" href="#!">Proyectos Inform&aacute;tica</a></option>
+                  
                 </select>
               </div>
             
@@ -27,7 +28,7 @@
                 <form action="#">
                   <div class="file-field input-field col s12 m12">
                     
-                    <div class="btn">
+                    <div class="btn ">
                       <span id="btn-text">Archivo</span>
                       <input type="file" id="excelFile" name="excel"  class="validate">
                     </div>
@@ -42,8 +43,6 @@
               <br>
 
             </form>
-
-            
             
           </div>
         </div>
@@ -51,11 +50,11 @@
         <div class="card-content grey lighten-4">
           <div class="row">
           
-            <div class="col s6 m6">
+            <div class="col l8 offset-l1 s6 m6">
               <a class="waves-effect waves-red btn" type="submit" id="submit"   method="post" href="/gestorDatos">Migrar</a>
             </div>
               
-            <div class="col2 s6 m6">
+            <div class="col2  s6 m6">
               <a class="waves-effect waves-red btn-flat col2" href="/">Cancelar</a>
             </div>
             
