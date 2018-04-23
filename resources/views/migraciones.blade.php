@@ -12,26 +12,38 @@
             <form class="form-excel"  method="post" action="{{ url('proyecto-informatica') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
-              <div class="row">
-                <div class="input-field col s12 m12">
-                  <!-- Dropdown Trigger -->
-                  <a class="dropdown-button btn" href='#!' data-activates='dropdown2'>Seleccionar categor&iacute;a</a><br>
-                  <!-- Dropdown Structure -->
-                  <ul id="dropdown2" class="dropdown-content">
-                    <li><a class="import-area" href="#!">Areas</a></li>
-                    <li><a class="import-profesional" href="#!">Profesionales</a></li>
-                    <li><a class="proyecto-informatica" href="#!">Proyectos Informatica</a></li>
-                    <li><a class="proyecto-sistemas" href="#!">Proyectos Sistemas</a></li>
-                  </ul>
-                </div>
-              </div>
 
-              <div class="row">
-                <div class="input-field col s12 m12">
-                  <input id="excelFile" name="excel" type="file" class="validate"/>
-                </div>
+              <div class="input-field col s12 m12">
+                <select>
+                  <option value="" disabled selected>Seleccione categor&iacute;a</option>
+                  <option value="1"><a class="import-area" href="#!">&Aacute;reas</a></option>
+                  <option value="2"><a class="import-profesional" href="#!">Profesionales</a></option>
+                  <option value="3"><a class="proyecto-informatica" href="#!">Proyectos Inform&aacute;tica</a></option>
+                  <option value="4"><a class="proyecto-sistemas" href="#!">Proyectos Sistemas</a></option>
+                </select>
               </div>
+            
+              <div class="row">
+                <form action="#">
+                  <div class="file-field input-field col s12 m12">
+                    
+                    <div class="btn">
+                      <span id="btn-text">Archivo</span>
+                      <input type="file" id="excelFile" name="excel"  class="validate">
+                    </div>
+
+                    <div class="file-path-wrapper">
+                      <input class="file-path validate" type="text" placeholder= "Elija el archivo para la migraci&oacute;n">
+                    </div>
+
+                  </div>
+                </form>
+              </div>
+              <br>
+
             </form>
+
+            
             
           </div>
         </div>
@@ -53,5 +65,11 @@
       </div>
     </div>
   </div>
+
+  <script>
+     $(document).ready(function() {
+     $('select').material_select();
+     });
+  </script>
 
 @stop
