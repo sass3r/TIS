@@ -6,7 +6,7 @@
       <center><h4>Gestor de datos</h4></center>
       <br><br>
       <div class="row">            
-        <div class="col s4">
+        <div class="col l4 m4 s12">
           <div class="row">
             <div class="col s12">
               <div class="card grey lighten-4">
@@ -20,7 +20,7 @@
             </div>
           </div>
         </div>
-        <div class="col s4">
+        <div class="col l4 m4 s12">
           <div class="row">
               <div class="col s12">
                 <div class="card grey lighten-4">
@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <div class="col s4">
+        <div class="col l4 m4 s12">
           <div class="row">
             <div class="col s12">
               <div class="card grey lighten-4">

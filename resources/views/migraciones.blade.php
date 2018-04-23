@@ -1,7 +1,7 @@
 @extends('app')
 @section('content')
             <div class="row">
-              <div class="col l6 offset-l3 s12 m12">
+              <div class="col s12 m12">
               <br>
               <div class="card">
                 <div class="card-content">
@@ -14,9 +14,9 @@
                       {{csrf_field()}}
 
                       <div class="row">
-                        <div class="input-field col s12">
+                        <div class="input-field col s12 m12">
                           <!-- Dropdown Trigger -->
-                          <a class="dropdown-button btn" href='#!' data-activates='dropdown2'>Selecciona</a><br>
+                          <a class="dropdown-button btn" href='#!' data-activates='dropdown2'>Seleccionar categor&iacute;a</a><br>
                           <!-- Dropdown Structure -->
                           <ul id="dropdown2" class="dropdown-content">
                             <li><a class="import-area" href="#!">Areas</a></li>
@@ -28,7 +28,7 @@
                       </div>
 
                       <div class="row">
-                        <div class="input-field col s12">
+                        <div class="input-field col s12 m12">
                           <input id="excelFile" name="excel" type="file" class="validate"/>
                         </div>
                       </div>
@@ -40,11 +40,11 @@
                 <div class="card-content grey lighten-4">
                   <div class="row">
                     
-                    <div class="col s6 ">
-                      <a class="waves-effect waves-red btn" type="submit" id="submit"  method="post" href="/gestorDatos">Migrar</a>
+                    <div class="col s6 m6">
+                      <a class="waves-effect waves-red btn" type="submit" id="submit"   method="post" href="/gestorDatos">Migrar</a>
                     </div>
                     
-                    <div class="col2 s6">
+                    <div class="col2 s6 m6">
                       <a class="waves-effect waves-red btn-flat col2" href="/">Cancelar</a>
                     </div>
                   
