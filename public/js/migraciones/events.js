@@ -1,34 +1,55 @@
+var form = $('.form-excel');
+
 $(document).ready(function(){
-    //alert("this works");
-    var form = $('.form-excel');
-    var submit_button = $('#submit-button');
-    var dropdown_btn = $('.dropdown-button.btn');
-    var import_area = $('.import-area');
-    var import_profesional = $('.import-profesional');
-    var proyecto_informatica = $('.proyecto-informatica');
-    var proyecto_sistemas = $('.proyecto-sistemas');
+    var submit_button = $('#submit');
+	var modal = $('#modal1');
+    var modal_titulo = $('#titulo')[0];
+    var modal_mensaje = $('#mensaje')[0];
 
-    import_area.click(function(){
-        dropdown_btn.html("Areas");
-        form.attr('action','http://localhost:8000/import-area');
-    });
-
-    import_profesional.click(function(){ 
-        dropdown_btn.html("Profesionales");
-        form.attr('action','http://localhost:8000/import-profesional');
-    });
-
-    proyecto_informatica.click(function(){
-        dropdown_btn.html("Proyectos Informatica");
-        form.attr('action','http://localhost:8000/proyecto-informatica'); 
-    });
-
-    proyecto_sistemas.click(function(){
-        dropdown_btn.html("Proyectos Sistemas");
-        form.attr('action','http://localhost:8000/proyecto-sistemas'); 
-    });
+    $('select').material_select();
 
     submit_button.click(function(){
-        form.submit(); 
+        console.log('submit');
+        var archivoExcel = $('#excelFile')[0].files[0];
+        var action = $('.form-excel').attr('action');
+        console.log(action);
+        var xmlHttpReq = new XMLHttpRequest();
+        var formData = new FormData(document.forms.namedItem("form-file"));
+        xmlHttpReq.open("POST",action,true);
+		xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+		xmlHttpReq.onreadystatechange = function(respuesta) {
+            if (xmlHttpReq.readyState == 4) {
+				var mensaje = JSON.parse(respuesta.target.response);
+                var repetidos = mensaje.repetidos;
+                var buffer = "";
+                repetidos.forEach(function(repetido){
+                    buffer += repetido.repetido + "<br/>";
+                });
+                $.unblockUI();
+				console.log('exito');
+				modal.modal();
+				modal.modal('open');
+				console.log(mensaje);
+                modal_titulo.innerHTML = mensaje.titulo;
+                modal_mensaje.innerHTML = buffer;
+            }
+        }
+        $.blockUI({
+            message: $('#block-div'),
+            css: {
+                border: 'none',
+                backgroundColor: 'transparent',
+                color: '#fff'
+            }
+        });
+		xmlHttpReq.send(formData);
     });
 });
+
+function cambio(){
+    let select = $('#option');
+    let value = select.val();
+    let url = "http://localhost:8000/";
+    url += value;
+    form.attr('action',url); 
+}
