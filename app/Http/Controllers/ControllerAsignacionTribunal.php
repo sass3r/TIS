@@ -41,23 +41,22 @@ class ControllerAsignacionTribunal extends Controller
 
     public function destroy($id)
     {
-        //
+
     }
-    public function exceptualTutor(){
-        $profesionales = \DB::table('profesionales')
-                              ->('asignaTribunales','asignaTribunales.profesional_id'='profesionales.id')
-                              ->distinct()
-                              ->select('profesionnales.*')
-                              ->get();
-        return $profeisonal;
+    public function exceptuarTutores()
+    {
+      $asigna = AsignaTutor::all();
+      foreach ($asigna => $tutor)
+      {
+          $profesional = Profesional::find($tutor->profesional_id);
+          if($profesional == NULL)
+          {
+                $exceptuarTutor = array('nombre'=>$profesional->nombre,
+                                  'apellido_paterno'=>$profesional->apellido_paterno,
+                                  'apellido_materno'=>$profesional->apellido_materno,
+                );
+          }
+      }
     }
-    public function exceptualTutores(){
-        $profesionales = DB::table('profesionales')
-                              ->join('asignaTribunales', function ($join) {
-                                $join->on('profesionales.id', '=', 'asignaTribunales.profesional_id')
-                                ->where('profesionales.id', '!=', 5);
-        })
-        ->get();
-        return $profeisonal;
-    }
+    return $exceptuarTutor;
 }

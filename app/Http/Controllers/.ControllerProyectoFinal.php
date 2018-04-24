@@ -77,7 +77,7 @@ class ControllerProyectoFinal extends Controller
                 {
                     $proyecto->area_id = $nombreArea->id;
                 }
-                
+
                 $proyecto->codigo = $lista->codigo;
                 $proyecto->fecha_inicio = $lista->fecha_inicio;
                 $proyecto->periodo = $lista->periodo;

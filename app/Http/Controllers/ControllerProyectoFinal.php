@@ -145,9 +145,8 @@ class ControllerProyectoFinal extends Controller
           }
     });
     $fecha = getDate();
-    // dd($this->mensaje($fecha));
     return $this->mensaje($fecha);
-    // dd($this->mensaje($fecha));
+
   }
 
     public function normaliza($cadena)
