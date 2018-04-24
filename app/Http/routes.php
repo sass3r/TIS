@@ -66,7 +66,6 @@ Route::get('profesionales/asignar-area', function () {
 
 Route::get('profesionales/registrar',function(){
     return view('registrarProfesional');
-
 });
 
 Route::get('areas/registrar',function(){
@@ -76,14 +75,13 @@ Route::get('areas/registrar',function(){
 /****************************************************/
 //funciones de carlos
 Route::get('exlucionTutor','ControllerAsignacionTribunal@exceptualTutor');
-
 /****************************************************/
-Route::get('areas/search/{param}','ControllerArea@search');
+Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@search');
 Route::post('profesionales/registrar','ControllerProfesional@create');
-Route::post('areas/registrar','ControllerArea@create');
+Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
-Route::post('import-area', 'ControllerArea@importarCSV');
+Route::post('import-area', 'ControllerArea@importarExcel');
 Route::post('import-profesional', 'ControllerProfesional@importarCSV');
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarCSVinformatica');
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarCSVsistemas');

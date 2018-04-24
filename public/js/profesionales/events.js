@@ -1,89 +1,112 @@
+var profesionalAutocomplete;
+var areaAutocomplete;
+var formAsignar;
+var submit;
+var modelProfesionales;
+var modelAreas;
+var response;
+
 $(document).ready(function(){
-    window.profesional = $('#autocomplete-profesional');
-    window.area = $('#autocomplete-area');
-    form_asignar = $("#form-asignar");
+    profesionalAutocomplete = $('#autocomplete-profesional');
+    areaAutocomplete = $('#autocomplete-area');
+    formAsignar = $("#form-asignar");
     submit = $('#submit');
 
-    form_asignar.keypress(function(e) {
+    formAsignar.keypress(function(e) {
         if (e.which == 13) {
             return false;
         }
     });
 
     submit.click(function(){
-	profesional_id = window.model_profesional[window.profesional.val()];
-	area_id = window.model_area[window.area.val()];
-	field_profesional = $('#id_profesional');
-	field_area = $('#id_area');
-	field_profesional.val(profesional_id);
-	field_area.val(area_id);
-	form_asignar.submit();
+        profesionalId = modelProfesionales[profesionalAutocomplete.val()];
+        areaId = modelAreas[areaAutocomplete.val()];
+        fieldProfesional = $('#id_profesional');
+        fieldArea = $('#id_area');
+        fieldProfesional.val(profesionalId);
+        fieldArea.val(areaId);
+        formAsignar.submit();
     });
 });
 
 function queryProfesional(){
-    termino = window.profesional.val();
-    search_profesional(termino);
+    termino = profesionalAutocomplete.val();
+    search(termino,"profesionales");
 }
 
 function queryArea(){
-    termino = window.area.val();
-    search_area(termino);
+    termino = areaAutocomplete.val();
+    search(termino,"areas");
 }
 
-function search_profesional(termino){
-   window.model_profesional = {};
-   var xhttp = new XMLHttpRequest();
-   var url = "http://localhost:8000/profesionales/search/" + termino;
-   xhttp.onreadystatechange = function(data) {
-       result = data.target.response;
-       window.result = result;
-       window.result = JSON.parse(window.result);
-       data_array = window.result.data;
-       data_array.forEach(function(profesional){
-           nombre = profesional.nombre + " " + profesional.apellido_paterno;
-           id = profesional.id
-           window.model_profesional[nombre] = id;
-       
-       });
-
+function search(termino,modelo){
+    let url = "http://localhost:8000/";
+    let xhttp = new XMLHttpRequest();
+    if(modelo == "profesionales")
+        url += "profesionales/search/";
+    if(modelo == "areas")
+        url += "areas/search/";
+    url += termino;
+    console.log(url);
+    xhttp.onreadystatechange = function(data) {
+        response = JSON.parse(data.target.response);
+        dataArray = response.data;
+        console.log(dataArray);
+        if(modelo == "areas")
+            procesarAreas(dataArray);
+        if(modelo == "profesionales")
+            procesarProfesionales(dataArray);
     };
     xhttp.open("GET",url,true);
     xhttp.send();
+
+    if(modelo == "areas")
+        setTimeoutAreas();
+    if(modelo == "profesionales")
+        setTimeoutProfesionales();
+}
+
+function setTimeoutAreas(){
     setTimeout(function(){
-       window.profesional.autocomplete({
-          data: window.model_profesional,
+        console.log("Timeout");
+        console.log(modelAreas);
+        areaAutocomplete.autocomplete({
+            data: modelAreas,
         });
     },50);
 }
 
-
-function search_area(termino){
-   window.model_area = {};
-   var xhttp = new XMLHttpRequest();
-   var url = "http://localhost:8000/areas/search/" + termino;
-   xhttp.onreadystatechange = function(data) {
-       console.log("ajax cambio de estado");
-       console.log(data.target.response);
-       result = data.target.response;
-       window.result = result;
-       window.result = JSON.parse(window.result);
-       data_array = window.result.data;
-       data_array.forEach(function(area){
-           nombre = area.nombre;
-           id = area.id
-           window.model_area[nombre] = id;
-           console.log(nombre);
-           console.log(id);
-
-       });
-
-    };
-    xhttp.open("GET",url,true);
-    xhttp.send();
+function setTimeoutProfesionales(){
     setTimeout(function(){
-       window.area.autocomplete({
-          data: window.model_area,
+        profesionalAutocomplete.autocomplete({
+            data: modelProfesionales,
         });
     },50);
+}
+
+function procesarAreas(areas){
+    modelAreas = {};
+    areas.forEach(function(area){
+        nombre = noTilde(area.nombre);
+        id = area.id;
+        modelAreas[nombre] = id;
+    });
+    console.log("procesarAreas");
+    console.log(modelAreas);
+}
+
+function procesarProfesionales(profesionales){
+    modelProfesionales = {};
+    profesionales.forEach(function(profesional){
+        nombre = profesional.nombre;
+        id = profesional.id;
+        modelProfesionales[nombre] = id;
+    });
+}
+
+function noTilde(cadena) {
+    if (cadena.normalize != undefined) {
+        cadena = cadena.normalize ("NFKD");
+    }
+    return cadena.replace (/[\u0300-\u036F]/g, "");
 }
