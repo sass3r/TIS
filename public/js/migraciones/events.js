@@ -2,7 +2,7 @@ var form = $('.form-excel');
 
 $(document).ready(function(){
     var submit_button = $('#submit');
-	var modal = $('#modal1');
+	var modal = $('#modal');
     var modal_titulo = $('#titulo')[0];
     var modal_mensaje = $('#mensaje')[0];
 
@@ -21,17 +21,20 @@ $(document).ready(function(){
             if (xmlHttpReq.readyState == 4) {
 				var mensaje = JSON.parse(respuesta.target.response);
                 var repetidos = mensaje.repetidos;
-                var buffer = "";
-                repetidos.forEach(function(repetido){
-                    buffer += repetido.repetido + "<br/>";
-                });
                 $.unblockUI();
 				console.log('exito');
 				modal.modal();
 				modal.modal('open');
 				console.log(mensaje);
                 modal_titulo.innerHTML = mensaje.titulo;
-                modal_mensaje.innerHTML = buffer;
+                modal_mensaje.innerHTML = mensaje.mensaje;
+                if(repetidos != undefined){
+                    var buffer = "";
+                    repetidos.forEach(function(repetido){
+                        buffer += repetido.repetido + "<br/>";
+                    });
+                    modal_mensaje.innerHTML = buffer;
+                }
             }
         }
         $.blockUI({
