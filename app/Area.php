@@ -9,36 +9,38 @@ class Area extends Model
 {
     protected $table = 'areas';
 
-    protected $fillable = ['id','nombre','descripcion','subarea_id'];
-
-//    protected $fillable = ['nombre','descripcion','subarea_id','index'];
+    protected $fillable = ['id','nombre','descripcion','subarea_id','indice'];
 
     protected $primaryKey = 'id';
 
-    public function proyectos(){
+    public function proyectos()
+    {
         return $this->hasMany('App\PerfilProyecto');
     }
 
-    public function asignaAreas(){
+    public function asignaAreas()
+    {
       return $this->hasMany('App\AsignaArea');
     }
 
-    public function nextval(){
-      $query = "SELECT nextval('areas_id_seq')";
-      $next_id = DB::select($query);
-      return intval($next_id['0']->nextval);
+    public function siguienteId()
+    {
+      $consulta = "SELECT nextval('areas_id_seq')";
+      $respuesta = DB::select($consulta);
+      return intval($respuesta['0']->nextval);
     }
 
-    public function setval($id){
-      $query = "SELECT setval('areas_id_seq'," . $id . ",false" . ")";
-      $curr_val = DB::select($query);
-      return intval($curr_val['0']->setval);
+    public function modificarId($id)
+    {
+      $consulta = "SELECT setval('areas_id_seq'," . $id . ",false" . ")";
+      $respuesta = DB::select($consulta);
+      return intval($respuesta['0']->setval);
     }
 
-    public function currval(){
-      $query = "SELECT last_value as last FROM areas_id_seq";
-      $curr_val = \DB::select($query);
-      return intval($curr_val['0']->last);
+    public function idActual()
+    {
+      $consulta = "SELECT last_value as last FROM areas_id_seq";
+      $respuesta = \DB::select($consulta);
+      return intval($respuesta['0']->last);
     }
-
 }
