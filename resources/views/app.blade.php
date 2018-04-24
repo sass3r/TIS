@@ -23,9 +23,7 @@
     <header>     
       <nav>
         <div class="nav-wrapper col s12 m12 l12 indigo darken-2">
-          <a href="#" class="brand-logo left regular-text"><i class="material-icons">school</i>
-              SAT  
-          </a>
+          <a href="#" class="brand-logo left regular-text">SAT</a>
           
           <ul id="nav-mobile" class="right hide-on-med-and-down">
             <li><a href="/migraciones">Migrar Registros</a></li>

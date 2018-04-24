@@ -3,35 +3,55 @@
 	
 	<div class="row">
     <div class="col l10 offset-l1 s12 m12">
-      <br>
-      <div class="card">
+      <br><br>
+      
+      {{csrf_field()}}
+      <div class="container">
+        <h5>Profesionales propuestos</h5>
+        <div class="row">
+          <div class="input-field col s12">
+            <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" class="autocomplete" autocomplete="off">
+            <label for="autocomplete-profesional">Buscar profesional</label>
+            <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="card l8">
         <div class="card-content">
           <div class="container">
-            <br><br>
-            <h5>Profesionales propuestos</h5>
             <form class="form" id="form-asignar"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
-
-              {{csrf_field()}}
-              <div class="row">
-      			    <div class="input-field col s12">
-      			      
-      			      <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" class="autocomplete" autocomplete="off">
-      			      <label for="autocomplete-profesional">Buscar profesional</label>
-      			      <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
-      			    </div>
-              </div>
-
         		  <div>
-            		  	
-        		  	<ul class="collection with-header">
-      		        <li class="collection-header"><h5>Profesionales habilitados</h5></li>
-      		       
-      		        <li class="collection-item">
-      		        	<div>Alvin<a href="#!" class="secondary-content"><i class="material-icons">send</i></a></div></li>
-      		        
-    		        </ul>
-            </div>
-          <br>
+                <table class="highlight responsive-table">
+                  <h5>Profesionales habilitados</h5>
+                  <thead>
+                    <tr>
+                        <th>ID profesional</th>
+                        <th>Nombre</th>
+                        <th>N° Proyectos asignados</th>
+                        <th>Asignar</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>$idProf</td>
+                      <td>$nombProf</td>
+                      <td>$nAsig</td>
+                      <td>
+                        <p>
+                          <center>
+                            <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
+                            <label for="filled-in-box"></label>
+                          </center>
+                        </p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <br><br><br><br>
+
             <div class="row">
               <div class="col s6">
                 <a class="waves-effect waves-red btn" type="submit" id="submit" href="/" method="post">Asignar</a>
