@@ -14,7 +14,7 @@
                   {{csrf_field()}}
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="firstName" method="post" oninput ="validateAddProf()" type="text" class="validate" name="nombre" data-length="50" required maxlength="50">
+                      <input id="firstName" method="post" oninput="validateAddProf()" type="text" class="validate" name="nombre" data-length="50" required maxlength="50">
                       <label for="firstName">Nombre(s) *</label>
                     </div>
                   </div>
@@ -53,12 +53,10 @@
                     <div class="input-field col s12" >
                       <select multiple method="post" id="titulo" name="grado_academico">
                         <option value="" disabled selected>T&iacute;tulos acad&eacute;micos * (Elecci&oacute;n m&uacute;ltiple)</option>
-                        <option value="Lic." id="lic">Licenciatura/Lic.</option>
-                        <option value="Ing." id="ing">Ingenier&iacute;a/Ing.</option>
-                        <!--option value="lic">Licenciatura/Lic.</option-->
-                        <option value="Msc." id="msc" >Masterado/MSc.</option>
+                        <option value="lic" id="lic">Licenciatura e ingenier&iacute;a</option>
+                        <option value="msc" id="msc">Masterado/MSc.</option>
                         <!--option value="msc">Masterado en ingenieria/MEng </option-->
-                        <option value="PhD." id="phd">Doctorado/PhD.</option>
+                        <option value="phd" id="phd">Doctorado/PhD.</option>
                         <label for="titulo">T&iacute;tulos *</label>
                       </select>
                     </div>

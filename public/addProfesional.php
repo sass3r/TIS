@@ -58,7 +58,7 @@
                     <br>
                     <h5>Registrar Profesional</h5>
                       <div class="row">
-                        <form class="col s12" method="post" onsubmit="validateAddProf()">
+                        <form class="col s12" method="post">
                           <div class="row">
                             <div class="input-field col s12">
                               <input id="firstName" method="post" oninput ="validateAddProf()" type="text" class="validate" name="firstName" data-length="50" required maxlength="50">
