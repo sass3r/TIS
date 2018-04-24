@@ -18,6 +18,10 @@ class Profesional extends Model
     }
 
     public function asignaTutor(){
-      return $this->hasMeny('App\AsignaTutor');
+      return $this->hasMany('App\AsignaTutor');
+    }
+
+    public function asignaTribunales(){
+      return $this->hasMany('App\AsignaTribunal');
     }
 }
