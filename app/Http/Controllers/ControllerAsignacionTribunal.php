@@ -45,8 +45,9 @@ class ControllerAsignacionTribunal extends Controller
     }
     public function exceptuarTutores()
     {
+      $exceptuarTutor = Array();
       $asigna = AsignaTutor::all();
-      foreach ($asigna => $tutor)
+      foreach ($asigna as $tutor)
       {
           $profesional = Profesional::find($tutor->profesional_id);
           if($profesional == NULL)
@@ -57,6 +58,6 @@ class ControllerAsignacionTribunal extends Controller
                 );
           }
       }
+      return $exceptuarTutor;
     }
-    return $exceptuarTutor;
 }

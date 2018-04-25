@@ -69,12 +69,12 @@ Route::get('profesionales/registrar',function(){
 });
 
 Route::get('areas/registrar',function(){
-    return view('registrarArea');
+    return view('registroArea');
 
 });
 /****************************************************/
 //funciones de carlos
-Route::get('exlucionTutor','ControllerAsignacionTribunal@exceptualTutor');
+Route::get('exlucionTutor','ControllerAsignacionTribunal@exceptuarTutores');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
