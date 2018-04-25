@@ -6,7 +6,7 @@ $(document).ready(function(){
     var modal_titulo = $('#titulo')[0];
     var modal_mensaje = $('#mensaje')[0];
 
-    $('select').material_select();
+    $('select').formSelect();
 
     submit_button.click(function(){
         console.log('submit');
