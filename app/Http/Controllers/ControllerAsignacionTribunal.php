@@ -57,6 +57,7 @@ class ControllerAsignacionTribunal extends Controller
                 );
           }
       }
+      return $exceptuarTutor;
     }
-    return $exceptuarTutor;
+
 }
