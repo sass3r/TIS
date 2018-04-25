@@ -55,8 +55,8 @@ class ControllerArea extends Controller
 
     public function importarExcel(Request $solicitud)
     {
-		$mensaje = Array(); 
-		if ($solicitud->hasFile('excel')) 
+		$mensaje = Array();
+		if ($solicitud->hasFile('excel'))
 		{
 			$archivo = $solicitud->file('excel');
 			if($archivo->isValid())
@@ -82,9 +82,9 @@ class ControllerArea extends Controller
                         }
 					});
 				}
-				else 
+				else
 				{
-					Log::info("Archivo incorrecto"); 
+					Log::info("Archivo incorrecto");
                     $mensaje = array("titulo"=>"Error","mensaje"=>"El formato del archivo enviado debe ser Excel");
 				}
 
@@ -109,7 +109,7 @@ class ControllerArea extends Controller
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
             Log::info("array size: ".$arraySize);
-            if($arraySize == 4)
+            if($arraySize >= 4)
             {
                 $columnas = array_keys($arrayFila);
                 $codigo = $columnas['0'];
@@ -120,7 +120,7 @@ class ControllerArea extends Controller
                     $respuesta = true;
             }
         }
-        return $respuesta; 
+        return $respuesta;
     }
 
     private function validarTipoArchivo($archivo)
@@ -137,7 +137,7 @@ class ControllerArea extends Controller
 			Log::info("Iniciando importacion area");
             $areasPendientes = Array();
             $repetidos = Array();
-            foreach($hojaExcel as $fila) 
+            foreach($hojaExcel as $fila)
             {
                 $codigoArea = $fila->codigo;
                 $nombre = trim($fila->nombre);
@@ -173,7 +173,7 @@ class ControllerArea extends Controller
     }
 
     private function relacionarSubAreasPendientes(&$areasPendientes)
-    {    
+    {
         Log::info("relacionando subareas pendientes");
         foreach($areasPendientes as $pendiente)
         {
@@ -224,7 +224,7 @@ class ControllerArea extends Controller
                 Log::info("Exception bucle encontrado: " .$idActual);
             }
 
-        } 
+        }
     }
 
     private function existeIdArea($id)
@@ -248,7 +248,7 @@ class ControllerArea extends Controller
             if($subAreaId == $nuevaSubAreaId)
                 $respuesta = true;
         }
-        return $respuesta;   
+        return $respuesta;
     }
 
     private function identificarArea($area,$fila)
@@ -268,8 +268,8 @@ class ControllerArea extends Controller
                 $indiceAreaPadre = $this->normaliza($nombreAreaPadre);
             }
             $nombre = $nombre . " (SubArea de " . $nombreAreaPadre . ")";
-            //$nombreNormalizado = $nombreNormalizado . " subarea de " . $indiceAreaPadre; 
-            $nombreNormalizado = $nombreNormalizado . " " . $codigo; 
+            //$nombreNormalizado = $nombreNormalizado . " subarea de " . $indiceAreaPadre;
+            $nombreNormalizado = $nombreNormalizado . " " . $codigo;
         }
         $area->nombre = $nombre;
         $area->indice = $nombreNormalizado;
