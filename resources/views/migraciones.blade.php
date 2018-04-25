@@ -65,11 +65,11 @@
         <div class="card-content grey lighten-4">
           <div class="row">
             <div class="col l8 offset-l1 s6 m6">
-              <a class="waves-effect waves-red btn" type="submit" id="submit" method="post">Migrar</a>
+              <a class="waves-effect waves-red btn" type="submit" id="submit" method="post" href="/">Migrar</a>
             </div>
 
             <div class="col2  s6 m6">
-              <a class="waves-effect waves-red btn-flat col2">Cancelar</a>
+              <a class="waves-effect waves-red btn-flat col2" href="/">Cancelar</a>
             </div>
           </div>        
         </div>
