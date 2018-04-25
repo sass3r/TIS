@@ -1,4 +1,4 @@
-@extends('app')
+@extends('app1')
 @section('content')
 	<main>
     <div class="container">
