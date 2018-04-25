@@ -107,13 +107,18 @@ class ControllerArea extends Controller
         if($tipo)
         {
             $arrayFila = json_decode(json_encode($primeraFila),true);
-            $columnas = array_keys($arrayFila);
-            $codigo = $columnas['0'];
-            $nombre = $columnas['1'];
-            $descripcion = $columnas['2'];
-            $subarea = $columnas['3'];
-            if( $codigo == "codigo" && $nombre == "nombre" && $descripcion == "descripcion" && $subarea == "codigo_subarea")
-                $respuesta = true;
+            $arraySize = count($arrayFila);
+            Log::info("array size: ".$arraySize);
+            if($arraySize == 4)
+            {
+                $columnas = array_keys($arrayFila);
+                $codigo = $columnas['0'];
+                $nombre = $columnas['1'];
+                $descripcion = $columnas['2'];
+                $subarea = $columnas['3'];
+                if( $codigo == "codigo" && $nombre == "nombre" && $descripcion == "descripcion" && $subarea == "codigo_subarea")
+                    $respuesta = true;
+            }
         }
         return $respuesta; 
     }
