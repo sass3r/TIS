@@ -77,11 +77,11 @@ Route::get('areas/registrar',function(){
 Route::get('exlucionTutor','ControllerAsignacionTribunal@exceptualTutor');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
-Route::get('profesionales/search/{param}','ControllerProfesional@search');
-Route::post('profesionales/registrar','ControllerProfesional@create');
+Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
+Route::post('profesionales/registrar','ControllerProfesional@crear');
 Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarExcel');
-Route::post('import-profesional', 'ControllerProfesional@importarCSV');
+Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarCSVinformatica');
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarCSVsistemas');

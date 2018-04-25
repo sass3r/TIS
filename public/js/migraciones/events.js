@@ -29,11 +29,13 @@ $(document).ready(function(){
                 modal_titulo.innerHTML = mensaje.titulo;
                 modal_mensaje.innerHTML = mensaje.mensaje;
                 if(repetidos != undefined){
-                    var buffer = "";
-                    repetidos.forEach(function(repetido){
-                        buffer += repetido.repetido + "<br/>";
-                    });
-                    modal_mensaje.innerHTML = buffer;
+                    if(repetidos.length > 0){
+                        var buffer = "";
+                        repetidos.forEach(function(repetido){
+                            buffer += repetido.repetido + "<br/>";
+                        });
+                        modal_mensaje.innerHTML = buffer;
+                    }
                 }
             }
         }
