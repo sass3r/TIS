@@ -8,7 +8,6 @@
     <link href="{{ asset('css/material_icons.css') }}" rel="stylesheet">
     <!--Import materialize.css-->
     <link type="text/css" rel="stylesheet" href="{{ asset('css/materialize.min.css') }}"  media="screen,projection"/>
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('fonts/fontawesome/css/fontawesome.css') }}" rel="stylesheet">
 
     
