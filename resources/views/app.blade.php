@@ -9,6 +9,9 @@
     <link type="text/css" rel="stylesheet" href="{{ asset('css/materialize.min.css') }}"  media="screen,projection"/>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('fonts/fontawesome/css/fontawesome.css') }}" rel="stylesheet">
+    <script type="text/javascript" src="{{ asset('js/jquery.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('js/materialize.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('js/jquery.blockUI.js') }}"></script>
 
     <title>SAT</title>  
 
@@ -37,15 +40,6 @@
     </header>
 
     @yield('content')
-
-    <!--JavaScript at end of body for optimized loading-->
-    <script type="text/javascript" src="{{ asset('js/jquery.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/materialize.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/migraciones/events.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/profesionales/events.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/profesionales/registrar.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/areas/registrar.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/jquery.blockUI.js') }}"></script>
 
   </body>
   <br>

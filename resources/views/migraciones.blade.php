@@ -77,4 +77,6 @@
       </div>
     </div>
   </div>
+
+  <script type="text/javascript" src="{{ asset('js/migraciones/events.js') }}"></script>
 @stop
