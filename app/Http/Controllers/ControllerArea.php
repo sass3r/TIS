@@ -24,16 +24,19 @@ class ControllerArea extends Controller
 
     public function crear(Request $solicitud)
     {
+        Log::info("creando area");
         $area = new Area;
         $nombre = $solicitud->nombre;
+        $nombreNormalizado = $this->normaliza($nombre);
         $descripcion = $solicitud->descripcion;
         $subarea = $solicitud->subarea_id;
         $area->nombre = $nombre;
         $area->descripcion = $descripcion;
-        if(subarea != null)
+        $area->indice = $nombreNormalizado;
+        if($subarea != null)
             $area->subarea_id = $subarea;
         $area->save();
-        return "Area registrada satisfactoriamente";
+        return Response::json(array("titulo"=>"Correcto","mensaje" => "Area registrada satisfactoriamente"));
     }
 
     public function buscar($terminoBusqueda)
