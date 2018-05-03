@@ -1,4 +1,7 @@
 @extends('app')
+@section('head')
+<link href="{{ asset('css/app.css') }}" rel="stylesheet">
+@stop
 @section('content')
   <main>
     <div class="container">
@@ -10,5 +13,5 @@
           </center>
       </div>
     </div>
-  </main> 
+  </main>
 @stop

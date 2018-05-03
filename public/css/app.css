@@ -1,17 +1,17 @@
-.autocomplete-content .dropdown-content {
-   /* position: absolute;*/
+/*.autocomplete-content .dropdown-content {
+    position: absolute;
 		width: 300px;
-} 
+}*/
 
-/*footer {
+footer {
     position: absolute;
     bottom: 0px;
     width: 100%;
-}*/
+}
 /*input:-webkit-autofill,
-input:-webkit-autofill:hover, 
+input:-webkit-autofill:hover,
 input:-webkit-autofill:focus
-input:-webkit-autofill, 
+input:-webkit-autofill,
 textarea:-webkit-autofill,
 textarea:-webkit-autofill:hover
 textarea:-webkit-autofill:focus,

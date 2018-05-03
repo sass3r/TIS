@@ -1,20 +1,23 @@
 @extends('app')
+@section('head')
+<link href="{{ asset('css/app.css') }}" rel="stylesheet">
+@stop
 @section('content')
-	<div class="row"> 
+	<div class="row">
               <div class="col s6 offset-s3">
               <br>
               <div class="card">
                 <div class="card-content grey lighten-4 ">
-                  <div class="container"> 
+                  <div class="container">
                     <br><br><br>
-                    
-                    
+
+
                     <form class="col s12" id="form-areas" method="post" action="{{ url('areas/registrar') }}" >
 
                     	<h5 col s1>Asignaci&oacute;n de tribunal</h5><br>
 
                     	{{csrf_field()}}
-                      
+
 	                    <div class="row">
 	                        <div class="input-field col s12">
 	                          <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
@@ -35,11 +38,11 @@
                         </div>
                       </div>
                       <br>
-                    
+
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div> 
+        </div>
 @stop
