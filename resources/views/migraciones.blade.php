@@ -1,6 +1,16 @@
 @extends('app')
 @section('content')
-  <div id="modal" class="modal modal-fixed-footer">
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+    </div>
+  </div>
+
+  <div id="modal-text" class="modal modal-fixed-footer">
     <div class="modal-content">
       <h4 id="titulo">Titulo</h4>
       <p id="mensaje">Mensaje</p>
@@ -15,7 +25,7 @@
       <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
       </div>
       <div>
-      <strong>Por favor espere...</strong> 
+      <strong>Por favor espere...</strong>
       </div>
   </div>
 
@@ -39,9 +49,9 @@
                     <option value="import-area"><a href="#!">&Aacute;reas</a></option>
                     <option value="import-profesional"><a href="#!">Profesionales</a></option>
                     <option value="proyecto-sistemas"><a href="#!">Proyectos Sistemas</a></option>
-                    <option value="proyecto-informatica"><a href="#!">Proyectos Inform&aacute;tica</a></option>  
+                    <option value="proyecto-informatica"><a href="#!">Proyectos Inform&aacute;tica</a></option>
                   </select>
-                </div>   
+                </div>
               </div>
 
               <div class="row">
@@ -65,13 +75,13 @@
         <div class="card-content grey lighten-4">
           <div class="row">
             <div class="col l8 offset-l1 s6 m6">
-              <a class="waves-effect waves-red btn" type="submit" id="submit" method="post" href="/">Migrar</a>
+              <a class="waves-effect waves-red btn" type="submit" id="submit" method="post">Migrar</a>
             </div>
 
             <div class="col2  s6 m6">
-              <a class="waves-effect waves-red btn-flat col2" href="/">Cancelar</a>
+              <a class="waves-effect waves-red btn col2" href="/">Cancelar</a>
             </div>
-          </div>        
+          </div>
         </div>
 
       </div>

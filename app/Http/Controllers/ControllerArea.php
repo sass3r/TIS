@@ -29,12 +29,12 @@ class ControllerArea extends Controller
         $nombre = $solicitud->nombre;
         $nombreNormalizado = $this->normaliza($nombre);
         $descripcion = $solicitud->descripcion;
-        $subarea = $solicitud->subarea_id;
+        $areaId = $solicitud->area_id;
         $area->nombre = $nombre;
         $area->descripcion = $descripcion;
         $area->indice = $nombreNormalizado;
-        if($subarea != null)
-            $area->subarea_id = $subarea;
+        if($areaId != null)
+            $area->area_id = $areaId;
         $area->save();
         return Response::json(array("titulo"=>"Correcto","mensaje" => "Area registrada satisfactoriamente"));
     }
@@ -119,7 +119,7 @@ class ControllerArea extends Controller
                 $nombre = $columnas['1'];
                 $descripcion = $columnas['2'];
                 $subarea = $columnas['3'];
-                if( $codigo == "codigo" && $nombre == "nombre" && $descripcion == "descripcion" && $subarea == "codigo_subarea")
+                if( $codigo == "codigo" && $nombre == "nombre" && $descripcion == "descripcion" && $subarea == "cod_are")
                     $respuesta = true;
             }
         }
@@ -145,7 +145,7 @@ class ControllerArea extends Controller
                 $codigoArea = $fila->codigo;
                 $nombre = trim($fila->nombre);
                 $nombreNormalizado = $this->normaliza($nombre);
-                if(!$this->existeIdArea($codigoArea) && !$this->existeArea($fila))
+                if(!$this->existeIdArea($codigoArea))
                 {
                     $area = new Area;
                     Log::info("codigo area " . $codigoArea);
@@ -157,16 +157,16 @@ class ControllerArea extends Controller
                         Log::info("modificarId " . $idActual);
                     }
                     $descripcion = $fila->descripcion;
-                    $subAreaId = intval($fila->codigo_subarea);
+                    $areaId = intval($fila->cod_are);
                     $this->identificarArea($area,$fila);
                     $area->descripcion = $descripcion;
-                    Log::info("subarea_id " . $subAreaId);
+                    Log::info("area_id " . $areaId);
                     $this->relacionarSubArea($area,$fila,$areasPendientes);
                     $area->save();
                 }
                 else
                 {
-                    $repetido = "area existente id: " .$codigoArea ." nombre: " .$nombreNormalizado;
+                    $repetido = "area existente id: " .$codigoArea ." nombre: " .$nombre;
                     Log::info($repetido);
                     array_push($repetidos,array("repetido"=>$repetido));
                 }
@@ -180,14 +180,14 @@ class ControllerArea extends Controller
         Log::info("relacionando subareas pendientes");
         foreach($areasPendientes as $pendiente)
         {
-            $area_id = $pendiente['id'];
-            $subarea_id = intval($pendiente['subarea_id']);
+            $idArea = $pendiente['id'];
+            $area_id = intval($pendiente['cod_are']);
             $fila = $pendiente['fila'];
-            $area = Area::find($area_id);
+            $area = Area::find($idArea);
             Log::info("Actualizando " . $area->nombre . " id " . $area->id);
-            Log::info("Relacionando subarea_id " . $subarea_id  );
+            Log::info("Relacionando area_id " . $area_id  );
             $area->update([
-                'subarea_id' => $subarea_id
+                'area_id' => $area_id
             ]);
             $this->identificarArea($area,$fila);
             $actualizacion = Array();
@@ -203,26 +203,26 @@ class ControllerArea extends Controller
     private function relacionarSubArea($area,$fila,&$areasPendientes)
     {
         $idActual = $area->idActual();
-        $subAreaId = intval($fila->codigo_subarea);
-        if($subAreaId != 0)
+        $areaId = intval($fila->cod_are);
+        if($areaId != 0)
         {
-            if($subAreaId < $idActual)
+            if($areaId < $idActual)
             {
-                Log::info("subarea menor relacionar");
-                $area->subarea_id = $subAreaId;
+                Log::info("area menor relacionar");
+                $area->area_id = $areaId;
             }
 
-            if($subAreaId > $idActual)
+            if($areaId > $idActual)
             {
-                Log::info("subarea mayor pendiente");
+                Log::info("area mayor pendiente");
                 array_push($areasPendientes,array(
                     'id' => $idActual,
-                    'subarea_id' => $subAreaId,
+                    'cod_are' => $areaId,
                     'fila' => $fila
                 ));
             }
 
-            if($subAreaId == $idActual)
+            if($areaId == $idActual)
             {
                 Log::info("Exception bucle encontrado: " .$idActual);
             }
@@ -246,9 +246,9 @@ class ControllerArea extends Controller
         $nombreNormalizado = $this->normaliza($nombre);
         $area = Area::where('indice',$nombreNormalizado)->first();
         if($area != null){
-            $subAreaId = $area->codigo_subarea;
-            $nuevaSubAreaId = $nuevaArea->codigo_subarea;
-            if($subAreaId == $nuevaSubAreaId)
+            $areaId = $area->cod_are;
+            $nuevaAreaId = $nuevaArea->cod_are;
+            if($areaId == $nuevaAreaId)
                 $respuesta = true;
         }
         return $respuesta;
@@ -258,11 +258,11 @@ class ControllerArea extends Controller
     {
         $nombre = trim($fila->nombre);
         $nombreNormalizado = $this->normaliza($nombre);
-		$codigo = $fila->codigo;
-        $subAreaId = intval($fila->codigo_subarea);
-        if($subAreaId != 0)
+		    $codigo = $fila->codigo;
+        $areaId = intval($fila->cod_are);
+        if($areaId != 0)
         {
-            $areaPadre = Area::where('id',$subAreaId)->first();
+            $areaPadre = Area::where('id',$areaId)->first();
             $nombreAreaPadre = "";
             $indiceAreaPadre = "";
             if($areaPadre != null)
