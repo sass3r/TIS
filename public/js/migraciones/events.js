@@ -1,14 +1,14 @@
 var form = $('.form-excel');
+var submit_button = $('#submit');
+var modal = $('#modal');
+var modal_titulo = $('#titulo')[0];
+var modal_mensaje = $('#mensaje')[0];
 
 $(document).ready(function(){
-    var submit_button = $('#submit');
-	var modal = $('#modal');
-    var modal_titulo = $('#titulo')[0];
-    var modal_mensaje = $('#mensaje')[0];
-
     $('select').formSelect();
 
     submit_button.click(function(){
+        if(validarFormulario()){
         console.log('submit');
         var archivoExcel = $('#excelFile')[0].files[0];
         var action = $('.form-excel').attr('action');
@@ -48,8 +48,63 @@ $(document).ready(function(){
             }
         });
 		xmlHttpReq.send(formData);
+    }
     });
 });
+
+function validarFormulario(){
+    var res = true;
+    var select = $('#option');
+    var fichero = $('#excelFile')[0].files[0];
+    var mensaje = {};
+
+    if(select.val() == null){
+        res = res && false;
+        mensaje['mensaje']="Categoria de importacion no seleccionada";
+        modal.modal();
+		modal.modal('open');
+        modal_titulo.innerHTML = "Error";
+        modal_mensaje.innerHTML = mensaje['mensaje'];
+    }else{
+        if(fichero == undefined){
+            res = res && false;
+            mensaje['mensaje']="fichero no seleccionado";
+            modal.modal('open');
+            modal_titulo.innerHTML = "Error";
+            modal_mensaje.innerHTML = mensaje['mensaje'];
+        }else{
+            res = res && true;
+            let nombreArchivo = fichero.name;
+            let extension = obtenerExtension(nombreArchivo);
+            if(extension == "xlsx"){
+                res = res && true;
+                if(fichero.size > 3145728){
+                    res = res && false;
+                    mensaje['mensaje'] = "el fichero no debe exeder los 3MB";
+                    modal.modal('open');
+                    modal_titulo.innerHTML = "Error";
+                    modal_mensaje.innerHTML = mensaje['mensaje'];
+                }else{
+                    res = res && true;
+                }
+            }else{
+                res = res && false;
+                mensaje['mensaje'] = "el archivo enviado no es excel";
+                modal.modal('open');
+                modal_titulo.innerHTML = "Error";
+                modal_mensaje.innerHTML = mensaje['mensaje'];
+            }
+        
+        }
+    }
+    return res;
+} 
+
+function obtenerExtension(nombreArchivo){
+    let pos = nombreArchivo.indexOf('.') + 1;
+    var extension = nombreArchivo.substring(pos);
+    return extension;
+}
 
 function cambio(){
     let select = $('#option');

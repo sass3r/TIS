@@ -1,4 +1,7 @@
 @extends('app')
+@section('head')
+<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+@stop
 @section('content')
   <div id="modal" class="modal">
     <div class="modal-content">
@@ -62,7 +65,7 @@
                   </div>
 
                   <div class="file-path-wrapper">
-                    <input class="file-path validate" type="text" placeholder= "Elija el archivo para la migraci&oacute;n">
+                    <input class="file-path validate" type="text" placeholder= "Elija el archivo para la migraci&oacute;n" required aria-required="true">
                   </div>
                 </div>
               </div>
