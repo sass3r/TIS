@@ -15,7 +15,7 @@
               <div class="card grey lighten-4">
                 <div class="card-content">
                   <center><i class="material-icons large">add</i></center>
-                  <center><a href="/registrarArea">Registrar &aacute;rea</a></center>
+                  <center><a href="/areas/registrar">Registrar &aacute;rea</a></center>
                 </div>
                 <div class="card-action">
                 </div>

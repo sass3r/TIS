@@ -1,10 +1,16 @@
-var form = $('.form-excel');
-var submit_button = $('#submit');
-var modal = $('#modal');
-var modal_titulo = $('#titulo')[0];
-var modal_mensaje = $('#mensaje')[0];
+var form;
+var submit_button;
+var modal;
+var modal_titulo;
+var modal_mensaje;
 
 $(document).ready(function(){
+    form = $('.form-excel');
+    submit_button = $('#submit');
+    modal = $('#modal');
+    modal_titulo = $('#titulo')[0];
+    modal_mensaje = $('#mensaje')[0];
+
     $('select').formSelect();
 
     submit_button.click(function(){
@@ -50,6 +56,8 @@ $(document).ready(function(){
 		xmlHttpReq.send(formData);
     }
     });
+
+
 });
 
 function validarFormulario(){

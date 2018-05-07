@@ -9,7 +9,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+      <a class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -19,7 +19,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+      <a class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -46,13 +46,13 @@
               {{csrf_field()}}
 
               <div class="row">
-                <div class="input-field col s12 m12">
+                <div class="input-field col s6 m6">
                   <select id="option" onchange="cambio()">
-                    <option value="" disabled selected>Seleccione categor&iacute;a</option>
-                    <option value="import-area"><a href="#!">&Aacute;reas</a></option>
-                    <option value="import-profesional"><a href="#!">Profesionales</a></option>
-                    <option value="proyecto-sistemas"><a href="#!">Proyectos Sistemas</a></option>
-                    <option value="proyecto-informatica"><a href="#!">Proyectos Inform&aacute;tica</a></option>
+                    <option value="" disabled selected><a>Seleccione categor&iacute;a</a></option>
+                    <option value="import-area"><a>&Aacute;reas</a></option>
+                    <option value="import-profesional"><a>Profesionales</a></option>
+                    <option value="proyecto-sistemas"><a>Proyectos Sistemas</a></option>
+                    <option value="proyecto-informatica"><a>Proyectos Inform&aacute;tica</a></option>
                   </select>
                 </div>
               </div>

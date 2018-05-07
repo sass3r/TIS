@@ -24,19 +24,28 @@ class ControllerArea extends Controller
 
     public function crear(Request $solicitud)
     {
-        Log::info("creando area");
-        $area = new Area;
+		$mensaje = Array();
         $nombre = $solicitud->nombre;
         $nombreNormalizado = $this->normaliza($nombre);
-        $descripcion = $solicitud->descripcion;
-        $areaId = $solicitud->area_id;
-        $area->nombre = $nombre;
-        $area->descripcion = $descripcion;
-        $area->indice = $nombreNormalizado;
-        if($areaId != null)
-            $area->area_id = $areaId;
-        $area->save();
-        return Response::json(array("titulo"=>"Correcto","mensaje" => "Area registrada satisfactoriamente"));
+        if(!$this->existeAreaRepetida($nombreNormalizado)){
+            $descripcion = $solicitud->descripcion;
+            $areaId = $solicitud->area_id;
+            Log::info("creando area");
+			Log::info("area_id" .$areaId);
+            $area = new Area;
+            $area->nombre = $nombre;
+            $area->descripcion = $descripcion;
+            $area->indice = $nombreNormalizado;
+            if($areaId != null){
+				Log::info("area_id" .$areaId);
+                $area->area_id = $areaId;
+			}
+            $area->save();
+            $mensaje = array("titulo"=>"Correcto","mensaje" => "Area registrada satisfactoriamente");       
+        }
+        else 
+            $mensaje = array("titulo"=>"Error","mensaje" => "La area especificada ya existe en la base de datos");       
+        return Response::json($mensaje);
     }
 
     public function buscar($terminoBusqueda)
@@ -80,7 +89,7 @@ class ControllerArea extends Controller
                         }
                         else
                         {
-                            Log::info("Archivo incorrecto");
+                            Log::info("Archivo no corresponde a areas");
                             $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas");
                         }
 					});
@@ -131,7 +140,9 @@ class ControllerArea extends Controller
         $respuesta = false;
         $tipoArchivo = $archivo->getClientMimeType();
         if($tipoArchivo == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        {
             $respuesta = true;
+        }
         return $respuesta;
     }
 
@@ -251,6 +262,15 @@ class ControllerArea extends Controller
             if($areaId == $nuevaAreaId)
                 $respuesta = true;
         }
+        return $respuesta;
+    }
+
+    private function existeAreaRepetida($nombreNormalizado)
+    {
+        $respuesta = false;
+        $area = Area::where('indice',$nombreNormalizado)->first();
+        if($area != null)
+            $respuesta = true;
         return $respuesta;
     }
 
