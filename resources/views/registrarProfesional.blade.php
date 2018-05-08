@@ -162,8 +162,7 @@
               </div>
             </div> 
           </div>
-          
-          <div class="card-content grey lighten-4">
+         
             <div class="row">
               <div class="col s8 push-s1">
                 <a class="waves-effect waves-red btn type="submit" id="submit-profesional" name="newProf"  method="post" onsubmit="validateProf();" href="/gestorDatos" col5>Añadir</a>
@@ -172,7 +171,7 @@
                 <a class="waves-effect waves-red btn-flat col5" href="/gestorDatos">Cancelar</a>
               </div>
             </div>        
-          </div> 
+         
 
         </div>
       </div>

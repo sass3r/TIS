@@ -1,0 +1,22 @@
+ .check {
+    color:green;
+    display:none;
+ }
+
+ .cancel {
+    color:red;
+    display:none;
+ }
+
+ .text-ok {
+    /*color:green !important;*/
+    display:none;
+ }
+
+ .text-error {
+    color:red !important;
+ }
+
+ .mensaje {
+    display:none;
+ }

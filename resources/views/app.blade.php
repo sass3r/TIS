@@ -11,12 +11,12 @@
     <script type="text/javascript" src="{{ asset('js/jquery.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/materialize.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/jquery.blockUI.js') }}"></script>
-
-    <title>SAT</title>  
+    @yield('head')
+    <title>SAT</title>
 
   </head>
   <body>
-    <header>     
+    <header>
       <nav>
         <div class="nav-wrapper col s12 m12 l12 indigo darken-2">
           <a href="#" class="brand-logo left regular-text">SAT</a>
