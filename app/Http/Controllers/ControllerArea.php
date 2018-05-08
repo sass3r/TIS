@@ -41,10 +41,10 @@ class ControllerArea extends Controller
                 $area->area_id = $areaId;
 			}
             $area->save();
-            $mensaje = array("titulo"=>"Correcto","mensaje" => "Area registrada satisfactoriamente");       
+            $mensaje = array("titulo"=>"Correcto","mensaje" => "Area registrada satisfactoriamente");
         }
-        else 
-            $mensaje = array("titulo"=>"Error","mensaje" => "La area especificada ya existe en la base de datos");       
+        else
+            $mensaje = array("titulo"=>"Error","mensaje" => "La area especificada ya existe en la base de datos");
         return Response::json($mensaje);
     }
 
@@ -90,14 +90,14 @@ class ControllerArea extends Controller
                         else
                         {
                             Log::info("Archivo no corresponde a areas");
-                            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas");
+                            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas <br/> Por favor, inténtelo de nuevo");
                         }
 					});
 				}
 				else
 				{
 					Log::info("Archivo incorrecto");
-                    $mensaje = array("titulo"=>"Error","mensaje"=>"El formato del archivo enviado debe ser Excel");
+                    $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel <br/> Por favor, inténtelo de nuevo");
 				}
 
             }
@@ -183,7 +183,7 @@ class ControllerArea extends Controller
                 }
             }
             $this->relacionarSubAreasPendientes($areasPendientes);
-		    $mensaje = array("titulo"=>"Correcto","mensaje"=>"Proceso Completado","repetidos"=>$repetidos);
+		    $mensaje = array("titulo"=>"Correcto","mensaje"=>"Proceso Completado <br/> Migración exitosa","repetidos"=>$repetidos);
     }
 
     private function relacionarSubAreasPendientes(&$areasPendientes)

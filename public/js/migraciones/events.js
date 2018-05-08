@@ -36,7 +36,7 @@ $(document).ready(function(){
                 modal_mensaje.innerHTML = mensaje.mensaje;
                 if(repetidos != undefined){
                     if(repetidos.length > 0){
-                        var buffer = "";
+                        var buffer = "No se pudo migrar los siguientes registros repetidos: <br/>";
                         repetidos.forEach(function(repetido){
                             buffer += repetido.repetido + "<br/>";
                         });
@@ -65,18 +65,18 @@ function validarFormulario(){
     var select = $('#option');
     var fichero = $('#excelFile')[0].files[0];
     var mensaje = {};
+    modal.modal();
 
     if(select.val() == null){
         res = res && false;
-        mensaje['mensaje']="Categoria de importacion no seleccionada";
-        modal.modal();
-		modal.modal('open');
+        mensaje['mensaje']="Por favor, seleccione una categoría de migración";
+		    modal.modal('open');
         modal_titulo.innerHTML = "Error";
         modal_mensaje.innerHTML = mensaje['mensaje'];
     }else{
         if(fichero == undefined){
             res = res && false;
-            mensaje['mensaje']="fichero no seleccionado";
+            mensaje['mensaje']="Por favor, seleccione un archivo para la migración";
             modal.modal('open');
             modal_titulo.innerHTML = "Error";
             modal_mensaje.innerHTML = mensaje['mensaje'];
@@ -88,7 +88,7 @@ function validarFormulario(){
                 res = res && true;
                 if(fichero.size > 3145728){
                     res = res && false;
-                    mensaje['mensaje'] = "el fichero no debe exeder los 3MB";
+                    mensaje['mensaje'] = "El archivo enviado no debe exceder los 3 MB <br/> Por favor, inténtelo de nuevo";
                     modal.modal('open');
                     modal_titulo.innerHTML = "Error";
                     modal_mensaje.innerHTML = mensaje['mensaje'];
@@ -97,16 +97,16 @@ function validarFormulario(){
                 }
             }else{
                 res = res && false;
-                mensaje['mensaje'] = "el archivo enviado no es excel";
+                mensaje['mensaje'] = "El archivo enviado no corresponde al formato Excel <br/> Por favor, inténtelo de nuevo";
                 modal.modal('open');
                 modal_titulo.innerHTML = "Error";
                 modal_mensaje.innerHTML = mensaje['mensaje'];
             }
-        
+
         }
     }
     return res;
-} 
+}
 
 function obtenerExtension(nombreArchivo){
     let pos = nombreArchivo.indexOf('.') + 1;
@@ -119,5 +119,5 @@ function cambio(){
     let value = select.val();
     let url = "http://localhost:8000/";
     url += value;
-    form.attr('action',url); 
+    form.attr('action',url);
 }

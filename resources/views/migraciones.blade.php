@@ -9,7 +9,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+      <a href="/migraciones" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
     </div>
   </div>
 
