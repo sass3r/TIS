@@ -38,7 +38,7 @@
 
                       <div class="row">
                         <div class="input-field col s11">
-                          <input id="arName"  name="nombre" method="post" type="text"  class="validate" data-length="250"/>
+                          <input id="arName"  name="nombre" method="post" type="text"  class="validate" data-length="250" spellcheck="true" onchange="correccionNombre()"/>
                           <label for="arName">Nombre</label>
                           <p class="mensaje" id="mensaje-nombre">Ingrese un nombre valido</p>
                         </div>
@@ -49,7 +49,7 @@
 
                       <div class="row">
                         <div class="input-field col s11">
-                          <textarea id="textarea1"  method="post" name="descripcion" class="materialize-textarea"></textarea>
+                          <textarea id="textarea1"  method="post" name="descripcion" class="materialize-textarea validate" spellcheck="true" onchange="correccionDescripcion()"></textarea>
                           <label for="textarea1">Descripci&oacute;n</label>
                           <p class="mensaje" id="mensaje-descripcion">Ingrese una descripcion valida</p>
                         </div>
@@ -82,7 +82,7 @@
                       <div class="row">
                         <div class="col s8">
 
-      <a id="submit-area" class="waves-effect btn green">Aceptar</a>
+      <a id="submit-area" class="waves-effect waves-red btn">Aceptar</a>
                           <!--<a class="waves-effect waves-red btn-flat" type="submit" id="submit-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>--!>
                         </div>
                         <div class="col s4">
