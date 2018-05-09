@@ -1,5 +1,27 @@
 @extends('app')
+@section('head')
+<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+@stop
 @section('content')
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
+    </div>
+    <div class="modal-footer">
+      <a href="/profesionales/asignar-area" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+    </div>
+  </div>
+
+  <div id="block-div" style="height: 50px; display: none;">
+      <div>
+      <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
+      </div>
+      <div>
+      <strong>Por favor espere...</strong>
+      </div>
+  </div>
+
   <div class="row">
     <div class="col l6 offset-l3  s12 m12">
       <br>
@@ -8,52 +30,59 @@
           <div class="container">
           <br><br>
             <h5>Asignar &aacute;rea a profesional</h5>
-            <form class="form" id="form-asignar"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
+            <form class="form" id="form-asignar" name="form-asignacion"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
 		          <div class="row">
 			          <div class="col s12">
-          			  <div class="row">
-  			            <div class="input-field col s12">
-  			              <i class="material-icons prefix">search</i>
-  			              <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" class="autocomplete" autocomplete="off">
-  			              <label for="autocomplete-profesional">Buscar profesional</label>
-  			              <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
-  			            </div>
-  			          </div>
+                          <div class="row">
+                            <div class="input-field col s11">
+                              <i class="material-icons prefix">search</i>
+                              <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
+                              <label for="autocomplete-profesional">Buscar profesional</label>
+                              <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional valido</p>
+                              <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
+                            </div>
+                            <div class="col s1">
+                              <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
+                            </div>
+                          </div>
   			        </div>
   		        </div>
 
 		          <div class="row">
   			        <div class="col s12">
   			          <div class="row">
-  			            <div class="input-field col s12">
+  			            <div class="input-field col s11">
   			              <i class="material-icons prefix">search</i>
-  			              <input type="text" name="area" id="autocomplete-area" onKeyDown="queryArea()" class="autocomplete" autocomplete="off">
+  			              <input type="text" name="area" id="autocomplete-area" onKeyDown="queryArea()" onchange="correccionArea()" class="autocomplete" autocomplete="off">
   			              <label for="autocomplete-area">Buscar &aacute;rea</label>
+                          <p class="mensaje" id="mensaje-area">Ingrese un nombre de area valida</p>
   			              <input id="id_area" type="number" name="area_id" style="display: none;"/>
   			            </div>
+                        <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-area">cancel</i> 
+                        </div>
   			          </div>
             		</div>
   		        </div>
               <br>   
               <br>
-            </form>
-          </div>
-        </div>
-              <div class="card-content grey lighten-4">
+              <div class="card-content">
                 <div class="row">
                   <div class="col s6 ">
-                    <a class="waves-effect waves-red btn" type="submit" id="submit"  method="post" href="/gestorDatos" >Asignar</a>
+                    <a class="waves-effect waves-red btn" type="submit" id="submit"  method="post">Asignar</a>
                   </div>
                   <div class="col2 s6">
-                    <a class="waves-effect waves-red btn-flat col2" href="/gestorDatos">Cancelar</a>
+                    <a class="waves-effect waves-red btn col2" href="/gestorDatos">Cancelar</a>
                   </div>
                 </div>        
               </div> 
+            </form>
+          </div>
+        </div>
  
 
-            </form>
           </div>
         </div>
       </div>
