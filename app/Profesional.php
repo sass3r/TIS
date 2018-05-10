@@ -9,19 +9,23 @@ class Profesional extends Model
     protected $table = 'profesionales';
     protected $primaryKey = 'id';
 
-    public function titulos(){
-        return $this->hasMany('App\Titulo');
+    public function titulos()
+    {
+        return $this->belongsTo('App\Titulo');
     }
 
-    public function asignaAreas(){
+    public function asignaAreas()
+    {
       return $this->hasMany('App\AsignaArea');
     }
 
-    public function asignaTutor(){
-      return $this->hasMany('App\AsignaTutor');
+    public function asignaTribunales()
+    {
+      return $this->hasMany('App\AsignaTribunal');
     }
 
-    public function asignaTribunales(){
-      return $this->hasMany('App\AsignaTribunal');
+    public function exceptuarTutores()
+    {
+      return $this->hasMany('App\ExceptuarTutor');
     }
 }

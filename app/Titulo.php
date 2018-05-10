@@ -10,6 +10,10 @@ class Titulo extends Model
     protected $primaryKey = 'id';
 
     public function profesional(){
-        return $this->belongsTo('App\Profesional');
+        return $this->hasMany('App\Profesional');
+    }
+
+    public function tutor(){
+        return $this->hasMany('App\Tutor');
     }
 }

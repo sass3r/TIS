@@ -14,10 +14,7 @@ class CrearTablaTitulo extends Migration
     {
         Schema::create('titulos', function (Blueprint $table){
             $table->increments('id');
-            $table->integer('profesional_id');
-            $table->foreign('profesional_id')->references('id')->on('profesionales');
-            $table->string('profesion')->nullable();
-            $table->enum('grado_academico',['Lic.','Ing.','Msc.','Msc. Lic.','Msc. Ing.','PhD.']);
+            $table->string('nombre');
             $table->timestamp('updated_at');
             $table->timestamp('created_at');
         });
