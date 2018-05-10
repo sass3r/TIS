@@ -27,11 +27,6 @@ class ControllerModalidad extends Controller
         }
     }
 
-    public function existe($row);
-    {
-        $modalidad = Modalidad::where('nombre',$row);
-        return $modalidad->get(['id']);
-    }
     public function store(Request $request)
     {
         //
@@ -55,5 +50,37 @@ class ControllerModalidad extends Controller
     public function destroy($id)
     {
         //
+    }
+    public function importarModalidad(Request $request)
+    {
+        \Excel::load($request->excel,function($reader)
+        {
+            $excel = $reader->get();
+            $perfil = $excel;
+            $this->proyecto = $this->migrar($excel);
+        });
+        return $proyecto;
+    }
+    public function migrar($excel)
+    {
+      $mensaje = "no se a podido leer el archivo Excel";
+      foreach ($excel => $value)
+      {
+        if($value->nombre != NULL)
+        {
+          $existe = $this->existe($value);
+          if(!$existe)
+          {
+            $modalidad = new Modalidad;
+            $modalidad->nombre = $value->nombre;
+            $modalidad->descripcion = $value->descripcion;
+            $mensaje = "modalidad se inserto con exito";
+          }
+          else{
+            $mensaje = "la modalidad ya existe"
+          }
+        }
+      }
+      return $mensaje;
     }
 }

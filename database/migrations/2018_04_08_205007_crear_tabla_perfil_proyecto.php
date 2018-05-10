@@ -11,11 +11,20 @@ class CrearTablaPerfilProyecto extends Migration
           $table->increments('id');
           $table->string('codigo');
           $table->text('titulo');
-          $table->text('objetivo_general')->nullable();
           $table->string('descripcion')->nullable();
-          $table->date('fecha_inicio')->nullable();
-          $table->integer('periodo')->nullable();
-
+          $table->boolean('estado');
+          $table->integer('codigo_gestion_ini_proyecto');
+          $table->integer('codigo_gestion_fin_proyecto');
+          $table->integer('cod_ges_fec');
+          $table->integer('fecha_registro');
+          $table->integer('cod_mod');
+          $table->integer('cod_emp');
+          $table->text('objetivo_general')->nullable();
+          // $table->date('fecha_inicio')->nullable();
+          // $table->integer('periodo')->nullable();
+          //Indice de busqueda
+          $table->string('indice');
+          //
           $table->integer('area_id');
           $table->foreign('area_id')->references('id')->on('areas');
 
