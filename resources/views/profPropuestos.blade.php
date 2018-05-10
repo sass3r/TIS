@@ -2,14 +2,15 @@
 @section('content')
 	
 	<div class="row">
-    <div class="col l10 offset-l1 s12 m12">
+    <div class="col l8 offset-l2 s12 m12">
       <br><br>
       
       {{csrf_field()}}
-      <div class="container">
+      <div class="container col l10  offset-l1  s12 m12">
         <h5>Profesionales propuestos</h5>
         <div class="row">
-          <div class="input-field col s12">
+          <div class="input-field col l9 s12 m12">
+            <i class="material-icons prefix">search</i>
             <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" class="autocomplete" autocomplete="off">
             <label for="autocomplete-profesional">Buscar profesional</label>
             <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
@@ -17,13 +18,14 @@
         </div>
       </div>
 
-      <div class="card l8">
-        <div class="card-content">
-          <div class="container">
-            <form class="form" id="form-asignar"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
-        		  <div>
+      <div class="col l8 offset-l1 s12 m12">
+       <form class="form" id="form-asignar"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
+        <div class="card horizontal">
+          <div class="card-stacked">
+            <div class="card-content">
+             
                 <table class="highlight responsive-table">
-                  <h5>Profesionales habilitados</h5>
+                  <h2>Profesionales habilitados</h2>
                   <thead>
                     <tr>
                         <th>ID profesional</th>
@@ -50,22 +52,23 @@
                   </tbody>
                 </table>
               </div>
-              <br><br><br><br>
+              <br>
 
-            <div class="row">
-              <div class="col s6">
-                <a class="waves-effect waves-red btn" type="submit" id="submit" href="/" method="post">Asignar</a>
-              </div>
-              <div class="col2">
-                <a class="waves-effect waves-red  btn" href="/">Cancelar</a>
-              </div>
+              <div class="card-content">
+                <div class="row">
+                  <div class="col l4 s6 ">
+                    <a class="waves-effect waves-blue btn" type="submit" id="submit" href="/" method="post">Asignar</a>
+                  </div>
+                  <div class="col2 l8 ">
+                    <a class="waves-effect waves-red btn col2" href="/gestorDatos">Cancelar</a>
+                  </div>
+                </div>        
+              </div> 
             </div>
-          <br>
-          
-            </form>
           </div>
         </div>
-      </div>
+      </form>
+
     </div>
   </div>
 @stop

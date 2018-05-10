@@ -9,7 +9,7 @@
         <br><br><br>
           <center>
             <img src="images/main.png">
-            <h4>Sistema de asignaci&oacute;n de tribunales para proyectos finales de grado</h4>
+            <h5>Sistema de asignaci&oacute;n de tribunales para proyectos finales de grado</h5>
           </center>
       </div>
     </div>

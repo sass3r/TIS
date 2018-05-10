@@ -21,9 +21,12 @@
         <div class="nav-wrapper col s12 m12 l12 indigo darken-2">
           <a href="#" class="brand-logo left regular-text">SAT</a>
           <ul id="nav-mobile" class="right hide-on-med-and-down">
+            <!--li><a href="/trial1">abreme</a></li-->
+            <li><a href="/">Inicio</a></li>
             <li><a href="/migraciones">Migrar Registros</a></li>
             <li><a href="/asigTribunal">Asignar tribunal</a></li>
             <li><a href="/gestorDatos">Gestor de datos</a></li>
+
             <!-- Dropdown Trigger -->
             <li><a class="dropdown-button" href="#!" data-activates="dropdown1"><i class="material-icons right">perm_identity</i></a></li>
           </ul>

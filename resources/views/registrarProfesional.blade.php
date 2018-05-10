@@ -1,8 +1,8 @@
-@extends('app')
+@extends('app1')
 @section('content')
 
   <div class="row">
-    <div class="col l6 offset-l3 s12 m12">
+    <div class="col l6 offset-l3 s12 m12"><br>
       <div class="card">
         <div class="card-content grey lighten-5">
           <div class="container"> 
@@ -65,12 +65,13 @@
                   <div class="row">
                     <div class="file-field input-field col s12">
                   
-                      <div class="btn red">
+                      <div class="waves-effect waves-blue btn">
                         <span>Cargar fotograf&iacute;a</span>
                           <input id="photoFile" onclick="checkFile();" method="post" type="file" name="fotografia">
                       </div>
                   
                       <div class="file-path-wrapper">
+                        <!--<span>Elegir archivo</span>-->
                         <input class="file-path validate" type="text" id="pFilePath">
                       </div>
                   
@@ -78,7 +79,7 @@
                   </div>
                     
                   <div class="row">
-                    <div class="input-field col s10">
+                    <div class="input-field col s12">
                       <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" required>
                       <label for="email" data-error="wrong">Correo Electr&oacute;nico *</label>
                     </div>
@@ -106,14 +107,10 @@
                   </div>
 
                   <div class="row">
-                    <form class="col s12">
-                      <div class="row">
-                        <div class="input-field col s10">
-                          <textarea id="textarea1" class="materialize-textarea" name="perfil"></textarea>
-                          <label for="textarea1">Perfil</label>
-                        </div>
-                      </div>
-                    </form>
+                    <div class="input-field col s10">
+                      <textarea id="textarea1" class="materialize-textarea" name="perfil"></textarea>
+                      <label for="textarea1">Perfil</label>
+                    </div>
                   </div>
                     
                   <div class="row">
@@ -156,23 +153,19 @@
                       </label>
                     </div>  
                   </div>
-                  <p>* Campos requeridos</p> 
-
+                  <p>* Campos requeridos</p><br>
+                  <div class="row">
+                    <div class="col s8 push-s1">
+                      <a class="waves-effect waves-blue btn" type="submit" id="submit-profesional" name="newProf"  method="post" onsubmit="validateProf();" href="/gestorDatos" col5>Añadir</a>
+                    </div>
+                    <div class="col s3">
+                      <a class="waves-effect waves-red btn-flat col5" href="/gestorDatos">Cancelar</a>
+                    </div>
+                  </div>  
                 </form>
               </div>
             </div> 
-          </div>
-         
-            <div class="row">
-              <div class="col s8 push-s1">
-                <a class="waves-effect waves-red btn type="submit" id="submit-profesional" name="newProf"  method="post" onsubmit="validateProf();" href="/gestorDatos" col5>Añadir</a>
-              </div>
-              <div class="col s4">
-                <a class="waves-effect waves-red btn-flat col5" href="/gestorDatos">Cancelar</a>
-              </div>
-            </div>        
-         
-
+          </div>      
         </div>
       </div>
     </div>

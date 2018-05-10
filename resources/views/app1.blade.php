@@ -23,6 +23,7 @@
           <a href="#" class="brand-logo left regular-text">SAT</a>
           
           <ul id="nav-mobile" class="right hide-on-med-and-down">
+            <li><a href="/">Inicio</a></li>
             <li><a href="/migraciones">Migrar Registros</a></li>
             <li><a href="/asigTribunal">Asignar tribunal</a></li>
             <li><a href="/gestorDatos">Gestor de datos</a></li>

@@ -40,6 +40,7 @@
                               <i class="material-icons prefix">search</i>
                               <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
                               <label for="autocomplete-profesional">Buscar profesional</label>
+                               <!--<i class="material-icons">add</i>-->
                               <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional valido</p>
                               <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
                             </div>
