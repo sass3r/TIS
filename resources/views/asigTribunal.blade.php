@@ -125,7 +125,6 @@
                           </p>
                         </td>
                       </tr>
-
                     </tbody>
                   </table>
                 </div>
@@ -147,7 +146,7 @@
                 <div class="card-action">
                   <div class="row">
                     <div class="col s6 m6">
-                      <a class="waves-effect waves-red btn" type="submit" id="submit-idp" name="submit-idp" onsubmit="validateAsigTrib.js" href="/profPropuestos" method="post">Asignar</a>
+                      <a class="waves-effect waves-blue btn" type="submit" id="submit-idp" name="submit-idp" onsubmit="validateAsigTrib.js" href="/profPropuestos" method="post">Asignar</a>
                     </div>
                     <div class="col2 s6 m6">
                       <a class="waves-effect waves-red col5 btn" href="/">Cancelar</a>

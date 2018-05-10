@@ -47,8 +47,8 @@
   <br>
   <footer class="page-footer #d32f2f red darken-2">
     <div class="footer-copyright">
-      <div class="container">
-        <a class="grey-text text-lighten-4 right" href="#!">© 2018 CS-UMSS</a>
+      <div class="">
+        <a class="grey-text text-lighten-4" href="#!">&nbsp;&nbsp;&nbsp;&nbsp;© 2018 CS-UMSS</a>
       </div>
     </div>
   </footer>
