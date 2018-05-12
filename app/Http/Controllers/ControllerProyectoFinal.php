@@ -26,7 +26,7 @@ class ControllerProyectoFinal extends Controller
         \Excel::load($request->excel,function($reader)
         {
             $excel = $reader->get();
-            $perfil = $excel->['2'];
+            $perfil = $excel['2'];
             dd($excel);
             $proyecto = $this->migrar($excel);
         });
@@ -46,7 +46,7 @@ class ControllerProyectoFinal extends Controller
                   $proyecto = $this->insertarproyecto($lista);
                 }
                 else{
-                  log::("el proyecto"..$proyecto->id."".$proyecto->titulo." ya existe")
+                  log::info("el proyecto" . $proyecto->id . " " . $proyecto->titulo . "ya existe");
                   $proyecto = "el proyecto ya existe";
                 }
               }
@@ -54,7 +54,7 @@ class ControllerProyectoFinal extends Controller
                 break;
               }
          }
-         return $proyecto
+         return $proyecto;
     }
     public function insertarproyecto($lista){
       $proyecto = new PerfilProyecto;

@@ -60,8 +60,4 @@ class ControllerAsignacionTribunal extends Controller
       }
       return $exceptuarTutor;
     }
-<<<<<<< HEAD
-
-=======
->>>>>>> 4806bebb2c42580b2def05d9e65e1a9e60e1c253
-}
+  }
