@@ -9,7 +9,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="/migraciones" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+      <a href="/migraciones" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -19,7 +19,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+      <a class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -46,27 +46,36 @@
               {{csrf_field()}}
 
               <div class="row">
-                <div class="input-field col s6 m6">
-                  <select id="option" onchange="cambio()">
+                <div class="col input-field s11 m11">
+                  <select id="option" onchange="cambio();correccionSelect()">
                     <option value="" disabled selected><a>Seleccione categor&iacute;a</a></option>
                     <option value="import-area"><a>&Aacute;reas</a></option>
                     <option value="import-profesional"><a>Profesionales</a></option>
                     <option value="proyecto-sistemas"><a>Proyectos Sistemas</a></option>
                     <option value="proyecto-informatica"><a>Proyectos Inform&aacute;tica</a></option>
                   </select>
+                  <p class="mensaje" id="mensaje-categoria">Seleccione una categoría de migración</p>
+                </div>
+                <div class="col s1 m1">
+                  <i class="material-icons check" id="verificar-categoria">check</i> 
                 </div>
               </div>
 
               <div class="row">
-                <div class="file-field input-field col s12 m12">
+                <div class="file-field input-field col s11 m11">
                   <div class="btn ">
                     <span id="btn-text">Archivo</span>
                     <input type="file" id="excelFile" name="excel"  class="validate">
                   </div>
 
                   <div class="file-path-wrapper">
-                    <input class="file-path validate" type="text" placeholder= "Elija el archivo para la migraci&oacute;n" required aria-required="true">
+                    <input class="file-path validate" id="file-path" type="text" onchange="correccionArchivo()" placeholder= "Elija el archivo para la migraci&oacute;n" required aria-required="true">
                   </div>
+                  <p class="mensaje" id="mensaje-archivo">Seleccione un archivo excel para la migración</p>
+                  <p class="mensaje" id="mensaje-peso">El archivo enviado no debe exceder los 3 MB</p>
+                </div>
+                <div class="col s1 m1">
+                  <i class="material-icons check" id="verificar-archivo">check</i> 
                 </div>
               </div>
               <br>

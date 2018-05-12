@@ -3,6 +3,7 @@ var submit_button;
 var modal;
 var modal_titulo;
 var modal_mensaje;
+var errorForm;
 
 $(document).ready(function(){
     form = $('.form-excel');
@@ -10,100 +11,126 @@ $(document).ready(function(){
     modal = $('#modal');
     modal_titulo = $('#titulo')[0];
     modal_mensaje = $('#mensaje')[0];
-
+    errorForm = false;
     $('select').formSelect();
+	let caret = $('.caret');
+	caret[0].style.display = "none";
 
     submit_button.click(function(){
         if(validarFormulario()){
-        console.log('submit');
-        var archivoExcel = $('#excelFile')[0].files[0];
-        var action = $('.form-excel').attr('action');
-        console.log(action);
-        var xmlHttpReq = new XMLHttpRequest();
-        var formData = new FormData(document.forms.namedItem("form-file"));
-        xmlHttpReq.open("POST",action,true);
-		xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-		xmlHttpReq.onreadystatechange = function(respuesta) {
-            if (xmlHttpReq.readyState == 4) {
-				var mensaje = JSON.parse(respuesta.target.response);
-                var repetidos = mensaje.repetidos;
-                $.unblockUI();
-				console.log('exito');
-				modal.modal();
-				modal.modal('open');
-				console.log(mensaje);
-                modal_titulo.innerHTML = mensaje.titulo;
-                modal_mensaje.innerHTML = mensaje.mensaje;
-                if(repetidos != undefined){
-                    if(repetidos.length > 0){
-                        var buffer = "No se pudo migrar los siguientes registros repetidos: <br/>";
-                        repetidos.forEach(function(repetido){
-                            buffer += repetido.repetido + "<br/>";
-                        });
-                        modal_mensaje.innerHTML = buffer;
-                    }
-                }
-            }
-        }
-        $.blockUI({
-            message: $('#block-div'),
-            css: {
-                border: 'none',
-                backgroundColor: 'transparent',
-                color: '#fff'
-            }
-        });
-		xmlHttpReq.send(formData);
-    }
+			console.log('submit');
+			var archivoExcel = $('#excelFile')[0].files[0];
+			var action = $('.form-excel').attr('action');
+			console.log(action);
+			var xmlHttpReq = new XMLHttpRequest();
+			var formData = new FormData(document.forms.namedItem("form-file"));
+			xmlHttpReq.open("POST",action,true);
+			xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+			xmlHttpReq.onreadystatechange = function(respuesta) {
+				if (xmlHttpReq.readyState == 4) {
+					var mensaje = JSON.parse(respuesta.target.response);
+					var repetidos = mensaje.repetidos;
+					$.unblockUI();
+					console.log('exito');
+					modal.modal();
+					modal.modal('open');
+					console.log(mensaje);
+					modal_titulo.innerHTML = mensaje.titulo;
+					modal_mensaje.innerHTML = mensaje.mensaje;
+					if(repetidos != undefined){
+						if(repetidos.length > 0){
+							var buffer = "No se pudo migrar los siguientes registros repetidos: <br/>";
+							repetidos.forEach(function(repetido){
+								buffer += repetido.repetido + "<br/>";
+							});
+							modal_mensaje.innerHTML = buffer;
+						}
+					}
+				}
+			}
+			$.blockUI({
+				message: $('#block-div'),
+				css: {
+					border: 'none',
+					backgroundColor: 'transparent',
+					color: '#fff'
+				}
+			});
+			xmlHttpReq.send(formData);
+    	}else{
+			errorForm = true;
+		}
     });
-
-
 });
 
 function validarFormulario(){
-    var res = true;
-    var select = $('#option');
-    var fichero = $('#excelFile')[0].files[0];
-    var mensaje = {};
-    modal.modal();
+    let res = true;
+    let select = $('#option');
+    let selectInput = $('.select-wrapper')[0].childNodes[0];
+    let archivoInput = $('#file-path')[0];
+    let archivo = $('#excelFile')[0].files[0];
+	let iconoSelect = $('#verificar-categoria')[0];
+    let iconoArchivo = $('#verificar-archivo')[0];
+	let mensajeSelect = $('#mensaje-categoria')[0];
+	let mensajeArchivo = $('#mensaje-archivo')[0];
+	let mensajePeso = $('#mensaje-peso')[0];
+    let mensaje = {};
 
-    if(select.val() == null){
-        res = res && false;
-        mensaje['mensaje']="Por favor, seleccione una categoría de migración";
-		    modal.modal('open');
-        modal_titulo.innerHTML = "Error";
-        modal_mensaje.innerHTML = mensaje['mensaje'];
-    }else{
-        if(fichero == undefined){
-            res = res && false;
-            mensaje['mensaje']="Por favor, seleccione un archivo para la migración";
-            modal.modal('open');
-            modal_titulo.innerHTML = "Error";
-            modal_mensaje.innerHTML = mensaje['mensaje'];
-        }else{
+	if(select.val() != null){
+		res = res && true;
+		iconoSelect.className = "material-icons check";
+        iconoSelect.innerHTML = "check";
+        iconoSelect.style.display = "block";
+        selectInput.className = "select-dropdown dropdown-trigger valid";
+		mensajeSelect.className = "text-ok";
+	}else{
+		res = res && false;
+		iconoSelect.className = "material-icons cancel";
+        iconoSelect.innerHTML = "cancel";
+        iconoSelect.style.display = "block";
+        selectInput.className = "select-dropdown dropdown-trigger invalid";
+		mensajeSelect.className = "text-error";
+	}
+
+	if(archivo != undefined){
+        let nombreArchivo = archivo.name;
+        let extension = obtenerExtension(nombreArchivo);
+        if(extension == "xlsx"){
             res = res && true;
-            let nombreArchivo = fichero.name;
-            let extension = obtenerExtension(nombreArchivo);
-            if(extension == "xlsx"){
+            if(archivo.size < 3145728){
                 res = res && true;
-                if(fichero.size > 3145728){
-                    res = res && false;
-                    mensaje['mensaje'] = "El archivo enviado no debe exceder los 3 MB <br/> Por favor, inténtelo de nuevo";
-                    modal.modal('open');
-                    modal_titulo.innerHTML = "Error";
-                    modal_mensaje.innerHTML = mensaje['mensaje'];
-                }else{
-                    res = res && true;
-                }
+                iconoArchivo.className = "material-icons check";
+                iconoArchivo.innerHTML = "check";
+                iconoArchivo.style.display = "block";
+        		archivoInput.className = "file-path validate valid";
+                mensajeArchivo.className = "text-ok";
+				mensajePeso.className = "text-ok";
             }else{
                 res = res && false;
-                mensaje['mensaje'] = "El archivo enviado no corresponde al formato Excel <br/> Por favor, inténtelo de nuevo";
-                modal.modal('open');
-                modal_titulo.innerHTML = "Error";
-                modal_mensaje.innerHTML = mensaje['mensaje'];
+                iconoArchivo.className = "material-icons cancel";
+                iconoArchivo.innerHTML = "cancel";
+                iconoArchivo.style.display = "block";
+        		archivoInput.className = "file-path validate invalid";
+                mensajeArchivo.className = "text-ok";
+				mensajePeso.className = "text-error";
             }
-
+        }else{
+                res = res && false;
+                iconoArchivo.className = "material-icons cancel";
+                iconoArchivo.innerHTML = "cancel";
+                iconoArchivo.style.display = "block";
+        		archivoInput.className = "file-path validate invalid";
+                mensajeArchivo.className = "text-error";
+				mensajePeso.className = "text-ok";
         }
+	}else{
+		res = res && false;
+		iconoArchivo.className = "material-icons cancel";
+        iconoArchivo.innerHTML = "cancel";
+        iconoArchivo.style.display = "block";
+        archivoInput.className = "file-path validate invalid";
+		mensajeArchivo.className = "text-error";
+		mensajePeso.className = "text-ok";
     }
     return res;
 }
@@ -120,4 +147,32 @@ function cambio(){
     let url = "http://localhost:8000/";
     url += value;
     form.attr('action',url);
+}
+
+function correccionSelect(){ 
+    let selectInput = $('.select-wrapper')[0].childNodes[0]; 
+	let iconoSelect = $('#verificar-categoria')[0]; 
+	let mensajeSelect = $('#mensaje-categoria')[0];
+    if(errorForm){ 
+		iconoSelect.className = "material-icons check";
+        iconoSelect.innerHTML = "cancel";
+        iconoSelect.style.display = "none";
+        selectInput.className = "select-dropdown dropdown-trigger valid";
+		mensajeSelect.className = "text-ok";
+    }
+}
+
+function correccionArchivo(){ 
+    let archivoInput = $('#file-path')[0];
+    let iconoArchivo = $('#verificar-archivo')[0];
+	let mensajeArchivo = $('#mensaje-archivo')[0];
+	let mensajePeso = $('#mensaje-peso')[0];
+    if(errorForm){ 
+		iconoArchivo.className = "material-icons check";
+        iconoArchivo.innerHTML = "cancel";
+        iconoArchivo.style.display = "none";
+        archivoInput.className = "file-path validate valid";
+		mensajeArchivo.className = "text-ok";
+		mensajePeso.className = "text-ok";
+    }
 }
