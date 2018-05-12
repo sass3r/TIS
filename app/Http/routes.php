@@ -83,5 +83,7 @@ Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarExcel');
 Route::post('import-profesional', 'ControllerProfesional@importarExcel');
-Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarCSVinformatica');
-Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarCSVsistemas');
+//*****************************************************************************
+//Migracion de Proyectos
+Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
+Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera');

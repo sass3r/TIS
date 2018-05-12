@@ -22,45 +22,51 @@ class ControllerProyectoFinal extends Controller
 
     public function importarExcelCarrera(Request $request)
     {
+        $mensaje =array();
         Log::info("Iniciando importacion proyecto");
-        \Excel::load($request->excel,function($reader)
+        \Excel::load($request->excel,function($reader) use (&$mensaje)
         {
+          // $perfil = $excel;
             $excel = $reader->get();
-            $perfil = $excel['2'];
-            dd($excel);
-            $proyecto = $this->migrar($excel);
+            $excel_proyecto = $excel['2'];
+            // dd($excel_proyecto);
+            $this->migrar($excel_proyecto,$mensaje);
         });
-        return $proyecto;
-        // $fecha = getDate();
-        // return json_encode($this->mensaje($fecha));
+
+        return $mensaje;
     }
 
-    public function migrar($excel)
+    public function migrar($excel,&$mensaje)
     {
-          foreach ($perfil as $lista)
+          $repetidos = array();
+          foreach ($excel as $lista)
           {
               if($lista->nombre != NULL)
               {
-                $exite = $this->existe($lista);
-                if(!$exite){
-                  $proyecto = $this->insertarproyecto($lista);
+                $existe = $this->existe($lista);
+                if($existe == false){
+                  $this->insertarproyecto($lista, $mensaje);
                 }
                 else{
-                  log::info("el proyecto" . $proyecto->id . " " . $proyecto->titulo . "ya existe");
-                  $proyecto = "el proyecto ya existe";
+                  $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
+                  array_push($repetidos, array('repetido'=>$cadena));
+                  $mensaje = array('mensaje'=>"el proyecto ya existe", 'repetido'=>$repetidos);
                 }
               }
               else{
                 break;
               }
          }
-         return $proyecto;
+         return $mensaje;
     }
-    public function insertarproyecto($lista){
+    public function insertarproyecto($lista,&$mensaje){
+      //dd($lista);
       $proyecto = new PerfilProyecto;
-      $proyecto->codigo = $lista->codigo;
+      $proyecto->id = $lista->codigo;
       $proyecto->codigo_proyecto = $lista->codigo_tesis;
       $proyecto->titulo = $lista->nombre;
+      $nombreNormalizado = $this->normaliza($lista->titulo);
+      $proyecto->indice = $nombreNormalizado;
       $proyecto->descripcion = $lista->descripcion;
       $proyecto->estado = $lista->estado;
       $proyecto->codigo_gestion_ini_proyecto = $lista->cod_ges_per_ini;
@@ -74,12 +80,21 @@ class ControllerProyectoFinal extends Controller
       $proyecto->area_emp = $lista->cod_are_emp;
       $proyecto->objetivo_general = $lista->objetivo_gral;
       $proyecto->save();
-      return "se inserto con exito";
+      // dd($proyecto);
+      $mensaje = array('mensaje'=>"se inserto con exito");
+      return $mensaje;
     }
 
     public function existe($lista){
-        $existe = PerfilProyecto::where('titulo',$lista->nombre)->get();
-        return $existe;
+        // dd($lista);
+        $respuesta = false;
+        $existe = PerfilProyecto::where("titulo",'=',$lista->nombre)
+                                ->where('codigo_proyecto','=',$lista->codigo_tesis)->get();
+        if($existe != NULL)
+        {
+          $respuesta = true;
+        }
+        return $respuesta;
     }
 
     public function normaliza($cadena)
@@ -91,7 +106,7 @@ class ControllerProyectoFinal extends Controller
         $cadena = strtolower($cadena);
         return utf8_encode($cadena);
     }
-    public function mensaje($fecha)
+    public function mensaje($fecha,&$mensaje)
     {
         $rangoInicial ='';
         $rangoFinal   ='';
