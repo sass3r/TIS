@@ -14,7 +14,7 @@ class CrearTablaProfesional extends Migration
             $table->string('apellido_paterno');
             $table->string('apellido_materno')->nullable();
             $table->string('perfil')->nullable();
-            $table->enum('carga_horaria',['Tiempo Completo','Tiempo Parcial'])->nullable();
+            //$table->enum('carga_horaria',['Tiempo Completo','Tiempo Parcial'])->nullable();
             $table->string('telefono')->nullable();
             $table->string('direccion')->nullable();
             $table->string('email')->nullable();
@@ -22,7 +22,7 @@ class CrearTablaProfesional extends Migration
             $table->string('fotografia')->nullable();
             $table->integer('titulo_id');
             $table->foreign('titulo_id')->references('id')->on('titulos');
-            $table->string('cod_cuenta')->nullable();
+            //$table->string('cod_cuenta')->nullable();
             $table->boolean('estado');
             $table->string('indice')->unique();
             $table->timestamp('updated_at');

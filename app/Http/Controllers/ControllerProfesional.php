@@ -10,6 +10,8 @@ use Maatwebsite\Excel\Collections\RowCollection;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\ControllerTitulo;
+use App\Http\Controllers\ControllerTutor;
 use App\Profesional;
 use App\Titulo;
 use Log;
@@ -95,11 +97,19 @@ class ControllerProfesional extends Controller
 					$archivoExcel = $solicitud->excel;
 					\Excel::load($archivoExcel,function($lector) use (&$mensaje)
 					{
-						$hojaExcel = $lector->get();
-						$validacionExcelProfesional = $this->validarExcelProfesional($hojaExcel);
-                        if($validacionExcelProfesional)
+                        $excel = $lector->get();
+                        dd($excel);
+						$validacionExcel = $this->validarExcel($excel);
+                        if($validacionExcel)
                         {
-                            $this->procesarDatosExcel($hojaExcel,$mensaje);
+                            $hojaTitulo = $excel['0'];
+                            $hojaDocente = $excel['1'];
+                            $hojaTutor = $excel['2'];
+                            $controllerTitulo = new ControllerTitulo;
+                            $controllerTutor = new ControllerTutor;
+                            $controllerTitulo->procesarDatosExcel($hojaTitulo,$mensaje);
+                            $controllerTutor->procesarDatosExcel($hojaTutor,$mensaje);
+                            $this->procesarDatosExcel($hojaDocente,$mensaje);
                         }
                         else
                         {
@@ -138,20 +148,20 @@ class ControllerProfesional extends Controller
             if($arraySize >= 13)
             {
                 $columnas = array_keys($arrayFila);
-                $nombre = $columnas['0'];
-                $apellidoPaterno = $columnas['1'];
-                $apellidoMaterno = $columnas['2'];
-                $correo = $columnas['3'];
-                $tituloDocente = $columnas['4'];
-                $cargaHoraria = $columnas['5'];
-                $nombreCuenta = $columnas['6'];
-                $telefono = $columnas['7'];
-                $direccion = $columnas['8'];
-                $perfil = $columnas['9'];
-                $contrasena = $columnas['10'];
-                $ci = $columnas['11'];
-                $codSis = $columnas['12'];
-                if( $nombre == "nombre" && $apellidoPaterno == "apellido_paterno" && $apellidoMaterno == "apellido_materno" && $correo == "correo" && $tituloDocente == "titulo_docente" && $cargaHoraria == "carga_horaria" && $nombreCuenta == "nombre_cuenta" && $telefono == "telefono" && $direccion == "direccion" && $perfil == "perfil" && $contrasena == "contrasena_cuenta" && $ci == "ci" && $codSis == "cod_sis" )
+                $codigo = $columnas['0'];
+                $nombre = $columnas['1'];
+                $apellidoPaterno = $columnas['2'];
+                $apellidoMaterno = $columnas['3'];
+                $perfil = $columnas['4'];
+                $telefono = $columnas['5'];
+                $direccion = $columnas['6'];
+                $correo = $columnas['7'];
+                $ci = $columnas['8'];
+                $dirFoto = $columnas['9'];
+                $codigoTitulo = $columnas['10'];
+                $codigoTipo = $columnas['11'];
+                $codigoCuenta = $columnas['12'];
+                if( $codigo == "codigo" && $nombre == "nombre" && $apellidoPaterno == "ape_pat" && $apellidoMaterno == "ape_mat" && $perfil == "perfil" && $telefono == "telefono" && $direccion == "direccion" && $correo == "correo" && $ci == "ci" && $dirFoto == "dir_fot" && $codigoTitulo == "cod_tit" && $codigoTipo == "cod_tip" && $codigoCuenta == "cod_cue" )
                     $respuesta = true;
             }
         }
@@ -173,34 +183,35 @@ class ControllerProfesional extends Controller
         $repetidos = Array();
         foreach($hojaExcel as $fila) 
         {
+            $codigo = $fila->codigo;
             $nombre = $fila->nombre;
-            $apellido_paterno = $fila->apellido_paterno;
-            $nombre_normal = $this->normaliza($nombre);
-            $apellido_normal = $this->normaliza($apellido_paterno);
-            $indice = $nombre_normal . " " . $apellido_normal;
-            if(!$this->existeIndiceProfesional($indice))
+            $apellidoPaterno = $fila->ape_pat;
+            $apellidoMaterno = $fila->ape_mat;
+            $nombreNormal = $this->normaliza($nombre);
+            $apellidoPatNormal = $this->normaliza($apellidoPaterno);
+            $apellidoMatNormal = $this->normaliza($apellidoMaterno);
+            $indice = $nombreNormal . " " . $apellidoPatNormal . " " . $apellidoMatNormal;
+            $correo = $fila->correo;
+            $telefono = $fila->telefono;
+            $direccion = $fila->direccion;
+            $perfil = $fila->perfil;
+            $ci = $fila->ci;
+            $codigoTitulo = $fila->cod_tit;
+            if(!$this->existeIdProfesional($codigo))
             {
                 $profesional = new Profesional;
-                $titulo = new Titulo;
+                $profesional->id = $codigo;
                 $profesional->nombre = $nombre;
                 $profesional->indice = $indice;
-                $profesional->apellido_paterno = $apellido_paterno;
-                $profesional->apellido_materno = $fila->apellido_materno;
-                $profesional->email = $fila->correo;
-                $profesional->carga_horaria = $fila->carga_horaria;
-                $profesional->nombre_cuenta = $fila->nombre_cuenta;
-                $profesional->telefono = $fila->telefono;
-                $profesional->direccion = $fila->direccion;
-                $profesional->fotografia = $fila->perfil ;
-                //$profesional->contrasenia = $fila->contrasena_cuenta;
-                $profesional->ci = $fila->ci;
-                $profesional->codigo_sis = $fila->cod_sis;
-                $profesional->docente = True;
-                $profesional->estado = 'Habilitado';
+                $profesional->apellido_paterno = $apellidoPaterno;
+                $profesional->apellido_materno = $apellidoMaterno;
+                $profesional->email = $correo;
+                $profesional->telefono = $telefono; 
+                $profesional->direccion = $direccion; 
+                $profesional->ci = $ci; 
+                $profesional->estado = true;
+                $profesional->titulo_id = $codigoTitulo;
                 $profesional->save();
-                $titulo->profesional_id = $profesional->id;
-                $titulo->grado_academico = $fila->titulo_docente ;
-                $titulo->save();
             }
             else
             {
@@ -217,6 +228,15 @@ class ControllerProfesional extends Controller
     {
         $respuesta = false;
         $profesional = Profesional::where('indice',$indice)->first();
+        if($profesional != null)
+            $respuesta = true;
+        return $respuesta;
+    }
+
+    private function existeIdProfesional($codigo)
+    {
+        $respuesta = false;
+        $profesional = Profesional::where('id',$codigo)->first();
         if($profesional != null)
             $respuesta = true;
         return $respuesta;
