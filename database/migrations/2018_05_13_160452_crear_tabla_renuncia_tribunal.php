@@ -5,7 +5,7 @@ use Illuminate\Database\Migrations\Migration;
 
 class CrearTablaRenunciaTribunal extends Migration
 {
-  
+
   public function up()
   {
     Schema::create('renuncia_tribunal', function (Blueprint $table) {

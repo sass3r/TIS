@@ -15,6 +15,7 @@ class CrearTablaProyectoEstudiante extends Migration
 
           $table->timestamp('updated_at');
           $table->timestamp('created_at');
+          
         });
 
   }

@@ -9,14 +9,14 @@ class CrearTablaPerfilProyecto extends Migration
   {
       Schema::create('proyectos',function(Blueprint $table){
         $table->increments('id');
-        $table->string('codigo_proyecto');
-        $table->text('titulo');
+        $table->string('codigo_proyecto')->nullable();
+        $table->text('titulo')->nullable();
         $table->text('descripcion')->nullable();
         $table->boolean('estado');
         $table->integer('codigo_gestion_ini_proyecto');
         $table->integer('codigo_gestion_fin_proyecto');
         $table->integer('cod_ges_fec')->nullable();
-        $table->integer('fecha_registro')->nullable();
+        $table->string('fecha_registro')->nullable();
         $table->integer('cod_mod')->nullable();
         $table->integer('cod_emp')->nullable();
         $table->integer('area_emp')->nullable();
@@ -29,10 +29,10 @@ class CrearTablaPerfilProyecto extends Migration
 
         // $table->integer('carrera_id');
         // $table->foreign('carrera_id')->references('id')->on('carreras');
-        
 
 
-        $table->integer('modalidad_id');
+
+        $table->integer('modalidad_id')->nullable();
         $table->foreign('modalidad_id')->references('id')->on('modalidades');
 
         $table->timestamp('updated_at');

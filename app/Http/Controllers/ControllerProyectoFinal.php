@@ -126,6 +126,7 @@ class ControllerProyectoFinal extends Controller
               if($lista->nombre != NULL)
               {
                 $existe = $this->existe($lista);
+
                 if($existe == false){
                   $this->insertarproyecto($lista, $mensaje);
                 }
@@ -143,6 +144,7 @@ class ControllerProyectoFinal extends Controller
     }
     public function insertarproyecto($lista,&$mensaje){
       //dd($lista);
+      // dd($lista);
       $proyecto = new PerfilProyecto;
       $proyecto->id = $lista->codigo;
       $proyecto->codigo_proyecto = $lista->codigo_tesis;
@@ -171,7 +173,8 @@ class ControllerProyectoFinal extends Controller
         // dd($lista);
         $respuesta = false;
         $existe = PerfilProyecto::where("titulo",'=',$lista->nombre)
-                                ->where('codigo_proyecto','=',$lista->codigo_tesis)->get();
+                                ->where('codigo_proyecto','=',$lista->codigo_tesis)->get()->last();
+        // dd($existe);
         if($existe != NULL)
         {
           $respuesta = true;
