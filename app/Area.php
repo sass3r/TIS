@@ -13,9 +13,13 @@ class Area extends Model
 
     protected $primaryKey = 'id';
 
-    public function proyectos()
-    {
-        return $this->hasMany('App\PerfilProyecto');
+    // public function proyectos()
+    // {
+    //     return $this->hasMany('App\PerfilProyecto');
+    // }
+
+    public function areaProyecto(){
+      return $this->hasMany('App\AreaProyecto');
     }
 
     public function asignaAreas()

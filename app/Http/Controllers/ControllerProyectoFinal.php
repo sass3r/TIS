@@ -98,7 +98,7 @@ class ControllerProyectoFinal extends Controller
                 // $objetivo_general = ($columnas['13'] == "") ? true : false;
                 $res = ($columna01 && $columna23 && $columna46 && $columna78 && $columna910 && $columna1112 && $columna1314);
                 // dd($res);
-                if($columna01 && $columna23 && $columna46 && $columna78 && $columna910 && $columna1112 && $columna1314)
+                if($res)
                 {
                   $respuesta = true;
                 }

@@ -60,4 +60,30 @@ class ControllerAsignacionTribunal extends Controller
       }
       return $exceptuarTutor;
     }
+    public function existeProyecto(Requests $proyecto){
+        $mensaje = Array;
+        $id_proyecto = PerfilProyecto::where('titulo',$proyecto)->get()->last();
+        if($id_proyecto == NULL){
+          $mensaje = array('titulo'=>$proyecto,'mensaje'=>"no se encuentra registrado");
+        }
+        $id_proyecto = PerfilProyecto::where('id',$proyecto)->get()->last();
+        if($id_proyecto == NULL){
+          $mensaje = array('titulo'=>$proyecto,'mensaje'=>"no se encuentra registrado");
+        }
+        return $mensaje;
+    }
+
+    public function idProyecto(Requests $proyecto){
+      $id_proyecto = PerfilProyecto::where('titulo',$proyecto)->get()->last();
+      $id = $id_proyecto->id;
+      $this->exceptuarTutores($id);
+    }
+    public function exceptuarTutores($id_proyecto){
+      $id_tutor = ProyectoTutor::where('id_proyecto',$id_proyecto)->get()->last();
+      $id_tutor = $id_tutor->id_tutor>;
+      $id_exception_tutor = ExceptuarTutor::where('tutor_id',$id_tutor)->get()->last();
+      $id_exception_tutor = $id_exception_tutor->profesional_id;
+      $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
+      return $profesional;
+    }
   }

@@ -14,23 +14,29 @@ class PerfilProyecto extends Model
     public function modalidad(){
         return $this->belongsTo('App\Modalidad');
     }
-    public function carrera(){
-        return $this->belongsTo('App\Carrera');
+    public function areaProyecto(){
+        return $this->hasMany('App\AreaProyecto');
     }
-    public function area(){
-        return $this->belongsTo('App\Area');
+    public function proyectoTutor(){
+        return $this->hasMany('App\ProyectoTutor');
     }
-    public function estudiantes(){
-        return $this->hasMany('App\Estudiante');
-    }
+    // public function area(){
+    //     return $this->belongsTo('App\Area');
+    // }
+    // public function estudiantes(){
+    //     return $this->hasMany('App\Estudiante');
+    // }
     public function objetivos_especificos(){
         return $this->hasMany('App\ObjetivoEspecifico');
     }
-    public function asignaTutor(){
-      return $this->hasMany('App\AsignaTutor');
-    }
+    // public function gestion(){
+    //   return $this->belongsTo('App\Gestion');
+    // }
     public function asignaTribunales(){
       return $this->hasMany('App\AsignaTribunal');
+    }
+    public function proyectoEstudiante(){
+      return $this->hasMany('App\ProyectoEstudiante');
     }
 
 }

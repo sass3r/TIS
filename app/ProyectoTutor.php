@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AsignaTutor extends Model
+class ProyectoTutor extends Model
 {
     protected $table = 'asigna_tutores';
     protected $primaryKey = 'id';

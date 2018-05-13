@@ -9,7 +9,7 @@ class Estudiante extends Model
     protected $table = 'estudiantes';
     protected $primaryKey ='id';
 
-    public function proyecto(){
-        return $this->belongsTo('App\PerfilProyecto');
+    public function proyectoEstudiante(){
+        return $this->hasMany('App\ProyectoEstudiante');
     }
 }

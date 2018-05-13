@@ -10,6 +10,6 @@ class ObjetivoEspecifico extends Model
     protected $primaryKey = 'id';
 
     public function proyecto(){
-        return $this->belongsTo('PerfilProyecto');
+        return $this->belongsTo('App\PerfilProyecto');
     }
 }

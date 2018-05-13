@@ -13,7 +13,9 @@ class Tutor extends Model
     {
         return $this->belongsTo('App\Titulo');
     }
-
+    public function proyectoTutor(){
+      return $this->hasMany('App\ProyectoTutor');
+    }
     public function exceptuarTutores()
     {
       return $this->hasMany('App\ExceptuarTutor');
