@@ -8,6 +8,12 @@ footer {
     bottom: 0px;
     width: 100%;
 }
+
+.mainPic{
+	padding: 100px 0 0 100px;
+	
+}
+
 /*input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus

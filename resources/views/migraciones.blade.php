@@ -86,12 +86,16 @@
 
         <div class="card-content grey lighten-4">
           <div class="row">
-            <div class="col l8 offset-l1 s6 m6">
-              <a class="waves-effect waves-red btn" type="submit" id="submit" method="post">Migrar</a>
+            <div class="col l6 m6 s6">
+              <center>
+                <a class="waves-effect waves-blue btn" type="submit" id="submit" method="post">Migrar</a>
+              </center>
             </div>
 
-            <div class="col2  s6 m6">
-              <a class="waves-effect waves-red btn col2" href="/">Cancelar</a>
+            <div class="col l6 m6 s6">
+              <center>
+                <a class="waves-effect waves-blue btn col2" href="/">Cancelar</a>
+              </center>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@
     <link href="{{ asset('css/material_icons.css') }}" rel="stylesheet">
     <!--Import materialize.css-->
     <link type="text/css" rel="stylesheet" href="{{ asset('css/materialize.min.css') }}"  media="screen,projection"/>
+
     <link href="{{ asset('fonts/fontawesome/css/fontawesome.css') }}" rel="stylesheet">
     <script type="text/javascript" src="{{ asset('js/jquery.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/materialize.js') }}"></script>
@@ -18,7 +19,7 @@
   <body>
     <header>
       <nav>
-        <div class="nav-wrapper col s12 m12 l12 indigo darken-2">
+        <div class="nav-wrapper col l12 m12  s12  indigo darken-2">
           <a href="#" class="brand-logo left regular-text">SAT</a>
           <ul id="nav-mobile" class="right hide-on-med-and-down">
             <!--li><a href="/trial1">abreme</a></li-->

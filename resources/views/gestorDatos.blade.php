@@ -4,50 +4,54 @@
 @stop
 @section('content')
 	<main>
-    <div class="container">
+    <div class="row">
       <br><br><br>
       <center><h4>Gestor de datos</h4></center>
       <br><br>
-      <div class="row">
-        <div class="col l4 m4 s12">
+      <div class="col l2"></div>
+      <div class="col l8">
+        <div class="col l4 m12 s12">
           <div class="row">
             <div class="col s12">
               <div class="card grey lighten-4">
-                <div class="card-content">
-                  <center><i class="material-icons large">add</i></center>
-                  <center><a href="/areas/registrar">Registrar &aacute;rea</a></center>
-                </div>
-                <div class="card-action">
-                </div>
+                <a href="/areas/registrar">
+                  <div class="card-content">
+                    <center><i class="material-icons large">add</i></center>
+                    <center>Registrar &aacute;rea</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
               </div>
             </div>
           </div>
         </div>
-        <div class="col l4 m4 s12">
+        <div class="col l4 m12 s12">
           <div class="row">
               <div class="col s12">
                 <div class="card grey lighten-4">
-                  <div class="card-content">
-                    <center><i class="material-icons large">group_add</i></center>
-                    <center><a href="/registrarProfesional">Registrar profesional</a></center>
-                  </div>
-                <div class="card-action">
-                </div>
+                  <a href="/registrarProfesional">
+                    <div class="card-content">
+                      <center><i class="material-icons large">group_add</i></center>
+                      <center>Registrar profesional</center>
+                    </div>
+                    <div class="card-action"></div>
+                  </a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col l4 m4 s12">
+        <div class="col l4 m12 s12">
           <div class="row">
             <div class="col s12">
               <div class="card grey lighten-4">
-                <div class="card-content">
-                  <center><i class="material-icons large">check</i></center>
-                  <center><a href="/profesionales/asignar-area">Asignar &aacute;rea a profesionales</a></center>
-                </div>
-                <div class="card-action">
-                </div>
+                <a href="/profesionales/asignar-area">
+                  <div class="card-content">
+                    <center><i class="material-icons large">check</i></center>
+                    <center>Asignar &aacute;rea a profesionales</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
               </div>
             </div>
           </div>

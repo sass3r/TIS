@@ -1,45 +1,67 @@
 @extends('app1')
+@section('head')
+<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+@stop
 @section('content')
 
   <div class="row">
     <div class="col l6 offset-l3 s12 m12"><br>
-      <div class="card">
-        <div class="card-content grey lighten-5">
+      <div class="card grey lighten-5">
+        <div class="card-content">
           <div class="container"> 
             <br>
             <h5>Registrar Profesional</h5>
               <div class="row">
-                <form class="col s12" id="form-prof" method="post" action="{{ url('profesionales/registrar') }}">
-
+                <form class="col s12" name="form-prof" id="form-prof" method="post" action="{{ url('profesionales/registrar') }}">
                   {{csrf_field()}}
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="firstName" method="post" oninput="validateAddProf()" type="text" class="validate" name="nombre" data-length="50" required maxlength="50">
+                      <input id="firstName" method="post" oninput="validateAddProf()" type="text" class="validate" name="nombre" data-length="50" maxlength="50" spellcheck="true" onchange="validateAddProf()">
                       <label for="firstName">Nombre(s) *</label>
+                      <p class="mensaje" id="mensaje-nombre">Ingrese un nombre v&aacute;lido</p>
+                    </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
                     </div>
                   </div>
       
                   <div class="row">
                     <div class="input-field col s6">
-                      <input id="patLastname" method="post" type="text" oninput="validateProf()" class="validate" name="apellido_paterno" data-length="25" maxlength="25" required>
+                      <input id="patLastname" method="post" type="text" oninput="validateProf()" class="validate" name="apellido_paterno" data-length="25" maxlength="25">
                       <label for="patLastname">Apellido Paterno *</label>
                     </div>
+                    <div class="col s1">
+                      <i class="material-icons cancel" id="verificar-apellidoPat">cancel</i> 
+                    </div>
+
 
                     <div class="input-field col s6">
-                      <input id="matLastname" method="post" type="text" oninput="validateProf()" class="validate" name="apellido_materno" data-length="25" maxlength="25" required>
+                      <input id="matLastname" method="post" type="text" oninput="validateProf()" class="validate" name="apellido_materno" data-length="25" maxlength="25">
                       <label for="matLastName">Apellido Materno</label>
                     </div>
+                    <div class="col s1">
+                      <i class="material-icons cancel" id="verificar-apellidoMat">cancel</i> 
+                    </div>
+
                   </div>
 
                   <div class="row">
                     <div class="input-field col s6">
-                      <input id="ci" method="post" type="text" oninput="validateProf()" class="validate" name="ci" data-length="15" maxlength="15" required>
+                      <input id="ci" method="post" type="text" oninput="validateProf()" class="validate" name="ci" data-length="15" maxlength="15">
                       <label for="ci">Carnet de identidad *</label>
                     </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-ci">cancel</i> 
+                    </div>
+
                     <div class="input-field col s6">
                       <input id="phone" method="post" type="text" oninput="validateProf()" class="validate" name="phone" data-length="8" minlength="7" maxlength="8">
                       <label for="phone">Tel&eacute;fono</label>                    
                     </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
+                    </div>
+
                   </div>
                     
                   <div class="row">
@@ -47,6 +69,10 @@
                       <input id="address" method="post" type="text" class="validate" name="direccion" data-length="50" maxlength="50">
                       <label for="address">Direcci&oacute;n</label>
                     </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
+                    </div>
+
                   </div>
 
                   <div class="row">
@@ -69,41 +95,57 @@
                         <span>Cargar fotograf&iacute;a</span>
                           <input id="photoFile" onclick="checkFile();" method="post" type="file" name="fotografia">
                       </div>
+
                   
                       <div class="file-path-wrapper">
                         <!--<span>Elegir archivo</span>-->
                         <input class="file-path validate" type="text" id="pFilePath">
                       </div>
-                  
+                      <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-filePhoto">cancel</i> 
+                      </div>
+
                     </div>
                   </div>
                     
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" required>
+                      <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" >
                       <label for="email" data-error="wrong">Correo Electr&oacute;nico *</label>
+                    </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-correo">cancel</i> 
                     </div>
                   </div>
                     
                   <div class="row">
                     <div class="input-field col s10">
-                      <input id="usrName" name="nombre_cuenta" method="post" type="text" class="validate" minlength="6"required>
+                      <input id="usrName" name="nombre_cuenta" method="post" type="text" class="validate" minlength="6">
                       <label for="usrName">Nombre de usuario</label>
                     </div>
+                    
                   </div>
                   
                   <div class="row">
                     <div class="input-field col s8">
-                      <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" required>
+                      <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" >
                       <label for="password">Contrase&ntilde;a *</label>
                     </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-pass">cancel</i> 
+                    </div>
+
                   </div>
                   
                   <div class="row">
                     <div class="input-field col s8">
-                      <input id="confPasswd" name="confPasswd"  method="post" type="password" class="validate" minlength="6"  required>
+                      <input id="confPasswd" name="confPasswd"  method="post" type="password" class="validate" minlength="6">
                       <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
                     </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-conf-pass">cancel</i> 
+                    </div>
+
                   </div>
 
                   <div class="row">
@@ -111,7 +153,11 @@
                       <textarea id="textarea1" class="materialize-textarea" name="perfil"></textarea>
                       <label for="textarea1">Perfil</label>
                     </div>
+                    <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-nom-usr">cancel</i> 
+                    </div>
                   </div>
+
                     
                   <div class="row">
                     <div class="col s12">
@@ -125,6 +171,9 @@
                               <input id="codSis"  method="post" name="cod_sis" method="post" type="text" class="validate" data-length="9" maxlength="9">
                               <label for="codSis">C&oacute;digo SIS</label>
                             </div>
+                            <div class="col s1">
+                              <i class="material-icons cancel" id="verificar-nom-usr">cancel</i> 
+                            </div>
                           </div>
                           
                           <div class="row">
@@ -135,7 +184,11 @@
                                 <option value="Tiempo Parcial" id="tp">Tiempo Parcial</option>
                               </select>
                               <label>Carga horaria</label>
-                            </div>  
+                            </div>
+                            <div class="col s1">
+                              <i class="material-icons cancel" id="verificar-nom-usr">cancel</i> 
+                            </div>
+  
                           </div>
 
                         </div>
@@ -151,17 +204,22 @@
                       <input type="checkbox" id="esAsignado" name="estado" method="post">
                       <span class="lever"></span>
                       </label>
-                    </div>  
+                    </div>
                   </div>
                   <p>* Campos requeridos</p><br>
                   <div class="row">
-                    <div class="col s8 push-s1">
-                      <a class="waves-effect waves-blue btn" type="submit" id="submit-profesional" name="newProf"  method="post" onsubmit="validateProf();" href="/gestorDatos" col5>Añadir</a>
+                    <div class="col l6 m6 s6">
+                      <center>
+                        <a class="waves-effect waves-blue btn" type="submit" id="submit-profesional" name="newProf"  method="post" onsubmit="validateProf();" href="/profesionales/registrar" col5>Añadir</a>
+                      </center>
                     </div>
-                    <div class="col s3">
-                      <a class="waves-effect waves-red btn-flat col5" href="/gestorDatos">Cancelar</a>
+                    <div class="col l6 m6 s6">
+                      <center>
+                        <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
+                      </center>
                     </div>
-                  </div>  
+                  </div> 
+
                 </form>
               </div>
             </div> 

@@ -10,7 +10,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="/areas/registrar" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
+      <a href="/areas/registrar" class="modal-action modal-close waves-effect btn">Aceptar</a>
     </div>
   </div>
 
@@ -24,13 +24,13 @@
   </div>
 
             <div class="row"> 
-              <div class="col s6 offset-s3">
+              <div class="col l6 offset-l3 m12 s12">
               <br>
               <div class="card">
-                <div class="card-content grey lighten-4 ">
+                <div class="card-content grey lighten-4">
                   <div class="container"> 
                     <br><br>
-                    <h4 col s1>Registrar &aacute;rea</h4>
+                    <h1 col s1>Registrar &aacute;rea</h1>
 
                     <form class="col s12" name="form-areas" id="form-areas" method="post" action="{{ url('areas/registrar') }}" >
 
@@ -40,7 +40,7 @@
                         <div class="input-field col s11">
                           <input id="arName"  name="nombre" method="post" type="text"  class="validate" data-length="250" spellcheck="true" onchange="correccionNombre()"/>
                           <label for="arName">Nombre</label>
-                          <p class="mensaje" id="mensaje-nombre">Ingrese un nombre valido</p>
+                          <p class="mensaje" id="mensaje-nombre">Ingrese un nombre v&aacute;lido</p>
                         </div>
                         <div class="col s1">
                           <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
@@ -51,7 +51,7 @@
                         <div class="input-field col s11">
                           <textarea id="textarea1"  method="post" name="descripcion" class="materialize-textarea validate" spellcheck="true" onchange="correccionDescripcion()"></textarea>
                           <label for="textarea1">Descripci&oacute;n</label>
-                          <p class="mensaje" id="mensaje-descripcion">Ingrese una descripcion valida</p>
+                          <p class="mensaje" id="mensaje-descripcion">Ingrese una descripci&oacute;n v&aacute;lida</p>
                         </div>
                         <div class="col s1">
                           <i class="material-icons cancel" id="verificar-descripcion">cancel</i> 
@@ -83,11 +83,11 @@
                         <div class="col s8">
 
       <a id="submit-area" class="waves-effect waves-red btn">Aceptar</a>
-                          <!--<a class="waves-effect waves-red btn-flat" type="submit" id="submit-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>--!>
+                          <!--<a class="waves-effect waves-blue btn" type="submit" id="submit-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>--!>
                         </div>
                         <div class="col s4">
 
-      <a class="waves-effect waves-red btn" href="/">Cancelar</a>
+      <a class="waves-effect waves-blue btn" href="/">Cancelar</a>
                         </div>
                       </div>
                       <br>

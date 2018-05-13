@@ -38,9 +38,9 @@
  }
 
  .input-field input[type=text].valid {
-	 border-bottom: 1px solid #303f9f !important;
+	 border-bottom: 1px solid #3c5a96 !important;
 	 box-shadow: 0 1px 0 0 #303f9f !important;
- }
+	}
 
  .input-field input[type=text].invalid {
 	 border-bottom: 1px solid #D32F2F !important;
@@ -60,3 +60,9 @@
  .input-field .prefix.active {
 	 color: #000;
  }
+
+ .nav-div{
+ 	padding: 5px 0 0 0;
+ }
+		
+}

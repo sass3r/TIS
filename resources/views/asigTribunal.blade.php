@@ -4,8 +4,8 @@
 @stop
 @section('content')
 	<div class="row">
-    <div class="col s6 offset-s3">
-      <form class="col s12 m12" id="form-areas" method="post" action="{{ url('areas/registrar') }}" >
+    <div class="col l8 offset-l2 s12 m12">
+      <form class="" id="form-areas" method="post" action="{{ url('areas/registrar') }}" >
         <br>
       	{{csrf_field()}}
 
@@ -19,11 +19,11 @@
             <label for="idProy">Inserte el nombre del proyecto o nombre del estudiante a buscar</label>
           </div>
       
-          <div class="col l12 s12 m12">
-            <div class="card horizontal">
-            <div class="card-stacked">
-              <div class="card-content">
-                <h5>Proyectos encontrados</h5>
+          <div class="col s12 m12">
+            <div class="card horizontal grey lighten-5">
+              <div class="card-stacked">
+                <div class="card-content s12 m12">
+                  <h2>Proyectos encontrados</h2>
                   <table class="highlight responsive-table">
                     <thead>
                       <tr>
@@ -145,17 +145,21 @@
 
                 <div class="card-action">
                   <div class="row">
-                    <div class="col s6 m6">
-                      <a class="waves-effect waves-blue btn" type="submit" id="submit-idp" name="submit-idp" onsubmit="validateAsigTrib.js" href="/profPropuestos" method="post">Asignar</a>
+                    <div class="col l6 m6 s6">
+                      <center>
+                        <a class="waves-effect waves-blue btn" type="submit" id="submit-idp" name="submit-idp" onsubmit="validateAsigTrib.js" href="/profPropuestos" method="post">Asignar</a>
+                      </center>
                     </div>
-                    <div class="col2 s6 m6">
-                      <a class="waves-effect waves-red col5 btn" href="/">Cancelar</a>
+                    <div class="col l6 m6 s6">
+                      <center>
+                        <a class="waves-effect waves-red col5 btn" href="/">Cancelar</a>
+                      </center>
                     </div>
                   </div>
                 </div>
+
               </div>
             </div>
-          </div>
           </div>
         </div>
       </form>

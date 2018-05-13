@@ -51,12 +51,16 @@
 
             <br>
             <div class="row">
-              <div class="col s6">
-                <a class="waves-effect waves-red btn" type="submit" id="submit-areas" name="addArea" onsubmit="validateArea.js" href="/gestorDatos" method="post">Aceptar</a>
+              <div class="col l6 m6 s6">
+                <center>
+                  <a class="waves-effect waves-blue btn" type="submit" id="submit-areas" name="addArea" onsubmit="validateArea.js" href="/gestorDatos" method="post">Aceptar</a>
+                </center>
               </div>
   
-              <div class="col2 ">
-                <a class="waves-effect waves-red col5 btn" href="/gestorDatos">Cancelar</a>
+              <div class="col l6 m6 s6">
+                <center>
+                  <a class="waves-effect waves-blue col5 btn" href="/gestorDatos">Cancelar</a>
+                </center>
               </div>
             </div>
             <br>

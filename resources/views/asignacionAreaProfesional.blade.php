@@ -26,10 +26,10 @@
     <div class="col l6 offset-l3  s12 m12">
       <br>
       <div class="card">
-        <div class="card-content">
+        <div class="card-content grey lighten-4">
           <div class="container">
           <br><br>
-            <h5>Asignar &aacute;rea a profesional</h5>
+            <h5>Asignar &aacute;rea a profesional</h5><br>
             <form class="form" id="form-asignar" name="form-asignacion"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
@@ -67,15 +67,18 @@
   			          </div>
             		</div>
   		        </div>
-              <br>   
-              <br>
-              <div class="card-content">
-                <div class="row">
-                  <div class="col s6 ">
-                    <a class="waves-effect waves-red btn" type="submit" id="submit"  method="post">Asignar</a>
+              
+              <div class="row">
+                <div class="card-content">
+                  <div class="col l6 m6 s6">
+                    <center>
+                      <a class="waves-effect waves-blue btn" type="submit" id="submit"  method="post">Asignar</a>
+                    </center>
                   </div>
-                  <div class="col2 s6">
-                    <a class="waves-effect waves-red btn col2" href="/gestorDatos">Cancelar</a>
+                  <div class="col l6 m6 s6">
+                    <center>
+                      <a class="waves-effect waves-blue btn col2" href="/gestorDatos">Cancelar</a>
+                    </center>
                   </div>
                 </div>        
               </div> 

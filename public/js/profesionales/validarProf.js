@@ -1,8 +1,6 @@
 /*
 	Validate professional's form
 */
-function validateProf(){
-	
 	var profName = document.getElementById("firstName");
 	
 	var patLastname = document.querySelector("#patLastname").value;
@@ -39,7 +37,8 @@ function validateProf(){
 	var expresionAlf = /^[a-zA-Z]*$/;
 
 	var expresionAlfnum1 = /^[a-zA-Z]*$/;
-	
+
+function validateProf(){		
 	/*validate professional's name*/
 	if(profName == ""){
 		alert("Nombre es un campo requerido");
@@ -48,7 +47,6 @@ function validateProf(){
 	} 
 	else
 	{
-		
 		var nameLength = profName.length;
 		if (nameLength > 50) {
 			document.querySelector("label[for = 'firstName']").innerHTML += "<br>Solo se admiten 50 caracteres.";
@@ -56,7 +54,7 @@ function validateProf(){
 		}
 
 		if (!expresionAlf.test(profName)) {
-			document.querySelector("label[for = 'firstName']").innerHTML += "<br>Solo se admiten caracteres alfabeticos.");
+			document.querySelector("label[for = 'firstName']").innerHTML += "<br>Solo se admiten caracteres alfab&eacute;ticos.");
 			return false;
 		}
 	}

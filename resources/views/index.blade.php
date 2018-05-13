@@ -4,12 +4,12 @@
 @stop
 @section('content')
   <main>
-    <div class="container">
-      <div class="parallax-container">
-        <br><br><br>
+    <div class="row">
+      <div class="mainPic col l12 m12 s12 ">
+          <br><br><br><br><br>
           <center>
             <img src="images/main.png">
-            <h5>Sistema de asignaci&oacute;n de tribunales para proyectos finales de grado</h5>
+            <h1>Sistema de asignaci&oacute;n de tribunales para proyectos finales de grado</h1>
           </center>
       </div>
     </div>
