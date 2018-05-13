@@ -5,6 +5,8 @@ use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Maatwebsite\Excel\Collections\CellCollection;
+use Maatwebsite\Excel\Collections\RowCollection;
 use App\PerfilProyecto;
 use App\Carrera;
 use App\Modalidad;
@@ -22,18 +24,98 @@ class ControllerProyectoFinal extends Controller
 
     public function importarExcelCarrera(Request $request)
     {
-        $mensaje =array();
-        Log::info("Iniciando importacion proyecto");
-        \Excel::load($request->excel,function($reader) use (&$mensaje)
+        $mensaje =Array();
+        if($request->hasFile('excel'))
         {
-          // $perfil = $excel;
-            $excel = $reader->get();
-            $excel_proyecto = $excel['2'];
-            // dd($excel_proyecto);
-            $this->migrar($excel_proyecto,$mensaje);
-        });
-
+          $archivo = $request->file('excel');
+          if($archivo->isValid())
+          {
+            $validarTipoArchivo = $this->validarTipoArchivo($archivo);
+            if($validarTipoArchivo)
+            {
+              Log::info("Iniciando importacion proyecto");
+              \Excel::load($request->excel,function($reader) use (&$mensaje)
+              {
+                  $excel = $reader->get();
+                  $excel_proyecto = $excel['2'];
+                  $validacionExcelProyectos = $this->validarExcelAreas($excel_proyecto);
+                  // dd($validacionExcelProyectos);
+                  if($validacionExcelProyectos)
+                  {
+                      $this->migrar($excel_proyecto,$mensaje);
+                  }
+                  else
+                  {
+                      Log::info("Archivo no corresponde a proyectos");
+                      $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
+                  }
+              });
+            }
+            else
+    				{
+    					Log::info("Archivo incorrecto");
+              $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel <br/> Por favor, inténtelo de nuevo");
+    				}
+          }
+          else{
+              $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no es valido");
+          }
+        }
+        else{
+          $mensaje = array("titulo"=>"Error","mensaje"=>"No se envio el archivo");
+        }
         return $mensaje;
+    }
+
+    private function validarExcelAreas($hojaExcel)
+    {
+        $respuesta = false;
+        $primeraFila = $hojaExcel['0'];
+        $tipo = $primeraFila instanceof CellCollection;
+
+        if($tipo)
+        {
+            $arrayFila = json_decode(json_encode($primeraFila),true);
+            $arraySize = count($arrayFila);
+            Log::info("array size: ".$arraySize);
+            // dd($arraySize);
+            if($arraySize >= 14)
+            {
+                $columnas = array_keys($arrayFila);
+                $columna01 = ($columnas['0'] == "codigo" && $columnas['1'] == "codigo_tesis") ? true : false;
+                //$codigo_proyecto = ($columnas['1'] == "") ? true : false;
+                $columna23 = ($columnas['2'] == "nombre" && $columnas['3'] == "descripcion") ? true : false;
+                //$descripcion = ($columnas['3'] == "") ? true : false;
+                $columna46 = ($columnas['4'] == "estado" && $columnas['6'] == "cod_ges_fec") ? true : false;
+                // $codigo_gestion_ini_proyecto = ($columnas['5'] == "") ? true : false;
+                $columna78 = ($columnas['7'] == "cod_ges_per_ini" && $columnas['8'] == "cod_ges_per_fin") ? true : false;
+                // $cod_ges_fec = ($columnas['7'] == "") ? true : false;
+                $columna910 = ($columnas['9'] == "fecha_registro" && $columnas['10'] == "cod_mod") ? true : false;
+                // $cod_mod = ($columnas['9'] == "") ? true : false;
+                $columna1112 = ($columnas['11'] == "cod_emp" && $columnas['12'] == "cod_are_emp") ? true : false;
+                // $fecha_registro = ($columnas['11'] == "") ? true : false;
+                $columna1314 = ($columnas['13'] == "objetivo_gral") ? true : false;
+                // $objetivo_general = ($columnas['13'] == "") ? true : false;
+                $res = ($columna01 && $columna23 && $columna46 && $columna78 && $columna910 && $columna1112 && $columna1314);
+                // dd($res);
+                if($columna01 && $columna23 && $columna46 && $columna78 && $columna910 && $columna1112 && $columna1314)
+                {
+                  $respuesta = true;
+                }
+            }
+        }
+        return $respuesta;
+    }
+
+    private function validarTipoArchivo($archivo)
+    {
+      $respuesta = false;
+      $tipoArchivo = $archivo->getClientMimeType();
+      if($tipoArchivo == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+      {
+          $respuesta = true;
+      }
+      return $respuesta;
     }
 
     public function migrar($excel,&$mensaje)
