@@ -6,82 +6,35 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Titulo;
+use Log;
 
 class ControllerTitulo extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    public function procesarDatosExcel($hojaExcel,&$mensaje)
     {
-        //
+        Log::info("Iniciando importacion de titulos");
+        foreach($hojaExcel as $fila)
+        {
+            $codigo = $fila->codigo;
+            $nombre = $fila->nombre;
+            if(!$this->existeTitulo($codigo))
+            {
+                $titulo = new Titulo;
+                $titulo->id = $codigo;
+                $titulo->nombre = $nombre;
+                $titulo->save(); 
+            } 
+        }
+    
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function existeTitulo($codigo)
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
+        $respuesta = false;
+        $titulo = Titulo::where('id',$codigo)->first();
+        if($titulo != null)
+            $respuesta = true;
+        return $respuesta; 
     }
 }

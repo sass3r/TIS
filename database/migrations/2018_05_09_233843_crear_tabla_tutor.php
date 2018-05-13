@@ -14,7 +14,7 @@ class CrearTablaTutor extends Migration
             $table->string('apellido_materno')->nullable();
             $table->integer('titulo_id');
             $table->foreign('titulo_id')->references('id')->on('titulos');
-            $table->string('indice')->unique();
+            $table->string('indice');
             $table->timestamp('updated_at');
             $table->timestamp('created_at');
         });
