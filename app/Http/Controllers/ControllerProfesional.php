@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
+use Maatwebsite\Excel\Collections\SheetCollection;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -83,8 +84,8 @@ class ControllerProfesional extends Controller
 
     public function importarExcel(Request $solicitud)
     {
-		$mensaje = Array(); 
-		if ($solicitud->hasFile('excel')) 
+		$mensaje = Array();
+		if ($solicitud->hasFile('excel'))
 		{
 			$archivo = $solicitud->file('excel');
 			if($archivo->isValid())
@@ -98,8 +99,8 @@ class ControllerProfesional extends Controller
 					\Excel::load($archivoExcel,function($lector) use (&$mensaje)
 					{
                         $excel = $lector->get();
-                        dd($excel);
-						$validacionExcel = $this->validarExcel($excel);
+                        //dd($excel);
+						            $validacionExcel = $this->validarExcel($excel);
                         if($validacionExcel)
                         {
                             $hojaTitulo = $excel['0'];
@@ -118,9 +119,9 @@ class ControllerProfesional extends Controller
                         }
 					});
 				}
-				else 
+				else
 				{
-					Log::info("Archivo incorrecto"); 
+					Log::info("Archivo incorrecto");
                     $mensaje = array("titulo"=>"Error","mensaje"=>"El formato del archivo enviado debe ser Excel");
 				}
 
@@ -133,6 +134,30 @@ class ControllerProfesional extends Controller
 		    $mensaje = array("titulo"=>"Error","mensaje"=>"No se envio el archivo");
 		}
 		return Response::json($mensaje,200);
+    }
+
+    private function validarExcel($excel)
+    {
+      $res = false;
+      $tipo = $excel instanceof SheetCollection;
+      if($tipo)
+      {
+        $data = $excel->toArray();
+        if(count($data)==3)
+        {
+          $hojaTitulo = $excel['0'];
+          $hojaDocente = $excel['1'];
+          $hojaTutor = $excel['2'];
+          $hojaTituloNom = $hojaTitulo->getTitle();
+          $hojaDocenteNom = $hojaDocente->getTitle();
+          $hojaTutorNom = $hojaTutor->getTitle();
+          if($hojaTituloNom == 'titulo' && $hojaDocenteNom == 'docente' && $hojaTutorNom == 'responsable')
+          {
+            $res = true;
+          }
+        }
+      }
+      return $res;
     }
 
     private function validarExcelProfesional($hojaExcel)
@@ -165,7 +190,7 @@ class ControllerProfesional extends Controller
                     $respuesta = true;
             }
         }
-        return $respuesta; 
+        return $respuesta;
     }
 
     private function validarTipoArchivo($archivo)
@@ -181,7 +206,7 @@ class ControllerProfesional extends Controller
     {
 		Log::info("Iniciando importacion profesionales");
         $repetidos = Array();
-        foreach($hojaExcel as $fila) 
+        foreach($hojaExcel as $fila)
         {
             $codigo = $fila->codigo;
             $nombre = $fila->nombre;
@@ -206,9 +231,9 @@ class ControllerProfesional extends Controller
                 $profesional->apellido_paterno = $apellidoPaterno;
                 $profesional->apellido_materno = $apellidoMaterno;
                 $profesional->email = $correo;
-                $profesional->telefono = $telefono; 
-                $profesional->direccion = $direccion; 
-                $profesional->ci = $ci; 
+                $profesional->telefono = $telefono;
+                $profesional->direccion = $direccion;
+                $profesional->ci = $ci;
                 $profesional->estado = true;
                 $profesional->titulo_id = $codigoTitulo;
                 $profesional->save();
@@ -218,7 +243,7 @@ class ControllerProfesional extends Controller
                 $repetido = "profesional existente indice: " .$indice;
                 array_push($repetidos,array("repetido"=>$repetido));
                 Log::info($repetido);
-            
+
             }
         }
 		$mensaje = array("titulo"=>"Correcto","mensaje"=>"Proceso Completado","repetidos"=>$repetidos);
