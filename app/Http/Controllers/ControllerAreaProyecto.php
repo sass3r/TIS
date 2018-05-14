@@ -12,7 +12,9 @@ use Maatwebsite\Excel\Collections\RowCollection;
 
 class ControllerAreaProyecto extends Controller
 {
-    public function (Request $excel,&$mensaje){
+
+  
+    public function procesarAreaProyecto(Request $excel,&$mensaje){
 
       $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
       if($validacionExcelAreaProyecto)
@@ -26,6 +28,7 @@ class ControllerAreaProyecto extends Controller
       }
       return $mensaje;
     }
+
     private function validarExcelAreaProyecto($hojaExcel)
     {
         $respuesta = false;

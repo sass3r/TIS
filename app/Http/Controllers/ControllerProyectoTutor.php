@@ -9,79 +9,88 @@ use App\Http\Controllers\Controller;
 
 class ControllerProyectoTutor extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-        //
-    }
+  public function procesarProyectoTutor(Request $excel,&$mensaje){
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
+    if($validacionExcelAreaProyecto)
     {
-        //
+        $this->migrar($excel,$mensaje);
     }
+    else
+    {
+        Log::info("Archivo no corresponde a Tutor de Proyectos");
+        $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Tutor de Proyectos <br/> Por favor, inténtelo de nuevo");
+    }
+    return $mensaje;
+  }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+  private function validarExcelAreaProyecto($hojaExcel)
+  {
+      $respuesta = false;
+      $primeraFila = $hojaExcel['0'];
+      $tipo = $primeraFila instanceof CellCollection;
+      if($tipo)
+      {
+          $arrayFila = json_decode(json_encode($primeraFila),true);
+          $arraySize = count($arrayFila);
+          Log::info("array size: ".$arraySize);
+          if($arraySize >= 1)
+          {
+              $columnas = array_keys($arrayFila);
+              $columna01 = ($columnas['0'] == "cod_tes" && $columnas['1'] == "cod_res") ? true : false;
+              //$columna2 = ($columnas['2'] == "cod_tip_res") ? true : false;
+              // $res = ($columna01 && $columna2) ? true : false;
+              // if($res){
+              if($columna01)
+              {
+                $respuesta = true;
+              }
+          }
+      }
+      return $respuesta;
+  }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+  public function migrar($excel,&$mensaje)
+  {
+        $repetidos = array();
+        foreach ($excel as $lista)
+        {
+            if($lista->nombre != NULL)
+            {
+              $existe = $this->existe($lista);
+              if($existe == false){
+                $this->insertarAreaProyecto($lista, $mensaje);
+              }
+              else{
+                $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
+                array_push($repetidos, array('repetido'=>$cadena));
+                $mensaje = array('mensaje'=>"El area de proyecto ya existe", 'repetido'=>$repetidos);
+              }
+            }
+            else{
+              break;
+            }
+       }
+       return $mensaje;
+  }
+  public function insertarTutorProyecto($lista,&$mensaje){
+    $tutorProyecto = new AreaProyecto;
+    $tutorProyecto->proyecto_id = $lista->cod_tes;
+    $tutorProyecto->tutor_id = $lista->cod_res;
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+    $tutorProyecto->save();
+    $mensaje = array('mensaje'=>"se inserto con exito");
+    return $mensaje;
+  }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+  public function existe($lista){
+      $respuesta = false;
+      $existe = ProyectoTutor::where("proyecto_id",'=',$lista->cod_tes)
+                              ->where('tutor_id','=',$lista->cod_are)->get()->last();
+      if($existe != NULL)
+      {
+        $respuesta = true;
+      }
+      return $respuesta;
+  }
 }
