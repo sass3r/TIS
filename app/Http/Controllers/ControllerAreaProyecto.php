@@ -6,26 +6,32 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
-use App\AreaProyecto;
+
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
+// use Maatwebsite\Excel\Collections\RowCollection;
+
+use App\AreaProyecto;
+
+use DB;
+use Log;
+use Response;
 
 class ControllerAreaProyecto extends Controller
 {
 
-  
-    public function procesarAreaProyecto(Request $excel,&$mensaje){
-
-      $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
-      if($validacionExcelAreaProyecto)
-      {
-          $this->migrar($excel,$mensaje);
-      }
-      else
-      {
-          Log::info("Archivo no corresponde a Areas de Proyectos");
-          $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas de Proyectos <br/> Por favor, inténtelo de nuevo");
-      }
+    public function procesarAreaProyecto($excel, &$mensaje)
+    {
+        $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
+        if($validacionExcelAreaProyecto)
+        {
+            $this->migrar($excel,$mensaje);
+        }
+        else
+        {
+            Log::info("Archivo no corresponde a Areas de Proyectos");
+            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas de Proyectos <br/> Por favor, inténtelo de nuevo");
+        }
       return $mensaje;
     }
 
@@ -52,7 +58,7 @@ class ControllerAreaProyecto extends Controller
         return $respuesta;
     }
 
-    public function migrar($excel,&$mensaje)
+    public function migrar($excel, &$mensaje)
     {
           $repetidos = array();
           foreach ($excel as $lista)
@@ -75,7 +81,7 @@ class ControllerAreaProyecto extends Controller
          }
          return $mensaje;
     }
-    public function insertarAreaProyecto($lista,&$mensaje){
+    public function insertarAreaProyecto($lista, &$mensaje){
       $areaproyecto = new AreaProyecto;
       $areaproyecto->proyecto_id = $lista->cod_tes;
       $areaproyecto->area_id = $lista->cod_are;

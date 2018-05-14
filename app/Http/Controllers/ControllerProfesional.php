@@ -99,7 +99,6 @@ class ControllerProfesional extends Controller
 					\Excel::load($archivoExcel,function($lector) use (&$mensaje)
 					{
                         $excel = $lector->get();
-                        //dd($excel);
 						            $validacionExcel = $this->validarExcel($excel);
                         if($validacionExcel)
                         {

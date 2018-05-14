@@ -33,8 +33,6 @@ class ControllerProyectoFinal extends Controller
     public function importarExcelCarrera(Request $request)
     {
         $mensaje =Array();
-        $areaProyecto = new ControllerAreaProyecto;
-        $proyectoTutor = new ControllerProyectoTutor;
         if($request->hasFile('excel'))
         {
           $archivo = $request->file('excel');
@@ -47,14 +45,17 @@ class ControllerProyectoFinal extends Controller
               \Excel::load($request->excel,function($reader) use (&$mensaje)
               {
                   $excel = $reader->get();
+
                   $excel_proyecto = $excel['2'];
-                  $excelAreaProyecto = $excel['6'];
-                  $excelProyectoTutor = $excel['5'];
-                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto,$mensaje);
-                  $areaProyecto->procesarAreaProyecto($excelAreaProyecto,$mensaje);
-                  $proyectoTutor->procesarProyectoTutor($excelProyectoTutor,$mensaje);
+                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto, $mensaje);
                   if($validacionExcelProyectos)
                   {
+                      $excelAreaProyecto = $excel['6'];
+                      $excelProyectoTutor = $excel['5'];
+                      $areaProyecto = new ControllerAreaProyecto;
+                      $proyectoTutor = new ControllerProyectoTutor;
+                      $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
+                      $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
                       $this->migrar($excel_proyecto,$mensaje);
                   }
                   else
