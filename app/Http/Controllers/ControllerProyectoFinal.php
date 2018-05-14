@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
+
 use Maatwebsite\Excel\Facades\Excel;
+
 use App\Http\Requests;
+
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ControllerAreaProyecto;
+use App\Http\Controllers\ControllerProyectoTutor;
+
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
+
 use App\PerfilProyecto;
 use App\Carrera;
 use App\Modalidad;
@@ -16,17 +22,19 @@ use App\ObjetivoEspecifico;
 use App\AsignaTutor;
 use App\Profesional;
 use App\Area;
+
 use DB;
 use Log;
 use Response;
-//$page=0;
+
 class ControllerProyectoFinal extends Controller
 {
 
     public function importarExcelCarrera(Request $request)
     {
         $mensaje =Array();
-        $areaProyecto = new App\Http\Controllers\ControllerAreaProyecto;
+        $areaProyecto = new ControllerAreaProyecto;
+        $proyectoTutor = new ControllerProyectoTutor;
         if($request->hasFile('excel'))
         {
           $archivo = $request->file('excel');
@@ -40,10 +48,11 @@ class ControllerProyectoFinal extends Controller
               {
                   $excel = $reader->get();
                   $excel_proyecto = $excel['2'];
-                  $excelAreaProyecto = $excel['4'];
+                  $excelAreaProyecto = $excel['6'];
                   $excelProyectoTutor = $excel['5'];
-                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
-                  // dd($validacionExcelProyectos);
+                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto,$mensaje);
+                  $areaProyecto->procesarAreaProyecto($excelAreaProyecto,$mensaje);
+                  $proyectoTutor->procesarProyectoTutor($excelProyectoTutor,$mensaje);
                   if($validacionExcelProyectos)
                   {
                       $this->migrar($excel_proyecto,$mensaje);
