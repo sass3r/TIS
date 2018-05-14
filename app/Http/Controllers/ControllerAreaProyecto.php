@@ -19,7 +19,6 @@ use Response;
 
 class ControllerAreaProyecto extends Controller
 {
-
     public function procesarAreaProyecto($excel, &$mensaje)
     {
         $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);

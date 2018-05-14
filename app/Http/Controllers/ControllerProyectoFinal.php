@@ -47,7 +47,6 @@ class ControllerProyectoFinal extends Controller
                   $excel = $reader->get();
 
                   $excel_proyecto = $excel['2'];
-                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto, $mensaje);
                   if($validacionExcelProyectos)
                   {
                       $excelAreaProyecto = $excel['6'];
