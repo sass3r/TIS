@@ -85,7 +85,11 @@ class ControllerProyectoTutor extends Controller
 
   public function existe($lista){
       $respuesta = false;
+<<<<<<< HEAD
       $existe = AreaProyecto::where("proyecto_id",'=',$lista->cod_tes)
+=======
+      $existe = ProyectoTutor::where("proyecto_id",'=',$lista->cod_tes)
+>>>>>>> migracion de proyecto Tutor
                               ->where('tutor_id','=',$lista->cod_are)->get()->last();
       if($existe != NULL)
       {
