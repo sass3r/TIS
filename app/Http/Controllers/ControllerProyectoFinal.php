@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\ControllerAreaProyecto;
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
 use App\PerfilProyecto;
@@ -25,6 +26,7 @@ class ControllerProyectoFinal extends Controller
     public function importarExcelCarrera(Request $request)
     {
         $mensaje =Array();
+        $areaProyecto = new App\Http\Controllers\ControllerAreaProyecto;
         if($request->hasFile('excel'))
         {
           $archivo = $request->file('excel');
@@ -38,7 +40,9 @@ class ControllerProyectoFinal extends Controller
               {
                   $excel = $reader->get();
                   $excel_proyecto = $excel['2'];
-                  $validacionExcelProyectos = $this->validarExcelAreas($excel_proyecto);
+                  $excelAreaProyecto = $excel['4'];
+                  $excelProyectoTutor = $excel['5'];
+                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
                   // dd($validacionExcelProyectos);
                   if($validacionExcelProyectos)
                   {
@@ -67,7 +71,7 @@ class ControllerProyectoFinal extends Controller
         return $mensaje;
     }
 
-    private function validarExcelAreas($hojaExcel)
+    private function validarExcelProyecto($hojaExcel)
     {
         $respuesta = false;
         $primeraFila = $hojaExcel['0'];
