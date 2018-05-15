@@ -56,14 +56,12 @@ class ControllerProyectoTutor extends Controller
 
   public function migrar($excel,&$mensaje)
   {
-        // dd($excel);
         $repetidos = array();
         foreach ($excel as $lista)
         {
             if($lista->cod_tes != NULL)
             {
               $existe = $this->existe($lista);
-              // dd($existe);
               if($existe == false)
               {
                 $this->insertarTutorProyecto($lista, $mensaje);
@@ -84,12 +82,9 @@ class ControllerProyectoTutor extends Controller
   }
 
   public function existe($lista){
-      // dd($lista);
       $respuesta = false;
-      // dd($respuesta);
       $existe = ProyectoTutor::where("proyecto_id",$lista->cod_tes)
                               ->where('tutor_id',$lista->cod_are)->get()->last();
-      // dd($existe);
       if($existe != NULL)
       {
         $respuesta = true;

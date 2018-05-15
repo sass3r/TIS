@@ -74,7 +74,7 @@ Route::get('areas/registrar',function(){
 });
 /****************************************************/
 //funciones
-Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@idProyecto');
+Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
