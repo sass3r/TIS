@@ -150,7 +150,7 @@ function cambio(){
 }
 
 function correccionSelect(){ 
-    let selectInput = $('.select-wrapper')[0].childNodes[0]; 
+    let selectInput = $('.select-dropdown')[0];
 	let iconoSelect = $('#verificar-categoria')[0]; 
 	let mensajeSelect = $('#mensaje-categoria')[0];
     if(errorForm){ 

@@ -158,18 +158,32 @@ class ControllerExceptuarTutor extends Controller
          if($profesionalEncontrado != null)
          {
              Log::info("Profesional Encontrado: " . $profesionalEncontrado->nombre . $profesionalEncontrado->apellido_paterno . $profesionalEncontrado->apellido_materno);
-             $exceptuarTutor = new ExceptuarTutor;
-             $exceptuarTutor->tutor_id = $tutor->id;
-             $exceptuarTutor->profesional_id = $profesionalEncontrado->id;
-             $exceptuarTutor->save();
+             if(!$this->verificarRegistroExistente($tutor->id,$profesionalEncontrado->id))
+             {
+                 $exceptuarTutor = new ExceptuarTutor;
+                 $exceptuarTutor->tutor_id = $tutor->id;
+                 $exceptuarTutor->profesional_id = $profesionalEncontrado->id;
+                 $exceptuarTutor->save();
+             }
          }
        }
+    }
+
+    public function verificarRegistroExistente($idTutor,$idProf)
+    {
+        $respuesta = false;
+        $registroEncontrado = ExceptuarTutor::where('tutor_id',$idTutor)->where('profesional_id',$idProf)->get()->first();
+        if($registroEncontrado != null)
+        {
+            $respuesta = true;
+        }
+        return $respuesta;
+    
     }
 
     public function splitCadena($cadena)
     {
       $nombres = explode(" ",$cadena);
-      //dd($nombres);
       Log::info('Tamanio nombres' . count($nombres));
       $primerNombre = $nombres[0];
       $primerNombre = $this->quitarEspacioPunto($primerNombre);
