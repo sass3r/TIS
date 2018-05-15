@@ -52,7 +52,6 @@ class ControllerExceptuarTutor extends Controller
            $numeroNomProf = count($profNombres);
            if($numeroNomProf>1)
                $profSegundoNombre = $profNombres[1];
-           $profesionalEncontrado = $encontrado;
            if(count($profesionalesEncontrados)>1)
            {        
                if($numeroNomTutor == $numeroNomProf)
@@ -111,7 +110,8 @@ class ControllerExceptuarTutor extends Controller
                $profesionalEncontrado = $encontrado;
 
          } 
-         Log::info("Profesional Encontrado: " . $profesionalEncontrado->nombre . $profesionalEncontrado->apellido_paterno . $profesionalEncontrado->apellido_materno);
+         if($profesionalEncontrado != null)
+           Log::info("Profesional Encontrado: " . $profesionalEncontrado->nombre . $profesionalEncontrado->apellido_paterno . $profesionalEncontrado->apellido_materno);
        }
     }
 
