@@ -99,7 +99,7 @@ class ControllerProfesional extends Controller
 					\Excel::load($archivoExcel,function($lector) use (&$mensaje)
 					{
                         $excel = $lector->get();
-						            $validacionExcel = $this->validarExcel($excel);
+						$validacionExcel = $this->validarExcel($excel);
                         if($validacionExcel)
                         {
                             $hojaTitulo = $excel['0'];

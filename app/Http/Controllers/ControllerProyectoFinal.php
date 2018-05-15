@@ -12,6 +12,7 @@ use App\Http\Controllers\ControllerAreaProyecto;
 use App\Http\Controllers\ControllerProyectoTutor;
 
 use Maatwebsite\Excel\Collections\CellCollection;
+use Maatwebsite\Excel\Collections\SheetCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
 
 use App\PerfilProyecto;
@@ -45,23 +46,32 @@ class ControllerProyectoFinal extends Controller
               \Excel::load($request->excel,function($reader) use (&$mensaje)
               {
                   $excel = $reader->get();
-                  $excel_proyecto = $excel['2'];
-                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
-                  if($validacionExcelProyectos)
+                  $validacionExcel = $this->validarExcel($excel);
+                  if($validacionExcel)
                   {
-                     $this->migrar($excel_proyecto,$mensaje);
+                      $excel_proyecto = $excel['2'];
+                      $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
+                      if($validacionExcelProyectos)
+                      {
+                         $this->migrar($excel_proyecto,$mensaje);
+                      }
+                      else
+                      {
+                          Log::info("Archivo no corresponde a proyectos");
+                          $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
+                      }
+                      $excelAreaProyecto = $excel['4'];
+                      $excelProyectoTutor = $excel['5'];
+                      $areaProyecto = new ControllerAreaProyecto;
+                      $proyectoTutor = new ControllerProyectoTutor;
+                      $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
+                      $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
                   }
                   else
                   {
                       Log::info("Archivo no corresponde a proyectos");
                       $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
                   }
-                  $excelAreaProyecto = $excel['4'];
-                  $excelProyectoTutor = $excel['5'];
-                  $areaProyecto = new ControllerAreaProyecto;
-                  $proyectoTutor = new ControllerProyectoTutor;
-                  $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
-                  $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
               });
             }
             else
@@ -119,6 +129,38 @@ class ControllerProyectoFinal extends Controller
         return $respuesta;
     }
 
+    private function validarExcel($excel)
+    {
+      $res = false;
+      $tipo = $excel instanceof SheetCollection;
+      if($tipo)
+      {
+        $data = $excel->toArray();
+        if(count($data)==7)
+        {
+          $hojaModalidad = $excel['0'];
+          $hojaGestionPer = $excel['1'];
+          $hojaTesis = $excel['2'];
+          $hojaEstudiante = $excel['3'];
+          $hojaAreaTesis = $excel['4'];
+          $hojaTesisResponsable = $excel['5'];
+          $hojaEstudianteTesis = $excel['6'];
+          $verificacionModalidad = ($hojaModalidad->getTitle() == "modalidad") ? true : false;
+          $verificacionGestionPer = ($hojaGestionPer->getTitle() == "gestion_per") ? true : false;
+          $verificacionTesis = ($hojaTesis->getTitle() == "tesis") ? true : false;
+          $verificacionEstudiante = ($hojaEstudiante->getTitle() == "estudiante") ? true : false;
+          $verificacionAreaTesis = ($hojaAreaTesis->getTitle() == "are_tes") ? true : false;
+          $verificacionTesisResponsable = ($hojaTesisResponsable->getTitle() == "tes_res") ? true : false;
+          $verificacionEstudianteTesis = ($hojaEstudianteTesis->getTitle() == "est_tes") ? true : false;
+          if($verificacionModalidad && $verificacionGestionPer && $verificacionTesis && $verificacionEstudiante && $verificacionAreaTesis && $verificacionTesisResponsable && $verificacionEstudianteTesis)
+          {
+            $res = true;
+          }
+        }
+      }
+      return $res;
+    }
+
     private function validarTipoArchivo($archivo)
     {
       $respuesta = false;
@@ -145,7 +187,7 @@ class ControllerProyectoFinal extends Controller
                 else{
                   $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
                   array_push($repetidos, array('repetido'=>$cadena));
-                  $mensaje = array('mensaje'=>"el proyecto ya existe", 'repetido'=>$repetidos);
+                  $mensaje = array('titulo'=>"Error",'mensaje'=>"el proyecto ya existe", 'repetido'=>$repetidos);
                 }
               }
               else{
@@ -159,7 +201,7 @@ class ControllerProyectoFinal extends Controller
       $proyecto->id = $lista->codigo;
       $proyecto->codigo_proyecto = $lista->codigo_tesis;
       $proyecto->titulo = $lista->nombre;
-      $nombreNormalizado = $this->normaliza($lista->titulo);
+      $nombreNormalizado = $this->normaliza($proyecto->titulo);
       $proyecto->indice = $nombreNormalizado;
       $proyecto->descripcion = $lista->descripcion;
       $proyecto->estado = $lista->estado;
@@ -174,7 +216,7 @@ class ControllerProyectoFinal extends Controller
       $proyecto->area_emp = $lista->cod_are_emp;
       $proyecto->objetivo_general = $lista->objetivo_gral;
       $proyecto->save();
-      $mensaje = array('mensaje'=>"se inserto con exito");
+      $mensaje = array('titulo'=>"Correcto",'mensaje'=>"se inserto con exito");
       return $mensaje;
     }
 

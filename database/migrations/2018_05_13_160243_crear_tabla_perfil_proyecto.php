@@ -24,7 +24,7 @@ class CrearTablaPerfilProyecto extends Migration
         // $table->date('fecha_inicio')->nullable();
         // $table->integer('periodo')->nullable();
         //Indice de busqueda
-        $table->string('indice');
+        $table->text('indice');
 
 
         // $table->integer('carrera_id');
