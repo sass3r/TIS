@@ -49,9 +49,7 @@ class ControllerProyectoFinal extends Controller
                   $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
                   if($validacionExcelProyectos)
                   {
-                      $this->migrar($excel_proyecto,$mensaje);
-
-
+                     $this->migrar($excel_proyecto,$mensaje);
                   }
                   else
                   {
@@ -59,10 +57,10 @@ class ControllerProyectoFinal extends Controller
                       $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
                   }
                   $excelAreaProyecto = $excel['4'];
-                  $areaProyecto = new ControllerAreaProyecto;
-                  $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
                   $excelProyectoTutor = $excel['5'];
+                  $areaProyecto = new ControllerAreaProyecto;
                   $proyectoTutor = new ControllerProyectoTutor;
+                  $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
                   $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
               });
             }
@@ -93,7 +91,6 @@ class ControllerProyectoFinal extends Controller
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
             Log::info("array size: ".$arraySize);
-            // dd($arraySize);
             if($arraySize >= 14)
             {
                 $columnas = array_keys($arrayFila);
@@ -158,8 +155,6 @@ class ControllerProyectoFinal extends Controller
          return $mensaje;
     }
     public function insertarproyecto($lista,&$mensaje){
-      //dd($lista);
-      // dd($lista);
       $proyecto = new PerfilProyecto;
       $proyecto->id = $lista->codigo;
       $proyecto->codigo_proyecto = $lista->codigo_tesis;
@@ -179,18 +174,15 @@ class ControllerProyectoFinal extends Controller
       $proyecto->area_emp = $lista->cod_are_emp;
       $proyecto->objetivo_general = $lista->objetivo_gral;
       $proyecto->save();
-      // dd($proyecto);
       $mensaje = array('mensaje'=>"se inserto con exito");
       return $mensaje;
     }
 
     public function existe($lista){
-        // dd($lista);
         $respuesta = false;
         $existe = PerfilProyecto::where("titulo",'=',$lista->nombre)
                                 ->where('id','=',$lista->codigo)
                                 ->get()->last();
-        // dd($existe);
         if($existe != NULL)
         {
           $respuesta = true;

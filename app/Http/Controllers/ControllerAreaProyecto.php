@@ -27,13 +27,6 @@ class ControllerAreaProyecto extends Controller
         {
             $this->migrar($excel,$mensaje);
         }
-        else
-        {
-            Log::info("Archivo no corresponde a Areas de Proyectos");
-            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas de Proyectos <br/> Por favor, inténtelo de nuevo");
-        }
-        dd($mensaje);
-      return $mensaje;
     }
 
     private function validarExcelAreaProyecto($hojaExcel)
@@ -72,26 +65,17 @@ class ControllerAreaProyecto extends Controller
                 if($existe == false){
                   $this->insertarAreaProyecto($lista, $mensaje);
                 }
-                else{
-                  $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
-                  array_push($repetidos, array('repetido'=>$cadena));
-                  $mensaje = array('mensaje'=>"El area de proyecto ya existe", 'repetido'=>$repetidos);
-                }
               }
               else{
                 break;
               }
          }
-         return $mensaje;
     }
     public function insertarAreaProyecto($lista, &$mensaje){
       $areaProyecto = new AreaProyecto;
       $areaProyecto->proyecto_id = $lista->cod_tes;
       $areaProyecto->area_id = $lista->cod_are;
-      // dd($areaProyecto);
       $areaProyecto->save();
-      $mensaje = array('mensaje'=>"se inserto con exito");
-      return $mensaje;
     }
 
     public function existe($lista){

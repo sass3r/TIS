@@ -7,19 +7,22 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use Maatwebsite\Excel\Collections\CellCollection;
+use Maatwebsite\Excel\Collections\RowCollection;
+use App\ProyectoTutor;
+//use App\AreaProyecto;
+use Log;
+
 class ControllerProyectoTutor extends Controller
 {
-  public function procesarProyectoTutor($excel,&$mensaje){
-
-    $validacionExcelAreaProyecto = $this->validarExcelProyectoTutor($excel);
-    if($validacionExcelAreaProyecto)
+  public function procesarProyectoTutor($excel,&$mensaje)
+  {
+    // dd($excel);
+    $validacionExcelProyectoTutor = $this->validarExcelProyectoTutor($excel);
+    // dd($validacionExcelProyectoTutor);
+    if($validacionExcelProyectoTutor)
     {
         $this->migrar($excel,$mensaje);
-    }
-    else
-    {
-        Log::info("Archivo no corresponde a Tutor de Proyectos");
-        $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Tutor de Proyectos <br/> Por favor, inténtelo de nuevo");
     }
     return $mensaje;
   }
@@ -37,6 +40,7 @@ class ControllerProyectoTutor extends Controller
           if($arraySize >= 1)
           {
               $columnas = array_keys($arrayFila);
+              // dd($columnas);
               $columna01 = ($columnas['0'] == "cod_tes" && $columnas['1'] == "cod_res") ? true : false;
               //$columna2 = ($columnas['2'] == "cod_tip_res") ? true : false;
               // $res = ($columna01 && $columna2) ? true : false;
@@ -52,41 +56,40 @@ class ControllerProyectoTutor extends Controller
 
   public function migrar($excel,&$mensaje)
   {
+        // dd($excel);
         $repetidos = array();
         foreach ($excel as $lista)
         {
-            if($lista->nombre != NULL)
+            if($lista->cod_tes != NULL)
             {
               $existe = $this->existe($lista);
-              if($existe == false){
-                $this->insertarAreaProyecto($lista, $mensaje);
+              // dd($existe);
+              if($existe == false)
+              {
+                $this->insertarTutorProyecto($lista, $mensaje);
               }
-              else{
-                $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
-                array_push($repetidos, array('repetido'=>$cadena));
-                $mensaje = array('mensaje'=>"El area de proyecto ya existe", 'repetido'=>$repetidos);
-              }
+
             }
             else{
               break;
             }
        }
-       return $mensaje;
   }
+
   public function insertarTutorProyecto($lista,&$mensaje){
-    $tutorProyecto = new AreaProyecto;
+    $tutorProyecto = new ProyectoTutor;
     $tutorProyecto->proyecto_id = $lista->cod_tes;
     $tutorProyecto->tutor_id = $lista->cod_res;
-
     $tutorProyecto->save();
-    $mensaje = array('mensaje'=>"se inserto con exito");
-    return $mensaje;
   }
 
   public function existe($lista){
+      // dd($lista);
       $respuesta = false;
-      $existe = ProyectoTutor::where("proyecto_id",'=',$lista->cod_tes)
-                              ->where('tutor_id','=',$lista->cod_are)->get()->last();
+      // dd($respuesta);
+      $existe = ProyectoTutor::where("proyecto_id",$lista->cod_tes)
+                              ->where('tutor_id',$lista->cod_are)->get()->last();
+      // dd($existe);
       if($existe != NULL)
       {
         $respuesta = true;
