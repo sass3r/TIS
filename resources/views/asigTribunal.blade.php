@@ -1,7 +1,4 @@
 @extends('app1')
-@section('head')
-<link href="{{ asset('css/app.css') }}" rel="stylesheet">
-@stop
 @section('content')
 	<div class="row">
     <div class="col l8 offset-l2 s12 m12">
@@ -13,10 +10,13 @@
 
           <h1>Asignaci&oacute;n de tribunal</h1>
 
-          <div class="input-field col s12 m12">
+          <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
             <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
             <label for="idProy">Inserte el nombre del proyecto o nombre del estudiante a buscar</label>
+          </div>
+          <div class="col s2 m2">
+            <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
           </div>
       
           <div class="col s12 m12">
@@ -166,4 +166,5 @@
     </div>
   </div>
         
+  <script type="text/javascript" src="{{ asset('js/tribunales/proyectos.js') }}"></script>
 @stop
