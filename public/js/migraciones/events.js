@@ -12,9 +12,9 @@ $(document).ready(function(){
     modal_titulo = $('#titulo')[0];
     modal_mensaje = $('#mensaje')[0];
     errorForm = false;
-    $('select').formSelect();
-	let caret = $('.caret');
-	caret[0].style.display = "none";
+    $('select').material_select();
+	//let caret = $('.caret');
+	//caret[0].style.display = "none";
 
     submit_button.click(function(){
         if(validarFormulario()){
@@ -66,7 +66,7 @@ $(document).ready(function(){
 function validarFormulario(){
     let res = true;
     let select = $('#option');
-    let selectInput = $('.select-wrapper')[0].childNodes[0];
+    let selectInput = $('.select-dropdown')[0];
     let archivoInput = $('#file-path')[0];
     let archivo = $('#excelFile')[0].files[0];
 	let iconoSelect = $('#verificar-categoria')[0];
@@ -81,14 +81,14 @@ function validarFormulario(){
 		iconoSelect.className = "material-icons check";
         iconoSelect.innerHTML = "check";
         iconoSelect.style.display = "block";
-        selectInput.className = "select-dropdown dropdown-trigger valid";
+        selectInput.className = "select-dropdown valid";
 		mensajeSelect.className = "text-ok";
 	}else{
 		res = res && false;
 		iconoSelect.className = "material-icons cancel";
         iconoSelect.innerHTML = "cancel";
         iconoSelect.style.display = "block";
-        selectInput.className = "select-dropdown dropdown-trigger invalid";
+        selectInput.className = "select-dropdown invalid";
 		mensajeSelect.className = "text-error";
 	}
 
@@ -157,7 +157,7 @@ function correccionSelect(){
 		iconoSelect.className = "material-icons check";
         iconoSelect.innerHTML = "cancel";
         iconoSelect.style.display = "none";
-        selectInput.className = "select-dropdown dropdown-trigger valid";
+        selectInput.className = "select-dropdown valid";
 		mensajeSelect.className = "text-ok";
     }
 }

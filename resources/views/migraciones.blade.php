@@ -1,4 +1,4 @@
-@extends('app')
+@extends('app1')
 @section('head')
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
@@ -51,8 +51,7 @@
                     <option value="" disabled selected><a>Seleccione categor&iacute;a</a></option>
                     <option value="import-area"><a>&Aacute;reas</a></option>
                     <option value="import-profesional"><a>Profesionales</a></option>
-                    <option value="proyecto-sistemas"><a>Proyectos Sistemas</a></option>
-                    <option value="proyecto-informatica"><a>Proyectos Inform&aacute;tica</a></option>
+                    <option value="proyecto-sistemas"><a>Proyectos Finales</a></option>
                   </select>
                   <p class="mensaje" id="mensaje-categoria">Seleccione una categoría de migración</p>
                 </div>
