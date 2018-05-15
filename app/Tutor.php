@@ -8,6 +8,7 @@ class Tutor extends Model
 {
     protected $table = 'tutores';
     protected $primaryKey = 'id';
+    protected $fillable = ['id','nombre','apellido_paterno','apellido_materno','titulo_id','indice'];
 
     public function titulos()
     {
