@@ -73,7 +73,7 @@ Route::get('areas/registrar',function(){
 
 });
 /****************************************************/
-//funciones 
+//funciones
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@idProyecto');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
@@ -87,3 +87,5 @@ Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 //Migracion de Proyectos
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera');
+
+Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
