@@ -9,7 +9,6 @@ use App\Http\Controllers\Controller;
 
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
-// use Maatwebsite\Excel\Collections\RowCollection;
 
 use App\AreaProyecto;
 
@@ -21,7 +20,9 @@ class ControllerAreaProyecto extends Controller
 {
     public function procesarAreaProyecto($excel, &$mensaje)
     {
+        // dd($excel);
         $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
+        // dd($validacionExcelAreaProyecto);
         if($validacionExcelAreaProyecto)
         {
             $this->migrar($excel,$mensaje);
@@ -31,6 +32,7 @@ class ControllerAreaProyecto extends Controller
             Log::info("Archivo no corresponde a Areas de Proyectos");
             $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas de Proyectos <br/> Por favor, inténtelo de nuevo");
         }
+        dd($mensaje);
       return $mensaje;
     }
 
@@ -60,11 +62,13 @@ class ControllerAreaProyecto extends Controller
     public function migrar($excel, &$mensaje)
     {
           $repetidos = array();
+          // dd($excel);
           foreach ($excel as $lista)
           {
-              if($lista->nombre != NULL)
+              if($lista->cod_tes != NULL)
               {
                 $existe = $this->existe($lista);
+                //dd($existe);
                 if($existe == false){
                   $this->insertarAreaProyecto($lista, $mensaje);
                 }
@@ -81,10 +85,11 @@ class ControllerAreaProyecto extends Controller
          return $mensaje;
     }
     public function insertarAreaProyecto($lista, &$mensaje){
-      $areaproyecto = new AreaProyecto;
-      $areaproyecto->proyecto_id = $lista->cod_tes;
-      $areaproyecto->area_id = $lista->cod_are;
-      $areaproyecto->save();
+      $areaProyecto = new AreaProyecto;
+      $areaProyecto->proyecto_id = $lista->cod_tes;
+      $areaProyecto->area_id = $lista->cod_are;
+      // dd($areaProyecto);
+      $areaProyecto->save();
       $mensaje = array('mensaje'=>"se inserto con exito");
       return $mensaje;
     }

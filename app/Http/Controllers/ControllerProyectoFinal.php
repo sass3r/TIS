@@ -45,23 +45,25 @@ class ControllerProyectoFinal extends Controller
               \Excel::load($request->excel,function($reader) use (&$mensaje)
               {
                   $excel = $reader->get();
-
                   $excel_proyecto = $excel['2'];
+                  $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
                   if($validacionExcelProyectos)
                   {
-                      $excelAreaProyecto = $excel['6'];
-                      $excelProyectoTutor = $excel['5'];
-                      $areaProyecto = new ControllerAreaProyecto;
-                      $proyectoTutor = new ControllerProyectoTutor;
-                      $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
-                      $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
                       $this->migrar($excel_proyecto,$mensaje);
+
+
                   }
                   else
                   {
                       Log::info("Archivo no corresponde a proyectos");
                       $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
                   }
+                  $excelAreaProyecto = $excel['4'];
+                  $areaProyecto = new ControllerAreaProyecto;
+                  $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
+                  $excelProyectoTutor = $excel['5'];
+                  $proyectoTutor = new ControllerProyectoTutor;
+                  $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
               });
             }
             else
@@ -186,7 +188,8 @@ class ControllerProyectoFinal extends Controller
         // dd($lista);
         $respuesta = false;
         $existe = PerfilProyecto::where("titulo",'=',$lista->nombre)
-                                ->where('codigo_proyecto','=',$lista->codigo_tesis)->get()->last();
+                                ->where('id','=',$lista->codigo)
+                                ->get()->last();
         // dd($existe);
         if($existe != NULL)
         {

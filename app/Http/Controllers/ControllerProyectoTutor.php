@@ -9,9 +9,9 @@ use App\Http\Controllers\Controller;
 
 class ControllerProyectoTutor extends Controller
 {
-  public function procesarProyectoTutor(Request $excel,&$mensaje){
+  public function procesarProyectoTutor($excel,&$mensaje){
 
-    $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
+    $validacionExcelAreaProyecto = $this->validarExcelProyectoTutor($excel);
     if($validacionExcelAreaProyecto)
     {
         $this->migrar($excel,$mensaje);
@@ -24,7 +24,7 @@ class ControllerProyectoTutor extends Controller
     return $mensaje;
   }
 
-  private function validarExcelAreaProyecto($hojaExcel)
+  private function validarExcelProyectoTutor($hojaExcel)
   {
       $respuesta = false;
       $primeraFila = $hojaExcel['0'];

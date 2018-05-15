@@ -105,7 +105,7 @@ class ControllerProfesional extends Controller
                             $hojaTitulo = $excel['0'];
                             $hojaDocente = $excel['1'];
                             $hojaTutor = $excel['2'];
-                            $controllerTitulo = new ControllerTitulo;
+                              $controllerTitulo = new ControllerTitulo;
                             $controllerTutor = new ControllerTutor;
                             $controllerTitulo->procesarDatosExcel($hojaTitulo,$mensaje);
                             $controllerTutor->procesarDatosExcel($hojaTutor,$mensaje);

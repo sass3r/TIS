@@ -8,7 +8,7 @@ class CrearTablaAreProyecto extends Migration
   public function up()
   {
         Schema::create('areas_proyectos',function(Blueprint $table){
-          $table->integer('id');
+          $table->increments('id');
           $table->integer('proyecto_id');
           $table->foreign('proyecto_id')->references('id')->on('proyectos');
 
