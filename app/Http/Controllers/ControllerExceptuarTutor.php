@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Profesional;
 use App\Tutor;
 use App\ExceptuarTutor;
+use App\ProyectoTutor;
 use Log;
 
 class ControllerExceptuarTutor extends Controller
