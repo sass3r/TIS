@@ -52,6 +52,7 @@ class ControllerExceptuarTutor extends Controller
            $numeroNomProf = count($profNombres);
            if($numeroNomProf>1)
                $profSegundoNombre = $profNombres[1];
+           $profesionalEncontrado = $encontrado;
            if(count($profesionalesEncontrados)>1)
            {        
                if($numeroNomTutor == $numeroNomProf)
