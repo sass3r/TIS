@@ -57,7 +57,7 @@ class ControllerExceptuarTutor extends Controller
                $profSegundoNombre = $profNombres[1];
            //$profesionalEncontrado = $encontrado;
            if(count($profesionalesEncontrados)!=0)
-           {        
+           {
                if($numeroNomTutor == $numeroNomProf)
                {
                    if($numeroNomTutor == 2)
@@ -71,7 +71,7 @@ class ControllerExceptuarTutor extends Controller
                            Log::info("Caso longitud nombres iguales " . $verificacionPrimerNom . " " . $profPrimerNombre . " " . $profSegundoNombre . " " . $tutorPrimerNombre . " "  .$tutorSegundoNombre . " " .$verificacionSegundoNom );
                            if($verificacionPrimerNom && $verificacionSegundoNom)
                            {
-                               $profEncontrado = true; 
+                               $profEncontrado = true;
                                $profesionalEncontrado = $encontrado;
                            }
                            else
@@ -82,12 +82,12 @@ class ControllerExceptuarTutor extends Controller
                                    $inicialTutor = $tutorSegundoNombre{0};
                                    if($inicialProf == $inicialTutor)
                                    {
-                                       $profEncontrado = true; 
+                                       $profEncontrado = true;
                                        $profesionalEncontrado = $encontrado;
                                    }
-                               
+
                                }
-                           
+
                            }
                        }
                        else
@@ -100,7 +100,7 @@ class ControllerExceptuarTutor extends Controller
                            Log::info("iniciales : " . $inicialProf . " " . $inicialTutor);
                            if($inicialProf == $inicialTutor)
                            {
-                               $profEncontrado = true; 
+                               $profEncontrado = true;
                                $profesionalEncontrado = $encontrado;
                            }
                        }
@@ -116,7 +116,7 @@ class ControllerExceptuarTutor extends Controller
                        }
 
                    }
-               
+
                }
                else
                {
@@ -129,7 +129,7 @@ class ControllerExceptuarTutor extends Controller
                            $profEncontrado = true;
                            $profesionalEncontrado = $encontrado;
                        }
-                   
+
                    }
 
                    if($numeroNomTutor == 2 && $numeroNomProf == 1)
@@ -138,14 +138,23 @@ class ControllerExceptuarTutor extends Controller
                        $verificacionSegundoNom = ($profPrimerNombre == $tutorSegundoNombre) ? true : false;
                        if($verificacionPrimerNom || $verificacionSegundoNom)
                        {
-                           $profEncontrado = true; 
+                           $profEncontrado = true;
                            $profesionalEncontrado = $encontrado;
+                       }
+                       else
+                       {
+                         $nombreNuevo = $this->normaliza($tutorPrimerNombre . $tutorSegundoNombre);
+                         if($nombreNuevo == $profPrimerNombre)
+                         {
+                             $profEncontrado = true;
+                             $profesionalEncontrado = $encontrado;
+                         }
                        }
                    }
                }
            }
            $contador++;
-         } 
+         }
          if($profesionalEncontrado != null)
          {
              Log::info("Profesional Encontrado: " . $profesionalEncontrado->nombre . $profesionalEncontrado->apellido_paterno . $profesionalEncontrado->apellido_materno);
