@@ -78,6 +78,7 @@ Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutor
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
+Route::get('proyectos/search/{param}','ControllerProyectoFinal@buscar');
 Route::post('profesionales/registrar','ControllerProfesional@crear');
 Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
@@ -90,4 +91,4 @@ Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera')
 
 Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 //oferta profesionales
-Route::get('/oferta', 'ControllerOfertaTribunal@index')->name(10);
+Route::get('/oferta/{param}', 'ControllerOfertaTribunal@index')->name(10);

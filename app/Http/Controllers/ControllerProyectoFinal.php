@@ -341,4 +341,21 @@ class ControllerProyectoFinal extends Controller
         }
         return $mensaje;
     }
+
+    public function buscar($terminoBusqueda)
+    {
+        $terminoBusqueda = $this->normaliza($terminoBusqueda);
+        $primerTermino = $terminoBusqueda.'%';
+        $segundoTermino = '%'.$terminoBusqueda.'%';
+        $tercerTermino = '%'.$terminoBusqueda;
+        $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
+        $proyectosEncontrados = PerfilProyecto::where(function($consulta) use ($terminosClave) {
+            foreach($terminosClave as $terminoClave)
+            {
+                $consulta->orWhere('indice','like',$terminoClave);
+            }
+        });
+        $proyectosPaginados = $proyectosEncontrados->paginate(10);
+        return Response::json($proyectosPaginados,200);
+    }
 }

@@ -24,107 +24,17 @@
               <div class="card-stacked">
                 <div class="card-content s12 m12">
                   <h2>Proyectos encontrados</h2>
-                  <table class="highlight responsive-table">
+                  <table class="highlight responsive-table" id="tablaProyectos">
                     <thead>
                       <tr>
                           <th>ID</th>
                           <th>Nombre de proyecto</th>
-                          <th>Estudiante</th>
-                          <th>&Aacute;reas</th>
                           <th>Asignar</th>
                       </tr>
                     </thead>
 
-                    <tbody>
-                      <tr>
-                        <td>$idProy</td>
-                        <td>$nombProy</td>
-                        <td>$nombEstud</td>
-                        <td>$nombArea</td>
-                        <td>
-                          <p>
-                            <center>
-                              <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                              <label for="filled-in-box"></label>
-                            </center>
-                          </p>
-                        </td>
-                      </tr>
+                    <tbody id="tBody">
 
-                      <tr>
-                        <td>$idProy</td>
-                        <td>$nombProy</td>
-                        <td>$nombEstud</td>
-                        <td>$nombArea</td>
-                        <td>
-                          <p>
-                            <center>
-                              <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                              <label for="filled-in-box"></label>
-                            </center>
-                          </p>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td>$idProy</td>
-                        <td>$nombProy</td>
-                        <td>$nombEstud</td>
-                        <td>$nombArea</td>
-                        <td>
-                          <p>
-                            <center>
-                              <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                              <label for="filled-in-box"></label>
-                            </center>
-                          </p>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td>$idProy</td>
-                        <td>$nombProy</td>
-                        <td>$nombEstud</td>
-                        <td>$nombArea</td>
-                        <td>
-                          <p>
-                            <center>
-                              <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                              <label for="filled-in-box"></label>
-                            </center>
-                          </p>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td>$idProy</td>
-                        <td>$nombProy</td>
-                        <td>$nombEstud</td>
-                        <td>$nombArea</td>
-                        <td>
-                          <p>
-                            <center>
-                              <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                              <label for="filled-in-box"></label>
-                            </center>
-                          </p>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td>$idProy</td>
-                        <td>$nombProy</td>
-                        <td>$nombEstud</td>
-                        <td>$nombArea</td>
-                        <td>
-                          <p>
-                            <center>
-                              <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                              <label for="filled-in-box"></label>
-                            </center>
-                          </p>
-                        </td>
-                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -142,22 +52,6 @@
                     </ul>
                   </div>
                 </div>
-
-                <div class="card-action">
-                  <div class="row">
-                    <div class="col l6 m6 s6">
-                      <center>
-                        <a class="waves-effect waves-blue btn" type="submit" id="submit-idp" name="submit-idp" onsubmit="validateAsigTrib.js" href="/profPropuestos" method="post">Asignar</a>
-                      </center>
-                    </div>
-                    <div class="col l6 m6 s6">
-                      <center>
-                        <a class="waves-effect waves-red col5 btn" href="/">Cancelar</a>
-                      </center>
-                    </div>
-                  </div>
-                </div>
-
               </div>
             </div>
           </div>

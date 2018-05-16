@@ -10,14 +10,14 @@ use App\Http\Controllers\Controller;
 class ControllerOfertaTribunal extends Controller
 {
 
-    public function index( Request $request)
+    public function index( Request $request,$idProy)
     {
       $uno = \DB::table('areas_proyectos')
                 ->select('area_id')
-                ->whereExists(function ($query){
+                ->whereExists(function ($query) use ($idProy){
                   $query->select(\DB::raw(1))
                   ->from('proyectos')
-                  ->whereRaw('areas_proyectos.proyecto_id = 400');//400 debe ser remplazado con id de la seleccion de proyecto
+                  ->whereRaw('areas_proyectos.proyecto_id = ' . $idProy);//400 debe ser remplazado con id de la seleccion de proyecto
                 });
       //encontramos su area(s) sub-area(s)
       $dos = \DB::table('areas')
