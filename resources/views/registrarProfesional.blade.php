@@ -30,7 +30,9 @@
           <div class="container"> 
             <br>
             <h5>Registrar Profesional</h5>
+            <!--p>* Campos requeridos</p-->
               <div class="row">
+
                 <form class="col m12 s12" name="form-prof" id="form-prof" method="post" action="{{ url('profesionales/registrar') }}">
                   
                   {{csrf_field()}}
@@ -219,11 +221,6 @@
                     </div>
                   </div>
 
-                  <div class="pFixed">
-                    <br>
-                    <p>* Campos requeridos</p>
-                  </div>
-                  
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
@@ -247,5 +244,4 @@
   </div>
   <script type="text/javascript" src="{{ asset('js/profesionales/registrar.js') }}"></script>
 
-  
 @stop

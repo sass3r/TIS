@@ -49,7 +49,7 @@
 
             </form>
 
-            <br>
+            <br><br><br>
             <div class="row">
               <div class="col l6 m6 s6">
                 <center>
@@ -63,7 +63,6 @@
                 </center>
               </div>
             </div>
-            <br>
 
             </form>
           </div>

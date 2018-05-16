@@ -129,12 +129,12 @@ function search(termino){
 function procesarAreas(areas){
     modelAreas = {};
     areas.forEach(function(area){
-		model = {};
+    	model = {};
         nombre = area.nombre;
         id = area.id;
-		model['id'] = id;
-		model['text'] = nombre;
-		modelAreas[nombre] = model;
+    	model['id'] = id;
+    	model['text'] = nombre;
+    	modelAreas[nombre] = model;
     });
     console.log("procesarAreas");
     console.log(modelAreas);
@@ -221,7 +221,6 @@ function validarFormulario(){
             res = res && true;
         	iconoSubArea.style.display = "none";
 			mensajeSubArea.className = "text-ok";	
-
 	}
 
     return res;
