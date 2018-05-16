@@ -73,29 +73,33 @@ class ControllerAsignacionTribunal extends Controller
       $id_exception_tutor = ExceptuarTutor::where('tutor_id',$id_tutor)->get()->last();
       $id_exception_tutor = $id_exception_tutor->profesional_id;
 
-      $id_exceptuar_docente_renuncia = $this->asignaTribunalRenuncia($id_proyecto);
-      dd($id_exceptuar_docente_renuncia);
+      $id_exceptuar_docente_renuncia = $this->asignaTribunalRenuncia($id_proyecto)->all();
+      // dd($id_exceptuar_docente_renuncia);
 
       if($id_exceptuar_docente_renuncia != []){
-        dd("Proceso complicado");
-        $id_profesional->renuncia = $id_exceptuar_docente_renuncia;
-        $profesional = Profesional::where('id','<>',$id_exception_tutor)
-                                  ->whereIn('id','<>',$id_exceptuar_docente_renuncia)
-                                  ->get();
+        // dd("Proceso complicado");
+        $id_profesional_renuncia = $id_exceptuar_docente_renuncia ;
+        // dd($id_profesional_renuncia);
+        $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
+        // $profesional = Profesional::where('id','<>',$id_exception_tutor)
+        //                           ->whereIn('id','<>',$id_exceptuar_docente_renuncia)
+        //                           ->get();
+        // dd($profesional);
       }
       else{
           $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
+
       }
       // dd($id_exception_tutor);
       // $exeptuarTutor = ExceptuarTutor::()
-      $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
+      // $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
       // dd($profesional);
       return $profesional;
     }
 
     public function asignaTribunalRenuncia($proyecto_id){
       $renuncia = AsignaTribunal::where('proyecto_id',$proyecto_id)
-                                  ->where('renucia',false)
+                                  ->where('renuncia',false)
                                   ->get();
       return $renuncia;
     }
