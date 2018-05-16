@@ -298,7 +298,7 @@ function validateProf(){
             /*
             document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten caracteres";
             return false;
-            */
+            
         }else{
             res = res && false;
             iconoNombre.className = "material-icons sufix cancel";
