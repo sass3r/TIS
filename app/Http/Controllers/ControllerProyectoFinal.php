@@ -33,6 +33,7 @@ class ControllerProyectoFinal extends Controller
 
     public function importarExcelCarrera(Request $request)
     {
+        //set_time_limit(300);
         $mensaje =Array();
         if($request->hasFile('excel'))
         {
@@ -58,7 +59,7 @@ class ControllerProyectoFinal extends Controller
                       else
                       {
                           Log::info("Archivo no corresponde a proyectos");
-                          $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
+                          $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                       }
                       $excelAreaProyecto = $excel['4'];
                       $excelProyectoTutor = $excel['5'];
@@ -70,14 +71,14 @@ class ControllerProyectoFinal extends Controller
                   else
                   {
                       Log::info("Archivo no corresponde a proyectos");
-                      $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a proyectos <br/> Por favor, inténtelo de nuevo");
+                      $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                   }
               });
             }
             else
     				{
     					Log::info("Archivo incorrecto");
-              $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel <br/> Por favor, inténtelo de nuevo");
+              $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel");
     				}
           }
           else{
@@ -187,7 +188,7 @@ class ControllerProyectoFinal extends Controller
                 else{
                   $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
                   array_push($repetidos, array('repetido'=>$cadena));
-                  $mensaje = array('titulo'=>"Error",'mensaje'=>"el proyecto ya existe", 'repetido'=>$repetidos);
+                  $mensaje = array('titulo'=>"Error",'mensaje'=>"El archivo ya ha sido migrado en el sistema anteriormente", 'repetido'=>$repetidos);
                 }
               }
               else{
@@ -216,7 +217,7 @@ class ControllerProyectoFinal extends Controller
       $proyecto->area_emp = $lista->cod_are_emp;
       $proyecto->objetivo_general = $lista->objetivo_gral;
       $proyecto->save();
-      $mensaje = array('titulo'=>"Correcto",'mensaje'=>"se inserto con exito");
+      $mensaje = array('titulo'=>"Correcto",'mensaje'=>"Proceso Completado");
       return $mensaje;
     }
 

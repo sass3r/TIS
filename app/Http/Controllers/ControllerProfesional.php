@@ -114,7 +114,7 @@ class ControllerProfesional extends Controller
                         else
                         {
                             Log::info("Archivo incorrecto");
-                            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Profesionales");
+                            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                         }
 					});
 				}

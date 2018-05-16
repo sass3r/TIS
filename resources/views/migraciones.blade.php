@@ -48,7 +48,7 @@
               <div class="row">
                 <div class="col input-field s11 m11">
                   <select id="option" onchange="cambio();correccionSelect()">
-                    <option value="" disabled selected><a>Seleccione categor&iacute;a</a></option>
+                    <option value="" disabled selected><a>Seleccionar Categor&iacute;a</a></option>
                     <option value="import-area"><a>&Aacute;reas</a></option>
                     <option value="import-profesional"><a>Profesionales</a></option>
                     <option value="proyecto-sistemas"><a>Proyectos Finales</a></option>
@@ -56,7 +56,7 @@
                   <p class="mensaje" id="mensaje-categoria">Seleccione una categoría de migración</p>
                 </div>
                 <div class="col s1 m1">
-                  <i class="material-icons check" id="verificar-categoria">check</i> 
+                  <i class="material-icons check" id="verificar-categoria">check</i>
                 </div>
               </div>
 
@@ -70,11 +70,12 @@
                   <div class="file-path-wrapper">
                     <input class="file-path validate" id="file-path" type="text" onchange="correccionArchivo()" placeholder= "Elija el archivo para la migraci&oacute;n" required aria-required="true">
                   </div>
-                  <p class="mensaje" id="mensaje-archivo">Seleccione un archivo excel para la migración</p>
+                  <p class="mensaje" id="mensaje-archivo">Seleccione un archivo para la migración</p>
+                  <p class="mensaje" id="mensaje-extension">La extensión del archivo no es válida</p>
                   <p class="mensaje" id="mensaje-peso">El archivo enviado no debe exceder los 3 MB</p>
                 </div>
                 <div class="col s1 m1">
-                  <i class="material-icons check" id="verificar-archivo">check</i> 
+                  <i class="material-icons check" id="verificar-archivo">check</i>
                 </div>
               </div>
               <br>

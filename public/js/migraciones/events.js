@@ -39,10 +39,12 @@ $(document).ready(function(){
 					modal_mensaje.innerHTML = mensaje.mensaje;
 					if(repetidos != undefined){
 						if(repetidos.length > 0){
-							var buffer = "No se pudo migrar los siguientes registros repetidos: <br/>";
-							repetidos.forEach(function(repetido){
+              modal_titulo.innerHTML = "Error";
+							var buffer = "El archivo ya ha sido migrado en el sistema anteriormente";
+							/*repetidos.forEach(function(repetido){
 								buffer += repetido.repetido + "<br/>";
 							});
+              */
 							modal_mensaje.innerHTML = buffer;
 						}
 					}
@@ -74,6 +76,7 @@ function validarFormulario(){
 	let mensajeSelect = $('#mensaje-categoria')[0];
 	let mensajeArchivo = $('#mensaje-archivo')[0];
 	let mensajePeso = $('#mensaje-peso')[0];
+  let mensajeExtension = $('#mensaje-extension')[0];
     let mensaje = {};
 
 	if(select.val() != null){
@@ -102,34 +105,38 @@ function validarFormulario(){
                 iconoArchivo.className = "material-icons check";
                 iconoArchivo.innerHTML = "check";
                 iconoArchivo.style.display = "block";
-        		archivoInput.className = "file-path validate valid";
+        		    archivoInput.className = "file-path validate valid";
                 mensajeArchivo.className = "text-ok";
-				mensajePeso.className = "text-ok";
+				        mensajePeso.className = "text-ok";
+                mensajeExtension.className = "text-ok";
             }else{
                 res = res && false;
                 iconoArchivo.className = "material-icons cancel";
                 iconoArchivo.innerHTML = "cancel";
                 iconoArchivo.style.display = "block";
-        		archivoInput.className = "file-path validate invalid";
+        		    archivoInput.className = "file-path validate invalid";
                 mensajeArchivo.className = "text-ok";
-				mensajePeso.className = "text-error";
+                mensajeExtension.className = "text-ok";
+				        mensajePeso.className = "text-error";
             }
         }else{
                 res = res && false;
                 iconoArchivo.className = "material-icons cancel";
                 iconoArchivo.innerHTML = "cancel";
                 iconoArchivo.style.display = "block";
-        		archivoInput.className = "file-path validate invalid";
-                mensajeArchivo.className = "text-error";
-				mensajePeso.className = "text-ok";
+        		    archivoInput.className = "file-path validate invalid";
+                mensajeArchivo.className = "text-ok";
+				        mensajePeso.className = "text-ok";
+                mensajeExtension.className = "text-error";
         }
 	}else{
 		res = res && false;
 		iconoArchivo.className = "material-icons cancel";
-        iconoArchivo.innerHTML = "cancel";
-        iconoArchivo.style.display = "block";
-        archivoInput.className = "file-path validate invalid";
+    iconoArchivo.innerHTML = "cancel";
+    iconoArchivo.style.display = "block";
+    archivoInput.className = "file-path validate invalid";
 		mensajeArchivo.className = "text-error";
+    mensajeExtension.className = "text-ok";
 		mensajePeso.className = "text-ok";
     }
     return res;
@@ -149,11 +156,11 @@ function cambio(){
     form.attr('action',url);
 }
 
-function correccionSelect(){ 
+function correccionSelect(){
     let selectInput = $('.select-dropdown')[0];
-	let iconoSelect = $('#verificar-categoria')[0]; 
+	let iconoSelect = $('#verificar-categoria')[0];
 	let mensajeSelect = $('#mensaje-categoria')[0];
-    if(errorForm){ 
+    if(errorForm){
 		iconoSelect.className = "material-icons check";
         iconoSelect.innerHTML = "cancel";
         iconoSelect.style.display = "none";
@@ -162,17 +169,19 @@ function correccionSelect(){
     }
 }
 
-function correccionArchivo(){ 
+function correccionArchivo(){
     let archivoInput = $('#file-path')[0];
     let iconoArchivo = $('#verificar-archivo')[0];
 	let mensajeArchivo = $('#mensaje-archivo')[0];
 	let mensajePeso = $('#mensaje-peso')[0];
-    if(errorForm){ 
+  let mensajeExtension = $('#mensaje-extension')[0];
+    if(errorForm){
 		iconoArchivo.className = "material-icons check";
         iconoArchivo.innerHTML = "cancel";
         iconoArchivo.style.display = "none";
         archivoInput.className = "file-path validate valid";
 		mensajeArchivo.className = "text-ok";
 		mensajePeso.className = "text-ok";
+    mensajeExtension.className = "text-ok";
     }
 }

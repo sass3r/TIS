@@ -90,14 +90,14 @@ class ControllerArea extends Controller
                         else
                         {
                             Log::info("Archivo no corresponde a areas");
-                            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo Excel enviado no corresponde a Areas <br/> Por favor, inténtelo de nuevo");
+                            $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                         }
 					});
 				}
 				else
 				{
 					Log::info("Archivo incorrecto");
-                    $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel <br/> Por favor, inténtelo de nuevo");
+                    $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel");
 				}
 
             }
@@ -185,7 +185,7 @@ class ControllerArea extends Controller
                 }
             }
             $this->relacionarSubAreasPendientes($areasPendientes);
-		    $mensaje = array("titulo"=>"Correcto","mensaje"=>"Proceso Completado <br/> Migración exitosa","repetidos"=>$repetidos);
+		    $mensaje = array("titulo"=>"Correcto","mensaje"=>"Proceso Completado","repetidos"=>$repetidos);
     }
 
     private function relacionarSubAreasPendientes(&$areasPendientes)
