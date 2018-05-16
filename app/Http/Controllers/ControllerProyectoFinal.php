@@ -164,7 +164,7 @@ class ControllerProyectoFinal extends Controller
     private function validarTipoArchivo($archivo)
     {
       $respuesta = false;
-      $tipoArchivo = $archivo->getClientMimeType();
+      $tipoArchivo = $archivo->getMimeType();
       if($tipoArchivo == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
       {
           $respuesta = true;

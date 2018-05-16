@@ -135,13 +135,15 @@ class ControllerArea extends Controller
         return $respuesta;
     }
 
-    private function validarTipoArchivo($archivo)
+    private function validarTipoArchivo($fichero)
     {
         $respuesta = false;
-        $tipoArchivo = $archivo->getClientMimeType();
+        $tipoArchivo = $fichero->getMimeType();
+        Log::info("tipo de archivo " . $tipoArchivo);
         if($tipoArchivo == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
         {
             $respuesta = true;
+            Log::info("El archivo es un excel " . $tipoArchivo);
         }
         return $respuesta;
     }
@@ -291,8 +293,6 @@ class ControllerArea extends Controller
                 $indiceAreaPadre = $this->normaliza($nombreAreaPadre);
             }
             $nombre = $nombre . " (SubArea de " . $nombreAreaPadre . ")";
-            //$nombreNormalizado = $nombreNormalizado . " subarea de " . $indiceAreaPadre;
-            $nombreNormalizado = $nombreNormalizado . " " . $codigo;
         }
         $area->nombre = $nombre;
         $area->indice = $nombreNormalizado;
