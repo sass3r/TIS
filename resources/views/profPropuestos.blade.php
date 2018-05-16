@@ -1,6 +1,6 @@
 @extends('app1')
 @section('content')
-<div class="main"> 
+<div class="main">
 	<div class="row">
     <div class="col l2"></div>
     <div class="col l7 s12 m12">
@@ -20,21 +20,21 @@
           <div class="card horizontal grey lighten-5">
             <div class="card-stacked">
               <div class="card-content">
-             
+
                 <table class="highlight responsive-table">
-                  <div class="row"> 
-                    <div class="col l9 s12 m12"> 
+                  <div class="row">
+                    <div class="col l9 s12 m12">
                       <h2>Profesionales habilitados</h2>
                     </div>
-                    
+
                     <!--<div class="col l3 s12 m12">
-                      <div class="row"> 
-                        <a href="#" data-activates="slide-out-r"> 
-                          <h2>Ver detalles <i class="material-icons">chevron_right</i></h2> 
+                      <div class="row">
+                        <a href="#" data-activates="slide-out-r">
+                          <h2>Ver detalles <i class="material-icons">chevron_right</i></h2>
                         </a>
                       </div>
                     </div>-->
-                    
+
                   </div>
                   <thead>
                     <tr>
@@ -46,22 +46,25 @@
                   </thead>
 
                   <tbody>
+										@foreach ($oferta as $profecional)
                     <tr>
-                      <td>$idProf</td>
-                      <td>$nombProf</td>
-                      <td>$nAsig</td>
-                      <td>
-                        <p>
-                          <center>
-                            <input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-                            <label for="filled-in-box"></label>
-                          </center>
-                        </p>
-                      </td>
+											<td>{{$profecional->id}}</td>
+											<td>{{$profecional->nombre}}</td>
+											<td>Ninguno</td>
+											<td>
+												<p>
+													<center>
+														<input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
+														<label for="filled-in-box"></label>
+													</center>
+												</p>
+											</td>
                     </tr>
+										@endforeach
+
                   </tbody>
                 </table>
-                
+
                 <div class="row">
                   <center>
                   <div class="col l12 m12 s12">
@@ -77,9 +80,9 @@
                   </div>
                   </center>
                 </div>
-              
+
                 <div class="card-content">
-                  <div class="row">    
+                  <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
                         <a class="waves-effect waves-blue btn" type="submit" id="submit" href="/" method="post">Asignar</a>
@@ -90,8 +93,8 @@
                         <a class="waves-effect waves-blue btn col2" href="/gestorDatos">Cancelar</a>
                       </center>
                     </div>
-                  </div>       
-                </div> 
+                  </div>
+                </div>
 
               </div>
             </div>
@@ -99,7 +102,7 @@
         </form>
     </div>
 
-      
+
       <div class="col l3 s10 m10">
 
         <!--<ul id="slide-out-r" class="side-nav fixed right">-->
@@ -110,11 +113,11 @@
                 <p>$nombProy</p>
               </div>
           </li>
-      
+
           <li><div class="divider"></div></li>
-          <br><!--hr-->  
+          <br><!--hr-->
           <li>
-            <div class="container"> 
+            <div class="container">
               <h6>Estudiante(s):</h6>
               <div class=nav-div>
                 <p>$nombEstud</p>
@@ -122,9 +125,9 @@
               </div>
             </div>
           </li>
-          
+
           <li><div class="divider"></div></li>
-          
+
            <li>
             <div class="container">
               <h6>Tutor(es):</h6>
@@ -132,40 +135,40 @@
             </div>
           </li>
           <!--<li>
-              <div class="container"> 
-                <article>*Los tutores no estan habilitados para la designaci&oacute;n de tribunal</article>  
+              <div class="container">
+                <article>*Los tutores no estan habilitados para la designaci&oacute;n de tribunal</article>
               </div>
           </li>-->
-          
+
           <li><div class="divider"></div></li>
-          
+
           <li>
               <div class="container">
                   <br>
                   <h6>Tribunal Asignado</h6>
                   <p>sin asignar</p>
                   <p>$nombProf</p>
-              </div>  
+              </div>
           </li>
 
 
 
           <li><div class="divider"></div></li>
-          <br>  
+          <br>
           <li>
-            <div class="container"> 
+            <div class="container">
               <h6>Proyectos sin asignaci&oacute;n:</h6>
               <p>$numProy</p>
             </div>
           </li>
 
           <!--<li><div class="divider"></div></li>
-          <li><br>  
+          <li><br>
               <div class="container">
                   <a href="profPropuestos"><i class="material-icons">chevron_left</i></a>
-              </div>  
+              </div>
           </li>-->
-           
+
         </ul>
       </div>
     </div>
@@ -174,10 +177,10 @@
 </div>
 
 <!--<script>
-  $(document).ready(function(){  
+  $(document).ready(function(){
     // Initialize collapse button
     $(".button-collapse").sideNav();
-    
+
     // Initialize collapsible (uncomment the line below if you use the dropdown variation)
     //$('.collapsible').collapsible();
      $('.button-collapse').sideNav({
@@ -196,8 +199,8 @@
     $('.button-collapse').sideNav('hide');
     // Destroy sideNav
     $('.button-collapse').sideNav('destroy');
-  
-  });       
+
+  });
 </script>
 <script>
   var activada;
@@ -209,5 +212,5 @@
     });
   });
 </script>-->
-        
+
 @stop

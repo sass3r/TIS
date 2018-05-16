@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Http\Controllers\ControllerAsignacionTribunal;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 class ControllerOfertaTribunal extends Controller
 {
 
-    public function index()
+    public function index( Request $request)
     {
       $uno = \DB::table('areas_proyectos')
                 ->select('area_id')
@@ -32,11 +32,15 @@ class ControllerOfertaTribunal extends Controller
                 ->select('profesional_id')
                 ->whereIn('area_id',$tres->select('id'));
       //obtenemos los profecionales
-      $cinco =\DB::table('profesionales')
+    //  $sinTutor = $trib->exceptuarTutores();
+
+      $oferta =\DB::table('profesionales')
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
-      return $cinco;
+      return view('profPropuestos', compact('oferta','uno'));
+
     }
+
 
 
 }

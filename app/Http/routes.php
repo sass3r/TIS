@@ -90,4 +90,4 @@ Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera')
 
 Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 //oferta profesionales
-Route::get('/oferta', 'ControllerOfertaTribunal@index');
+Route::get('/oferta', 'ControllerOfertaTribunal@index')->name(10);
