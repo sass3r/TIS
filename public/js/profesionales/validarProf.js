@@ -209,7 +209,7 @@ function validateProf(){
 }
 
 function validatetitulo(){
-                
+
     var t1 = document.getElementById('lic').checked;
     var t2 = document.getElementById('msc').checked;
     var t3 = document.getElementById('phd').checked;
@@ -220,7 +220,6 @@ function validatetitulo(){
     }
                 
 }
-
 
 function validateCargaHoraria(){
 	

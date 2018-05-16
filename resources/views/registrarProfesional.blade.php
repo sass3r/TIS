@@ -3,7 +3,26 @@
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
+  
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
+    </div>
+    <div class="modal-footer">
+      <a href="/areas/registrar" class="modal-action modal-close waves-effect btn">Aceptar</a>
+    </div>
+  </div>
 
+  <div id="block-div" style="height: 50px; display: none;">
+      <div>
+      <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
+      </div>
+      <div>
+      <strong>Cargando...</strong> 
+      </div>
+  </div>
+  
   <div class="row">
     <div class="col l6 offset-l3 s12 m12"><br>
       <div class="card grey lighten-5">
@@ -12,23 +31,27 @@
             <br>
             <h5>Registrar Profesional</h5>
               <div class="row">
-                <form class="col s12" name="form-prof" id="form-prof" method="post" action="{{ url('profesionales/registrar') }}">
+                <form class="col m12 s12" name="form-prof" id="form-prof" method="post" action="{{ url('profesionales/registrar') }}">
+                  
                   {{csrf_field()}}
+                  
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="firstName" method="post" oninput="validateAddProf()" type="text" class="validate" name="nombre" data-length="50" maxlength="50" spellcheck="true" onchange="validateAddProf()">
+                      <input id="firstName" name="nomProf" method="post" type="text" class="validate" data-length="50" maxlength="50" spellcheck="true" onchange="validateProf()">
                       <label for="firstName">Nombre(s) *</label>
-                      <p class="mensaje" id="mensaje-nombre">Ingrese un nombre v&aacute;lido</p>
+                      <p class="mensaje" id="msjInvalido">Ingrese un nombre v&aacute;lido</p>
+                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
+                      <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
                     </div>
                   </div>
       
                   <div class="row">
                     <div class="input-field col s6">
-                      <input id="patLastname" method="post" type="text" oninput="validateProf()" class="validate" name="apellido_paterno" data-length="25" maxlength="25">
+                      <input id="patLastname" method="post" type="text" class="validate" name="apellido_paterno" data-length="25" maxlength="25" spellcheck="true" onchange="validateProf()">
                       <label for="patLastname">Apellido Paterno *</label>
+                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
                       <i class="material-icons cancel" id="verificar-apellidoPat">cancel</i> 
@@ -36,7 +59,7 @@
 
 
                     <div class="input-field col s6">
-                      <input id="matLastname" method="post" type="text" oninput="validateProf()" class="validate" name="apellido_materno" data-length="25" maxlength="25">
+                      <input id="matLastname" method="post" type="text" class="validate" name="apellido_materno" data-length="25" maxlength="25" spellcheck="true" onchange="validateProf()">
                       <label for="matLastName">Apellido Materno</label>
                     </div>
                     <div class="col s1">
@@ -49,6 +72,7 @@
                     <div class="input-field col s6">
                       <input id="ci" method="post" type="text" oninput="validateProf()" class="validate" name="ci" data-length="15" maxlength="15">
                       <label for="ci">Carnet de identidad *</label>
+                      <p class="mensaje" id="">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
                           <i class="material-icons cancel" id="verificar-ci">cancel</i> 
@@ -79,7 +103,7 @@
                     <div class="input-field col s12" >
                       <select multiple method="post" id="titulo" name="grado_academico">
                         <option value="" disabled selected>T&iacute;tulos acad&eacute;micos * (Elecci&oacute;n m&uacute;ltiple)</option>
-                        <option value="lic" id="lic">Licenciatura e ingenier&iacute;a</option>
+                        <option value="lic" id="lic">Licenciatura e ingenier&iacute;a/Lic.</option>
                         <option value="msc" id="msc">Masterado/MSc.</option>
                         <!--option value="msc">Masterado en ingenieria/MEng </option-->
                         <option value="phd" id="phd">Doctorado/PhD.</option>
@@ -112,6 +136,7 @@
                     <div class="input-field col s12">
                       <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" >
                       <label for="email" data-error="wrong">Correo Electr&oacute;nico *</label>
+                      <p class="mensaje" id="">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
                           <i class="material-icons cancel" id="verificar-correo">cancel</i> 
@@ -130,6 +155,7 @@
                     <div class="input-field col s8">
                       <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" >
                       <label for="password">Contrase&ntilde;a *</label>
+                      <p class="mensaje" id="">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
                           <i class="material-icons cancel" id="verificar-pass">cancel</i> 
@@ -141,7 +167,7 @@
                     <div class="input-field col s8">
                       <input id="confPasswd" name="confPasswd"  method="post" type="password" class="validate" minlength="6">
                       <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
-                    </div>
+                      <p class="mensaje" id="">Este campo es obligatorio</p>
                     <div class="col s1">
                           <i class="material-icons cancel" id="verificar-conf-pass">cancel</i> 
                     </div>
@@ -170,27 +196,13 @@
                             <div class="input-field col s5">
                               <input id="codSis"  method="post" name="cod_sis" method="post" type="text" class="validate" data-length="9" maxlength="9">
                               <label for="codSis">C&oacute;digo SIS</label>
+                              <p class="mensaje" id="">Este campo es obligatorio</p>
                             </div>
                             <div class="col s1">
                               <i class="material-icons cancel" id="verificar-nom-usr">cancel</i> 
                             </div>
                           </div>
                           
-                          <div class="row">
-                            <div class="input-field col s8">
-                              <select id="cargaHoraria" name="carga_horaria" method="post">
-                                <option value=""  disabled selected>Elija una opci&oacute;n</option>
-                                <option value="Tiempo Completo" id="tc">Tiempo Completo</option>
-                                <option value="Tiempo Parcial" id="tp">Tiempo Parcial</option>
-                              </select>
-                              <label>Carga horaria</label>
-                            </div>
-                            <div class="col s1">
-                              <i class="material-icons cancel" id="verificar-nom-usr">cancel</i> 
-                            </div>
-  
-                          </div>
-
                         </div>
                       </div>
                     </div>
@@ -206,11 +218,16 @@
                       </label>
                     </div>
                   </div>
-                  <p>* Campos requeridos</p><br>
+
+                  <div class="pFixed">
+                    <br>
+                    <p>* Campos requeridos</p>
+                  </div>
+                  
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
-                        <a class="waves-effect waves-blue btn" type="submit" id="submit-profesional" name="newProf"  method="post" onsubmit="validateProf();" href="/profesionales/registrar" col5>Añadir</a>
+                        <a class="waves-effect waves-blue btn" id="submit-profesional">Añadir</a>
                       </center>
                     </div>
                     <div class="col l6 m6 s6">
@@ -228,21 +245,7 @@
       </div>
     </div>
   </div>
+  <script type="text/javascript" src="{{ asset('js/profesionales/registrar.js') }}"></script>
 
-  <script type="text/javascript">
-    var elem = document.querySelector('select');
-    //var instance = M.FormSelect.init(elem, options);
-
-    // Or with jQuery
-
-    //$(document).ready(function(){
-      //$('select').formSelect();
-    //});
-
-    $(document).ready(function() {
-     $('select').material_select();
-     });
-     
-  </script>
-
+  
 @stop
