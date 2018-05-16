@@ -8,15 +8,18 @@
       {{csrf_field()}}
       <h1>Profesionales propuestos</h1>
         <div class="row">
-          <div class="input-field col l9 s12 m12">
+          <div class="input-field col l9 s10 m10">
             <i class="material-icons prefix">search</i>
-            <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" class="autocomplete" autocomplete="off">
+            <input type="text" name="profesional" id="idProf" class="autocomplete" autocomplete="off">
             <label for="autocomplete-profesional">Buscar profesional</label>
             <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
           </div>
+          <div class="col s2 m2">
+            <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
+          </div>
         </div>
 
-        <form class="form" id="form-asignar"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
+        <form class="form" id="form-asignar">
           <div class="card horizontal grey lighten-5">
             <div class="card-stacked">
               <div class="card-content">
@@ -40,7 +43,6 @@
                     <tr>
                         <th>ID profesional</th>
                         <th>Nombre</th>
-                        <th>N° Proyectos asignados</th>
                         <th>Asignar</th>
                     </tr>
                   </thead>
@@ -49,19 +51,15 @@
 										@foreach ($oferta as $profecional)
                     <tr>
 											<td>{{$profecional->id}}</td>
-											<td>{{$profecional->nombre}}</td>
-											<td>Ninguno</td>
-											<td>
-												<p>
-													<center>
-														<input type="checkbox" class="filled-in" id="filled-in-box" checked="checked" />
-														<label for="filled-in-box"></label>
-													</center>
-												</p>
+											<td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
+                                            <td>
+                                                <a>Asignar</a>
 											</td>
                     </tr>
 										@endforeach
 
+                  </tbody>
+                  <tbody id="tBody">
                   </tbody>
                 </table>
 
@@ -81,7 +79,7 @@
                   </center>
                 </div>
 
-                <div class="card-content">
+                <!--<div class="card-content">
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
@@ -94,7 +92,7 @@
                       </center>
                     </div>
                   </div>
-                </div>
+                </div>--!>
 
               </div>
             </div>
@@ -110,7 +108,7 @@
           <li>
               <div class="container">
                 <h3>Proyecto a designar:</h3>
-                <p>$nombProy</p>
+                <p>{{ $nombreProy->titulo }}</p>
               </div>
           </li>
 
@@ -131,7 +129,7 @@
            <li>
             <div class="container">
               <h6>Tutor(es):</h6>
-              <p>$nombtutor</p>
+              <p>{{ $nombreTutor->nombre . " " . $nombreTutor->apellido_paterno . " " . $nombreTutor->apellido_materno }}</p>
             </div>
           </li>
           <!--<li>
@@ -175,6 +173,7 @@
     </div>
   </div>
 </div>
+  <script type="text/javascript" src="{{ asset('js/tribunales/profesionales.js') }}"></script>
 
 <!--<script>
   $(document).ready(function(){

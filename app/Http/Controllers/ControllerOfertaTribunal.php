@@ -12,6 +12,20 @@ class ControllerOfertaTribunal extends Controller
 
     public function index( Request $request,$idProy)
     {
+        $nombreProy = \DB::table('proyectos')
+            ->select('titulo')
+            ->where('id',$idProy)->first();
+
+        $idTutor = \DB::table('asigna_tutores')
+                        ->select('tutor_id')
+                        ->where('proyecto_id',$idProy)->first();
+
+        $nombreTutor = \DB::table('tutores')
+                                  ->select('nombre','apellido_paterno','apellido_materno')
+                                  ->where('id',$idTutor->tutor_id)->first();
+                
+            
+
       $uno = \DB::table('areas_proyectos')
                 ->select('area_id')
                 ->whereExists(function ($query) use ($idProy){
@@ -37,7 +51,7 @@ class ControllerOfertaTribunal extends Controller
       $oferta =\DB::table('profesionales')
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
-      return view('profPropuestos', compact('oferta','uno'));
+      return view('profPropuestos', compact('oferta','uno','nombreProy','nombreTutor','idProy'));
 
     }
 
