@@ -12,8 +12,9 @@ class CrearTablaAsignaTribunal extends Migration
         $table->integer('profesional_id');
         $table->foreign('profesional_id')->references('id')->on('profesionales');
         $table->integer('proyecto_id');
-        $table->foreign('proyecto_id')->references('id')->on('proyectos');
-        $table->boolean('tribunal');
+        $table->boolean('renuncia');
+        //$table->foreign('proyecto_id')->references('id')->on('proyectos');
+        //$table->boolean('tribunal');
         $table->timestamp('created_at');
         $table->timestamp('updated_at');
     });

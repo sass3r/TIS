@@ -13,6 +13,7 @@ use App\Http\Controllers\Controller;
 
 use App\Profesional;
 use App\AsignaTutor;
+use App\AsignaTribunal;
 use App\Area;
 use App\PerfilProyecto;
 use App\ProyectoTutor;
@@ -22,8 +23,25 @@ use DB;
 use Log;
 class ControllerAsignacionTribunal extends Controller
 {
+    public function crear(Request $proyecto){
+        $mensaje = Array();
+        $existe = $this->existeAsignacion($proyecto,$mensaje);
+        if($existe == null){
+          $asignaTribual = new AsignaTribunal;
+          $asignaTribual->proyecto_id = $proyecto->proyecto_id;
+          $asignaTribual->profesional_id = $proyecto->profesional_id;
+          $asignaTribual->renuncia = false;
+          $asignaTribual->save();
+          $mensaje = array('Mensaje'=>"asignacion terminada");
+        }
+        return $mensaje;
+    }
+    private function existeAsignacion($proyecto_id,&$mensaje){
+        $proyecto = AsignaTribunal::where('proyecto_id',$proyecto_id)->get();
+        return $proyecto;
+    }
 
-    public function existeProyecto(Request $proyecto)
+    public function existeProyecto($proyecto)
     {
         $mensaje = Array();
         $id_proyecto = PerfilProyecto::where('titulo',$proyecto)->get()->last();
@@ -41,13 +59,12 @@ class ControllerAsignacionTribunal extends Controller
 
     public function idProyecto(Request $proyecto)
     {
-
       $id_proyecto = PerfilProyecto::where('titulo',$proyecto)->get();
       return $id_proyecto;
       //$id = (int)$id_proyecto['0']->id;
       //$this->exceptuarTutores($id);
     }
-// jhonas llama a esta funcion esto esta funcionando 
+// jhonas llama a esta funcion esto esta funcionando
     public function exceptuarTutores($id_proyecto)
     {
       $id_tutor = ProyectoTutor::where('proyecto_id',$id_proyecto)->get()->last();
@@ -55,10 +72,40 @@ class ControllerAsignacionTribunal extends Controller
       $id_tutor = $id_tutor->tutor_id;
       $id_exception_tutor = ExceptuarTutor::where('tutor_id',$id_tutor)->get()->last();
       $id_exception_tutor = $id_exception_tutor->profesional_id;
+
+      $id_exceptuar_docente_renuncia = $this->asignaTribunalRenuncia($id_proyecto);
+      dd($id_exceptuar_docente_renuncia);
+
+      if($id_exceptuar_docente_renuncia != []){
+        dd("Proceso complicado");
+        $id_profesional->renuncia = $id_exceptuar_docente_renuncia;
+        $profesional = Profesional::where('id','<>',$id_exception_tutor)
+                                  ->whereIn('id','<>',$id_exceptuar_docente_renuncia)
+                                  ->get();
+      }
+      else{
+          $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
+      }
       // dd($id_exception_tutor);
       // $exeptuarTutor = ExceptuarTutor::()
       $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
       // dd($profesional);
       return $profesional;
     }
+
+    public function asignaTribunalRenuncia($proyecto_id){
+      $renuncia = AsignaTribunal::where('proyecto_id',$proyecto_id)
+                                  ->where('renucia',false)
+                                  ->get();
+      return $renuncia;
+    }
+    // public function asignaTribunalRenuncia($proyecto_id)
+    // {
+    //     $renuncia = \DB::('asigna_tribunales')
+    //     ->join('renuncia_tribunales','renuncia_tribunales.id_asigna_tribunal','=','asigna_tritubales.id')
+    //     ->where('asigna_tribunal.proyecto_id',$tribunal_id)
+    //     ->where('renuncia_tribunales','<>','true');
+    //     ->select('asigna_tribunales.profesional_id',)->get();
+    //     return $renuncia;
+    // }
   }
