@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class ControllerOfertaTribunal extends Controller
+{
+
+    public function index()
+    {
+      $uno = \DB::table('areas_proyectos')
+                ->select('area_id')
+                ->whereExists(function ($query){
+                  $query->select(\DB::raw(1))
+                  ->from('proyectos')
+                  ->whereRaw('areas_proyectos.proyecto_id = 400');//400 debe ser remplazado con id de la seleccion de proyecto
+                });
+      //encontramos su area(s) sub-area(s)
+      $dos = \DB::table('areas')
+                ->select('*')
+                ->whereIn('id',$uno);
+      //enlazamos todas las aras y subareas relacionadas con el proyecto
+      $tres = \DB::table('areas')
+                ->select('id')
+                ->whereIn('indice', $dos->select('indice'));
+      //encontramos los id de los profesionales
+      $cuatro =\DB::table('asigna_areas')
+                ->select('profesional_id')
+                ->whereIn('area_id',$tres->select('id'));
+      //obtenemos los profecionales
+      $cinco =\DB::table('profesionales')
+                ->select('*')
+                ->whereIn('id',$cuatro)->limit(10)->get();
+      return $cinco;
+    }
+
+
+}

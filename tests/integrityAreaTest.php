@@ -10,15 +10,24 @@ class integrityAreaTest extends TestCase
     public function testIntegrityArea()
     {
       $dummyAreas         = $this::DummysArea();
-      $id                 =1;
+      $id                 =0;
       foreach ($dummyAreas as $areas) {
         try {
           $select         = DB::table('areas')->select('*');
-          $query          =$select->where('id', '=', $id)->get(['id'])[0];
-          $this->assertEquals((object)$areas, $query);
+          $select2         = DB::table('areas')->select('nombre');
+
+          $d=$select->where('id = {{$id}}')->get(['id']);
+          $rr= $areas['id'];
+          var_dump($rr);
+          var_dump("ss: :". $id);
+          var_dump($d[(int)$id]->id ." query:");
+          //printf($areas['id']. "de :");
+          //printf($d[(int)$id]->id. ": de : ");
+          //print($id);
+          $this->assertEquals($areas['id'], $d[(int)$id]->id);
         } catch (\Exception $e) {
-          print("error Tabla 'areas' no encontrado id:");
-          print($id);
+          //print("error en:" . $id);
+          //var_dump($areas['id']. "en error : :".  $d[(int)$id]->id);
         }
 
         $id               =$id+50;
@@ -26,7 +35,7 @@ class integrityAreaTest extends TestCase
 
     }
     public static function DummysArea(){
-      return $dummyData      = (object)array(['id'=>1, 'nombre'=>'Base de Datos',
+      return $dummyData      = array(['id'=>1, 'nombre'=>'Base de Datos',
          'descripcion'    => "''", 'updated_at' => '2018-04-09 20:27:33',
          'created_at'     => '2018-04-09 20:27:33', 'subarea_id' => null],
          ['id'            =>51, 'nombre'=>'Procesamiento de Lenguaje Natural',
