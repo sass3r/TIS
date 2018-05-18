@@ -88,6 +88,7 @@ Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 //Migracion de Proyectos
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera');
+Route::post('asignarTribunal','ControllerAsignacionTribunal@crear');
 
 Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 //oferta profesionales

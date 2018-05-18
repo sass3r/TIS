@@ -1,5 +1,24 @@
 @extends('app1')
 @section('content')
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
+    </div>
+    <div class="modal-footer">
+      <a href="#" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
+    </div>
+  </div>
+
+  <div id="block-div" style="height: 50px; display: none;">
+      <div>
+      <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
+      </div>
+      <div>
+      <strong>Por favor espere...</strong>
+      </div>
+  </div>
+
 <div class="main">
 	<div class="row">
     <div class="col l2"></div>
@@ -19,7 +38,6 @@
           </div>
         </div>
 
-        <form class="form" id="form-asignar">
           <div class="card horizontal grey lighten-5">
             <div class="card-stacked">
               <div class="card-content">
@@ -53,7 +71,7 @@
 											<td>{{$profecional->id}}</td>
 											<td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
                                             <td>
-                                                <a>Asignar</a>
+                                                <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}}>Asignar</button>
 											</td>
                     </tr>
 										@endforeach
@@ -62,6 +80,12 @@
                   <tbody id="tBody">
                   </tbody>
                 </table>
+
+                <form name="formAsignacion"style="display: none;">
+                    {{csrf_field()}}
+                    <input id="profesional" name="profesional_id" type="number">
+                    <input id="proyecto" name="proyecto_id" type="number">
+                </form>
 
                 <div class="row">
                   <center>
@@ -97,7 +121,6 @@
               </div>
             </div>
           </div>
-        </form>
     </div>
 
 

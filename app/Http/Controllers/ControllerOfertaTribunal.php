@@ -20,9 +20,15 @@ class ControllerOfertaTribunal extends Controller
                         ->select('tutor_id')
                         ->where('proyecto_id',$idProy)->first();
 
-        $nombreTutor = \DB::table('tutores')
-                                  ->select('nombre','apellido_paterno','apellido_materno')
-                                  ->where('id',$idTutor->tutor_id)->first();
+        if($idTutor != null){
+            $nombreTutor = \DB::table('tutores')
+                                      ->select('nombre','apellido_paterno','apellido_materno')
+                                      ->where('id',$idTutor->tutor_id)->first();
+        }
+        else
+        {
+            $nombreTutor = (object) array("nombre"=>"undefined","apellido_paterno"=>"undefined","apellido_materno"=>"undefined");
+        }
                 
             
 
