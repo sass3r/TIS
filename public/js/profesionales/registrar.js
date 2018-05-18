@@ -57,7 +57,7 @@ function validateProf(){
     let patLastname = $('#patLastname').val();
     let profMatLastname = $("#matLastname").val();
     let ci = $("#ci").val();
-    let profPhone = $("#phone").val();
+    var profPhone = $("#phone").val();
     let photoFile = $("#photoFile").val();
     //let photoFilePath = $("#pFilePath").value();
     let profEmail = $("#email").val();
@@ -244,7 +244,7 @@ function validateProf(){
             mensajeInvalido.className = "text-error";
     }
 
-    if (profPhone != "") {
+    /*if (profPhone !== "") {
         let phoneLength = profPhone.length;
         if (phoneLength > 7) {
             if (phoneLength < 8) {
@@ -266,7 +266,7 @@ function validateProf(){
                 /*
                 document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten 8 n&uacute;meros como m&acute;ximo";    
                 return false; 
-                */
+                
             }
             
         }
@@ -280,11 +280,12 @@ function validateProf(){
             /*
             document.querySelector("label[for = 'profPhone']").innerHTML += "<br>Se requiere 7 n&uacute;meros como m&iacute;nimo";
             return false;
-            */
+            
         }    
-    }
+    }*/
 
-    if (profEmail != "") {
+
+    /*if (profEmail != "") {
         let expresionMail= /^\w+([./-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,4})+$/;
         if (expresionMail.test(profEmail)) {
             res = res && true;
@@ -297,7 +298,7 @@ function validateProf(){
             /*
             document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten caracteres";
             return false;
-            */
+            
         }else{
             res = res && false;
             iconoNombre.className = "material-icons sufix cancel";
@@ -307,9 +308,9 @@ function validateProf(){
             mensajeVacio.className = "text-error";
         }
         /*
-        alert("Correo electronico es un campo requerido");
-        return false;
-        */
+        //alert("Correo electronico es un campo requerido");
+        //return false;
+        
     }else{
         res = res && false;
         iconoNombre.className = "material-icons sufix cancel";
@@ -318,6 +319,7 @@ function validateProf(){
         profEmail[0].className = "validate invalid";
         mensajeVacio.className = "text-error";
     }
+    */
 
 /*
     if (pUsrName != "") {

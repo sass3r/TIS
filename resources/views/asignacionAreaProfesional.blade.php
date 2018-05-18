@@ -24,7 +24,7 @@
 
   <div class="row">
     <div class="col l6 offset-l3  s12 m12">
-      <br>
+      <br><br><br><br>
       <div class="card">
         <div class="card-content grey lighten-4">
           <div class="container">
@@ -80,14 +80,13 @@
                       <a class="waves-effect waves-blue btn col2" href="/gestorDatos">Cancelar</a>
                     </center>
                   </div>
-                </div>        
+                </div>    
               </div> 
             </form>
           </div>
         </div>
- 
-
-          </div>
+        </div>
+        <br><br><br><br><br>
         </div>
       </div>
     </div>

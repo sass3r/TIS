@@ -3,7 +3,7 @@
 <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 @stop
 @section('content')
-	<main>
+	<main><br><br><br>   
     <div class="row">
       <br><br><br>
       <center><h4>Gestor de datos</h4></center>

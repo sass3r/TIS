@@ -25,7 +25,7 @@
 
     <div class="row"> 
       <div class="col l6 offset-l3 m12 s12">
-        <br>
+        <br><br><br>
         <div class="card">
           <div class="card-content grey lighten-4">
             <div class="container"> 
@@ -76,10 +76,8 @@
                       </div>
                   </div>
                </form>
-
-                <br>
-
-                <div class="row">
+                
+                <div class="row"><br><br><br>
                   <div class="col s8">
                     <a id="submit-area" class="waves-effect waves-blue btn">Aceptar</a>
                     <!--<a class="waves-effect waves-blue btn" type="submit" id="submit-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>-->
@@ -88,7 +86,7 @@
                     <a class="waves-effect waves-blue btn" href="/">Cancelar</a>
                   </div>
                 </div>
-                <br>
+                <br><br>
 
               </form>
             </div>

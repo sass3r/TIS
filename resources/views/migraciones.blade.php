@@ -34,12 +34,12 @@
 
   <div class="row">
     <div class="col l6 offset-l3 s12 m12">
-      <br>
-      <div class="card">
+      <br><br><br>
+      <div class="card grey lighten-5">
         <div class="card-content">
           <div class="container">
             <br><br>
-            <h4>Migrar registros</h4>
+            <h1>Migrar registros</h1>
             <br>
             <form class="form-excel" name="form-file" method="post" action="{{ url('proyecto-informatica') }}" enctype="multipart/form-data">
 
@@ -99,7 +99,7 @@
             </div>
           </div>
         </div>
-
+      
       </div>
     </div>
   </div>
