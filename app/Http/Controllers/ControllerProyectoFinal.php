@@ -10,8 +10,8 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ControllerAreaProyecto;
 use App\Http\Controllers\ControllerProyectoTutor;
-use App\ControllerProyectoEstudiante;
-use App\ControllerEstudiante;
+use App\Http\Controllers\ControllerProyectoEstudiante;
+use App\Http\Controllers\ControllerEstudiante;
 
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\SheetCollection;

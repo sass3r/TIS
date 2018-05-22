@@ -8,14 +8,15 @@ class CrearTablaProyectoEstudiante extends Migration
   public function up()
   {
         Schema::create('proyectos_estudiantes',function(Blueprint $table){
-          $table->integer('proyecto_id');
+          $table->increments('id');
+          $table->integer('proyecto_id')->nullable();
           $table->foreign('proyecto_id')->references('id')->on('proyectos');
-          $table->integer('estudiante_id');
+          $table->integer('estudiante_id')->nullable();
           $table->foreign('estudiante_id')->references('id')->on('estudiantes');
 
           $table->timestamp('updated_at');
           $table->timestamp('created_at');
-          
+
         });
 
   }

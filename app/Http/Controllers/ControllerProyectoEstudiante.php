@@ -12,16 +12,17 @@ use App\Http\Controllers\Controller;
 
 use App\ProyectoEstudiante;
 
+use Log;
+
 class ControllerProyectoEstudiante extends Controller
 {
   public function procesarProyectoEstudiante($excel)
   {
-    $validacionExcelProyectoTutor = $this->validarExcelproyectoEstudiante($excel);
-    if($validacionExcelProyectoTutor)
+    $validacionExcelProyectoEstudiante = $this->validarExcelproyectoEstudiante($excel);
+    if($validacionExcelProyectoEstudiante)
     {
         $this->migrar($excel);
     }
-    return $mensaje;
   }
 
   private function validarExcelproyectoEstudiante($hojaExcel)
@@ -79,8 +80,8 @@ class ControllerProyectoEstudiante extends Controller
   //codigo	codigo_sis	nombre	ape_pat	ape_mat	telefono	direccion	correo	ci	dir_foto	cod_cue
   public function existe($estudiante){
       $existe = false;
-      $verifica = ProyectoEstudiante::where('estudiane_id',$estudiante->cod_est)
-                            ->where('proyecto_id'$estudiante->cod_tes)->get()->last();
+      $verifica = ProyectoEstudiante::where('estudiante_id',$estudiante->cod_est)
+                            ->where('proyecto_id',$estudiante->cod_tes)->get()->last();
       if($verifica != null){
         $existe = true;
       }
