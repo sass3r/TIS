@@ -10,6 +10,8 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ControllerAreaProyecto;
 use App\Http\Controllers\ControllerProyectoTutor;
+use App\ControllerProyectoEstudiante;
+use App\ControllerEstudiante;
 
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\SheetCollection;
@@ -23,6 +25,7 @@ use App\ObjetivoEspecifico;
 use App\AsignaTutor;
 use App\Profesional;
 use App\Area;
+
 
 use DB;
 use Log;
@@ -51,6 +54,11 @@ class ControllerProyectoFinal extends Controller
                   if($validacionExcel)
                   {
                       $excel_proyecto = $excel['2'];
+                      $excel_estudiante = $excel['3'];
+
+                      $estudiante = new ControllerEstudiante;
+                      $estudiante->procesarEstudiante($excel_estudiante);
+
                       $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
                       if($validacionExcelProyectos)
                       {
@@ -63,10 +71,13 @@ class ControllerProyectoFinal extends Controller
                       }
                       $excelAreaProyecto = $excel['4'];
                       $excelProyectoTutor = $excel['5'];
+                      $excelProyectoEstudiante = $excel['6'];
                       $areaProyecto = new ControllerAreaProyecto;
                       $proyectoTutor = new ControllerProyectoTutor;
+                      $proyectoEstudiante = new ControllerProyectoEstudiante;
                       $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
                       $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
+                      $proyectoEstudiante->procesarProyectoEstudiante($excelProyectoEstudiante);
                   }
                   else
                   {
