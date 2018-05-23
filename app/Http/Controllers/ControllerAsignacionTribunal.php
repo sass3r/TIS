@@ -29,21 +29,36 @@ class ControllerAsignacionTribunal extends Controller
 		$proyectoId = $proyecto->proyecto_id;
         $profId = $proyecto->profesional_id;
         Log::info("registrando asignacion " .$proyectoId . " " . $profId);
-        $existe = $this->existeAsignacion($proyectoId,$mensaje);
+        $existe = $this->existeAsignacion($proyectoId,$profId,$mensaje);
         if($existe == null){
-        Log::info("registrando asignacion " .$proyectoId . " " . $profId);
-          $asignaTribual = new AsignaTribunal;
-          $asignaTribual->proyecto_id = $proyecto->proyecto_id;
-          $asignaTribual->profesional_id = $proyecto->profesional_id;
-          $asignaTribual->renuncia = false;
-          $asignaTribual->save();
-          $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada");
+          if($this->verificarNumeroTribunales($proyectoId)){
+              Log::info("registrando asignacion " .$proyectoId . " " . $profId);
+              $asignaTribual = new AsignaTribunal;
+              $asignaTribual->proyecto_id = $proyecto->proyecto_id;
+              $asignaTribual->profesional_id = $proyecto->profesional_id;
+              $asignaTribual->renuncia = false;
+              $asignaTribual->save();
+              $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada");
+          }
+          else
+          {
+            $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados"); 
+          }
+        }
+        else
+        {  
+          $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya esta asignado");
         }
         return Response::json($mensaje);
     }
-    private function existeAsignacion($proyecto_id,&$mensaje){
-        $proyecto = AsignaTribunal::where('proyecto_id',$proyecto_id)->first();
+    private function existeAsignacion($proyecto_id,$profId,&$mensaje){
+        $proyecto = AsignaTribunal::where('proyecto_id',$proyecto_id)->where('profesional_id',$profId)->first();
         return $proyecto;
+    }
+
+    private function verificarNumeroTribunales($proyectoId){
+        $numeroTribunales = AsignaTribunal::where('proyecto_id',$proyectoId)->get()->count();
+        return ($numeroTribunales <= 3);
     }
 
     public function existeProyecto($proyecto)
