@@ -9,6 +9,7 @@ use Maatwebsite\Excel\Collections\RowCollection;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\ControllerProyectoFinal;
 
 use App\ProyectoEstudiante;
 
@@ -52,15 +53,20 @@ class ControllerProyectoEstudiante extends Controller
 
   public function migrar($excel)
   {
+        $proyecto = new ControllerProyectoFinal;
         $repetidos = array();
         foreach ($excel as $lista)
         {
             if($lista->cod_tes != NULL)
             {
               $existe = $this->existe($lista);
+              $existeProyeceto = $proyeccto->existe($lista);
               if($existe == false)
               {
-                $this->insertarProyectoEstudiante($lista);
+                if($existeProyeceto == true)
+                {
+                  $this->insertarProyectoEstudiante($lista);
+                }
               }
 
             }

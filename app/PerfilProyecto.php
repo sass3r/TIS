@@ -20,12 +20,7 @@ class PerfilProyecto extends Model
     public function proyectoTutor(){
         return $this->hasMany('App\ProyectoTutor');
     }
-    // public function area(){
-    //     return $this->belongsTo('App\Area');
-    // }
-    // public function estudiantes(){
-    //     return $this->hasMany('App\Estudiante');
-    // }
+
     public function objetivos_especificos(){
         return $this->hasMany('App\ObjetivoEspecifico');
     }
@@ -37,6 +32,9 @@ class PerfilProyecto extends Model
     }
     public function proyectoEstudiante(){
       return $this->hasMany('App\ProyectoEstudiante');
+    }
+    public function proyectoTerminado(){
+      return $this->hasOne('App\ProyectoTerminado')
     }
 
 }

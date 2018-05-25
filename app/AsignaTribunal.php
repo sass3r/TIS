@@ -20,8 +20,8 @@ class AsignaTribunal extends Model
       return $this->belongsTo('App\PerfilProyecto');
     }
 
-    // public function renunciaTribunal()
-    // {
-    //   return $this->hasMany('App\RenunciaTribunal');
-    // }
+    public function renunciaTribunal()
+    {
+      return $this->hasMany('App\RenunciaTribunal');
+    }
 }

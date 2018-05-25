@@ -10,8 +10,8 @@ class RenunciaTribunal extends Model
     protected $table = ['descripcion','fecha_renuncia','asigna_tribunales_id'];
     protected $primaryKey = 'id';
 
-    // public function asignaTribunales()
-    // {
-    //     return $this->belongsTo('App\AsignaTribunal');
-    // }
+    public function asignaTribunales()
+    {
+        return $this->belongsTo('App\AsignaTribunal');
+    }
 }
