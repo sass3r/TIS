@@ -244,6 +244,16 @@ class ControllerProyectoFinal extends Controller
         return $respuesta;
     }
 
+    public function existeProyecto($id){
+        $respuesta = false;
+        $existe = PerfilProyecto::where('id',$id)->get()->last();
+        if($existe != NULL)
+        {
+          $respuesta = true;
+        }
+        return $respuesta;
+    }
+
     public function normaliza($cadena)
     {
         $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
