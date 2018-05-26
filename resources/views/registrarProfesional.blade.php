@@ -29,7 +29,7 @@
         <div class="card-content">
           <div class="container"> 
             <br>
-            <h5>Registrar Profesional</h5>
+            <h5>Registrar profesional</h5>
             <!--p>* Campos requeridos</p-->
               <div class="row">
 

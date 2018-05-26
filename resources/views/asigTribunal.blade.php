@@ -28,7 +28,8 @@
                     <thead>
                       <tr>
                           <th>ID</th>
-                          <th>Nombre de proyecto</th>
+                          <th>Proyecto</th>
+                          <th>Estudiante</th>
                           <th>Asignar</th>
                       </tr>
                     </thead>

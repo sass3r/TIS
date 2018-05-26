@@ -59,5 +59,56 @@
 
       </div>
     </div>
+    <div class="row">
+      <br><br>
+      <div class="col l2"></div>
+      <div class="col l8">
+        <div class="col l4 m12 s12">
+          <div class="row">
+            <div class="col s12">
+              <div class="card grey lighten-4">
+                <a href="/profesionales/registrarRenuncia">
+                  <div class="card-content">
+                    <center><i class="material-icons large">add</i></center>
+                    <center>Registrar renuncia</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col l4 m12 s12">
+          <div class="row">
+              <div class="col s12">
+                <div class="card grey lighten-4">
+                  <a href="/registrarUsuario">
+                    <div class="card-content">
+                      <center><i class="material-icons large">group_add</i></center>
+                      <center>Registrar usuario</center>
+                    </div>
+                    <div class="card-action"></div>
+                  </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col l4 m12 s12">
+          <div class="row">
+              <div class="col s12">
+                <div class="card grey lighten-4">
+                  <a href="/registrarCulminacionProyecto">
+                    <div class="card-content">
+                      <center><i class="material-icons large">group_add</i></center>
+                      <center>Registrar culminaci&oacute;n de proyecto</center>
+                    </div>
+                    <div class="card-action"></div>
+                  </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </div>
   </main>
 @stop

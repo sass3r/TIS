@@ -70,8 +70,8 @@
                     <tr>
 											<td>{{$profecional->id}}</td>
 											<td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
-                                            <td>
-                                                <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}}>Asignar</button>
+                      <td>
+                          <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}}>Asignar</button>
 											</td>
                     </tr>
 										@endforeach

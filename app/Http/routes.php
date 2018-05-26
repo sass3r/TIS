@@ -18,7 +18,6 @@ Route::get('/', function () {
     return view('index');
 });
 
-//
 Route::get('asigTribunal', function () {
     return view('asigTribunal');
 });
@@ -45,9 +44,6 @@ Route::get('registrarProfesional',function(){
     return view('registrarProfesional');
 });
 
-/*end changes*/
-//
-
 Route::get('migraciones', function (){
     return view('migraciones');
 });
@@ -68,10 +64,28 @@ Route::get('profesionales/registrar',function(){
     return view('registrarProfesional');
 });
 
+//
+Route::get('profesionales/registrarRenuncia',function(){
+    return view('registrarRenuncia');
+});
+/*end changes*/
+
 Route::get('areas/registrar',function(){
     return view('registroArea');
 
 });
+
+//
+Route::get('proyectos/registrarCulminacionProyecto',function(){
+    return view('registrarCulminacionProyecto');
+});
+
+Route::get('usuarios/registrarUsuario',function(){
+    return view('/registrarUsuario');
+});
+
+/*end changes*/
+
 /****************************************************/
 //funciones
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
