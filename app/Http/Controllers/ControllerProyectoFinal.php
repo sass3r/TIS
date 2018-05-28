@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -363,7 +364,7 @@ class ControllerProyectoFinal extends Controller
         return $mensaje;
     }
 
-    public function buscar($terminoBusqueda)
+    public function buscar($terminoBusqueda,$pagina)
     {
         $terminoBusqueda = $this->normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
@@ -376,7 +377,11 @@ class ControllerProyectoFinal extends Controller
                 $consulta->orWhere('indice','like',$terminoClave);
             }
         });
-        $proyectosPaginados = $proyectosEncontrados->paginate(10);
+        Paginator::currentPageResolver(function() use ($pagina){
+                return $pagina;
+            
+        });
+        $proyectosPaginados = $proyectosEncontrados->paginate(15);
         return Response::json($proyectosPaginados,200);
     }
 }

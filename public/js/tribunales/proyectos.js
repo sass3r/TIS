@@ -1,5 +1,7 @@
 var modelProyectos = [];
 var checkboxActual = undefined;
+var busquedaUrl = undefined;
+var paginaActual = 1;
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     let entradaTexto = $('#idProy');
@@ -11,6 +13,8 @@ $(document).ready(function(){
 
 function buscar(cadena){
     let url = "http://localhost:8000/proyectos/search/" + cadena;
+    busquedaUrl = url;
+    let urlPagina = url + '/1';
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
         if(data.target.response != undefined){
@@ -23,12 +27,16 @@ function buscar(cadena){
             }
         }
     };
-    xhttp.open("GET",url,true);
+    xhttp.open("GET",urlPagina,true);
     xhttp.send();
     setTimeout(function(){
+        paginaActual = 1;
         mostrarResultados();
-    
+        limpiarPaginador();
+        generarPaginador();
+        resaltarNumeroPagina(paginaActual,true); 
     },90);
+
 }
 
 function mostrarResultados(){
@@ -57,3 +65,69 @@ function mostrarResultados(){
     }
 }
 
+function generarPaginador(){
+    let numeroPaginas = modelProyectos.last_page;
+    let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
+    let paginadorElement = $('.pagination')[0];
+    for(let i = 1; i<=paginas; i++){
+        let li = document.createElement('li');
+        let attrClase = document.createAttribute('class');
+        attrClase.value = "waves-effect";
+        let attrId = document.createAttribute('id');
+        attrId.value = i;
+        li.setAttributeNode(attrClase);
+        li.setAttributeNode(attrId);
+        let a = document.createElement('a');
+        a.innerHTML = i;
+        let $li = $(li);
+        $li.click(function(){
+            mostrarPagina(i);
+        });
+        li.appendChild(a);
+        paginadorElement.appendChild(li);
+    
+    }
+}
+
+function mostrarPagina(numeroPagina){
+    urlPaginaAjax = busquedaUrl + '/' + numeroPagina;
+    obtenerPagina(urlPaginaAjax);
+    resaltarNumeroPagina(paginaActual,false);
+    resaltarNumeroPagina(numeroPagina,true);
+    paginaActual = numeroPagina;
+}
+
+function obtenerPagina(url){
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                let json = JSON.parse(response);
+                modelProyectos = json;
+                console.log(json);
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+    setTimeout(function(){
+        mostrarResultados();
+    
+    },90);
+}
+
+function resaltarNumeroPagina(idPagina,activar){
+    let li = $('#'+idPagina)[0];
+    if(activar){
+        li.className = "waves-effect active";
+    }else{
+        li.className = "waves-effect"; 
+    }
+}
+
+function limpiarPaginador(){ 
+    let paginador = $('.pagination')[0];
+    paginador.innerHTML = ""; 
+}
