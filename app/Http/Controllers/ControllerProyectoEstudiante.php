@@ -60,15 +60,15 @@ class ControllerProyectoEstudiante extends Controller
             if($lista->cod_tes != NULL)
             {
               $existe = $this->existe($lista);
-              $existeProyeceto = $proyeccto->existe($lista);
+              $idProyecto = $lista->cod_tes;
+              $existeProyecto = $proyecto->existeProyecto($idProyecto);
               if($existe == false)
               {
-                if($existeProyeceto == true)
+                if($existeProyecto == true)
                 {
                   $this->insertarProyectoEstudiante($lista);
                 }
               }
-
             }
             else{
               break;

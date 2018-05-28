@@ -92,7 +92,7 @@ Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutor
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
-Route::get('proyectos/search/{param}','ControllerProyectoFinal@buscar');
+Route::get('proyectos/search/{param}/{param1}','ControllerProyectoFinal@buscar');
 Route::post('profesionales/registrar','ControllerProfesional@crear');
 Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
