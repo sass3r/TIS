@@ -32,38 +32,32 @@
             <h2>Registrar culminaci&oacute;n de proyecto</h2>
             <!--p>* Campos requeridos</p-->
               <div class="row">
-
-                <form class="col m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('proyectos/culminar') }}">
-                  
+                <form class="col l11 m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('proyectos/culminar') }}">
                   {{csrf_field()}}
-                  
-                  <div class="row">
-                    <div class="input-field col s12">
-                      <input id="firstName" name="nomProf" method="post" type="text" class="validate" autocomplete="on" data-length="50" maxlength="50" spellcheck="true" onchange="validateProf()">
-                      <label for="firstName">Proyecto *</label>
+
+                   <div class="row">
+                    <div class="input-field col l12 m12 s12">
+                      <i class="material-icons prefix">search</i>
+                      <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
+                      <label for="idProy">Proyecto *</label>
                       <p class="mensaje" id="msjInvalido">Ingrese un nombre v&aacute;lido</p>
                       <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
                     </div>
-                    <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-proyecto">cancel</i> 
+                    <!--
+                    <div class="col s2 m2">
+                      <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
                     </div>
+                    -->
                   </div>
-      
+
                   <div class="row">
-                    <div class="input-field col s6">
-                      <input id="patLastname" method="post" type="text" class="validate" name="apellido_paterno" autocomplete="on" data-length="25" maxlength="25" spellcheck="true" onchange="validarRenuncia()" >
-                      <label for="patLastname">Profesional *</label>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                    <div class="input-field col l12 m12 s12">
+                      <input type="text" id="fechaDefensa" class="datepicker">
+                      <label for="fechaDefensa">Fecha de defensa *</label>
                     </div>
-                    <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
-                    </div>
+                    <!--Registrar fecha del registro por debajo-->
                   </div>
-                  <div class="row">
-                    <input type="text" class="datepicker">
-                     //Registrar fecha del registro por debajo
-                  </div>
-              
+                  <br><br>
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
@@ -73,12 +67,12 @@
                     <div class="col l6 m6 s6">
                       <center>
                         <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
-                        //cambiar a /proyectos
+                        <!--cambiar a /proyectos-->
                       </center>
                     </div>
                   </div> 
-
                 </form>
+
               </div>
             </div> 
           </div>      

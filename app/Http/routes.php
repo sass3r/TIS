@@ -34,8 +34,6 @@ Route::get('profPropuestos', function () {
     return view('profPropuestos');
 });
 
-/*trial to erase*/
-
 Route::get('registrarArea',function(){
     return view('registrarArea');
 });
@@ -76,11 +74,11 @@ Route::get('areas/registrar',function(){
 });
 
 //
-Route::get('proyectos/registrarCulminacionProyecto',function(){
+Route::get('registrarCulminacionProyecto',function(){
     return view('registrarCulminacionProyecto');
 });
 
-Route::get('usuarios/registrarUsuario',function(){
+Route::get('registrarUsuario',function(){
     return view('/registrarUsuario');
 });
 

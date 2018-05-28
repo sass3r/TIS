@@ -24,12 +24,11 @@
 
   <div class="row">
     <div class="col l6 offset-l3  s12 m12">
-      <br><br><br><br>
+      <br><br>
       <div class="card">
         <div class="card-content grey lighten-4">
-          <div class="container">
-          <br><br>
-            <h5>Asignar &aacute;rea a profesional</h5><br>
+          <div class="container"><br>          
+            <h2>Asignar &aacute;rea a profesional</h2>
             <form class="form" id="form-asignar" name="form-asignacion"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
@@ -41,7 +40,7 @@
                       <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
                       <label for="autocomplete-profesional">Buscar profesional</label>
                        <!--<i class="material-icons">add</i>-->
-                      <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional valido</p>
+                      <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
                       <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
                     </div>
                     <div class="col s1">
@@ -79,16 +78,14 @@
                     <center>
                       <a class="waves-effect waves-blue btn col2" href="/gestorDatos">Cancelar</a>
                     </center>
-                  </div>
+                  </div><br><br>
                 </div>    
               </div> 
             </form>
           </div>
         </div>
-        </div>
-        <br><br><br><br><br>
-        </div>
       </div>
+      <br>
     </div>
   </div>
 
