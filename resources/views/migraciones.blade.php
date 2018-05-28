@@ -1,4 +1,4 @@
-@extends('app1')
+@extends('app')
 @section('head')
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
@@ -31,16 +31,14 @@
       <strong>Por favor espere...</strong>
       </div>
   </div>
-
+  <br>
   <div class="row">
     <div class="col l6 offset-l3 s12 m12">
-      <br><br><br>
       <div class="card grey lighten-5">
         <div class="card-content">
           <div class="container">
-            <br><br>
-            <h1>Migrar registros</h1>
             <br>
+            <h2>Migrar registros</h2><br>
             <form class="form-excel" name="form-file" method="post" action="{{ url('proyecto-informatica') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
@@ -78,7 +76,6 @@
                   <i class="material-icons check" id="verificar-archivo">check</i>
                 </div>
               </div>
-              <br>
 
             </form>
           </div>

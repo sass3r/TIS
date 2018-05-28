@@ -1,4 +1,4 @@
-@extends('app1')
+@extends('app')
 @section('head')
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
@@ -29,7 +29,7 @@
         <div class="card-content">
           <div class="container"> 
             <br>
-            <h5>Registrar culminaci&oacute;n de proyecto</h5>
+            <h2>Registrar culminaci&oacute;n de proyecto</h2>
             <!--p>* Campos requeridos</p-->
               <div class="row">
 
@@ -48,8 +48,6 @@
                       <i class="material-icons cancel" id="verificar-proyecto">cancel</i> 
                     </div>
                   </div>
-                  Fecha de defensa
-                  //Registrar fecha del registro por debajo
       
                   <div class="row">
                     <div class="input-field col s6">
@@ -61,7 +59,11 @@
                       <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
                     </div>
                   </div>
-
+                  <div class="row">
+                    <input type="text" class="datepicker">
+                     //Registrar fecha del registro por debajo
+                  </div>
+              
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
@@ -70,7 +72,8 @@
                     </div>
                     <div class="col l6 m6 s6">
                       <center>
-                        <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>//cambiar a /proyectos
+                        <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
+                        //cambiar a /proyectos
                       </center>
                     </div>
                   </div> 
@@ -84,5 +87,17 @@
     </div>
   </div>
   <!--<script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>-->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    var elems = document.querySelectorAll('.datepicker');
+    var instances = M.Datepicker.init(elems, options);
+    });
+
+    // Or with jQuery
+
+    $(document).ready(function(){
+      $('.datepicker').datepicker();
+    });
+  </script>
 
 @stop

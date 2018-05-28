@@ -1,4 +1,4 @@
-@extends('app1')
+@extends('app')
 @section('head')
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
@@ -24,12 +24,12 @@
   </div>-->
   
   <div class="row">
-    <div class="col l6 offset-l3 s12 m12"><br>
+    <div class="col l5 offset-l3 s12 m12"><br>
       <div class="card grey lighten-5">
         <div class="card-content">
           <div class="container"> 
             <br>
-            <h5>Registrar renuncia</h5>
+            <h2>Registrar renuncia</h2>
             <!--p>* Campos requeridos</p-->
               <div class="row">
 
@@ -38,33 +38,41 @@
                   {{csrf_field()}}
                   
                   <div class="row">
-                    <div class="input-field col s12">
-                      <input id="firstName" name="nomProf" method="post" type="text" class="validate" autocomplete="on" data-length="50" maxlength="50" spellcheck="true" onchange="validateProf()">
-                      <label for="firstName">Proyecto *</label>
-                      <p class="mensaje" id="msjInvalido">Ingrese un nombre v&aacute;lido</p>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                    <div class="input-field col l12 m12 s12">
+                      <i class="material-icons prefix">search</i>
+                      <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
+                      <label for="idProy">Proyecto *</label>
                     </div>
-                    <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-proyecto">cancel</i> 
+                    <!--
+                    <div class="col s2 m2">
+                      <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
+                    </div>
+                    -->
+                  </div>
+
+                  <div class="row">
+                    <div class="col s12">
+                      <div class="row">
+                        <div class="input-field col l12 m12 s12">
+                          <i class="material-icons prefix">search</i>
+                          <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
+                          <label for="autocomplete-profesional">Profesional *</label>
+                           <!--<i class="material-icons">add</i>-->
+                          <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional valido</p>
+                          <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
+                        </div>
+                        <div class="col s1">
+                          <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
+                        </div>
+                      </div>
                     </div>
                   </div>
-      
+    
                   <div class="row">
-                    <div class="input-field col s6">
-                      <input id="patLastname" method="post" type="text" class="validate" name="apellido_paterno" autocomplete="on" data-length="25" maxlength="25" spellcheck="true" onchange="validarRenuncia()" >
-                      <label for="patLastname">Profesional *</label>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
-                    </div>
-                    <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
-                    </div>
-                  </div>
-              
-                  <div class="row">
-                    <div class="input-field col s10">
+                    <div class="input-field col l12 m12 s12">
                       <textarea id="textarea1" class="materialize-textarea" name="perfil"></textarea>
                       <label for="textarea1">Motivo *</label>
-                       <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                       <p class="mensaje" id="msjVacio">El campo es obligatorio</p>
                     </div>
                     <div class="col s1">
                           <i class="material-icons cancel" id="verificar-motivo-">cancel</i> 
@@ -93,5 +101,20 @@
     </div>
   </div>
   <!--<script type="text/javascript" src="{{ asset('js/profesionales/renunciar.js') }}"></script>-->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    var elems = document.querySelectorAll('.autocomplete');
+    var instances = M.Autocomplete.init(elems, options);
+  });
+
+  // Or with jQuery
+  $(document).ready(function(){
+    $('input.autocomplete').autocomplete({
+      data: {
+        "Apple": null,
+      },
+    });
+  });
+  </script>
 
 @stop

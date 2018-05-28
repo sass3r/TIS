@@ -47,7 +47,7 @@
               <div class="card grey lighten-4">
                 <a href="/profesionales/asignar-area">
                   <div class="card-content">
-                    <center><i class="material-icons large">check</i></center>
+                    <center><i class="material-icons large">how_to_reg</i></center>
                     <center>Asignar &aacute;rea a profesionales</center>
                   </div>
                   <div class="card-action"></div>
@@ -99,7 +99,7 @@
                 <div class="card grey lighten-4">
                   <a href="/registrarCulminacionProyecto">
                     <div class="card-content">
-                      <center><i class="material-icons large">group_add</i></center>
+                      <center><i class="material-icons large">assignment_turned_in</i></center>
                       <center>Registrar culminaci&oacute;n de proyecto</center>
                     </div>
                     <div class="card-action"></div>
