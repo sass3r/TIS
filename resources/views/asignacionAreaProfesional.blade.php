@@ -1,6 +1,6 @@
 @extends('app')
 @section('head')
-<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
   <div id="modal" class="modal">
@@ -14,25 +14,26 @@
   </div>
 
   <div id="block-div" style="height: 50px; display: none;">
-      <div>
+    <div>
       <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
-      </div>
-      <div>
+    </div>
+    <div>
       <strong>Por favor espere...</strong>
-      </div>
+    </div>
   </div>
 
   <div class="row">
     <div class="col l6 offset-l3  s12 m12">
       <br><br>
       <div class="card">
-        <div class="card-content grey lighten-4">
+        <div class="card-content grey lighten-5">
           <div class="container"><br>          
             <h2>Asignar &aacute;rea a profesional</h2>
             <form class="form" id="form-asignar" name="form-asignacion"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
-		          <div class="row">
+		          
+              <div class="row">
 			          <div class="col s12">
                   <div class="row">
                     <div class="input-field col s11">
@@ -43,9 +44,11 @@
                       <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
                       <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
                     </div>
+                    
                     <div class="col s1">
                       <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
                     </div>
+
                   </div>
   			        </div>
   		        </div>
@@ -57,13 +60,15 @@
   			              <i class="material-icons prefix">search</i>
   			              <input type="text" name="area" id="autocomplete-area" onKeyDown="queryArea()" onchange="correccionArea()" class="autocomplete" autocomplete="off">
   			              <label for="autocomplete-area">Buscar &aacute;rea</label>
-                          <p class="mensaje" id="mensaje-area">Ingrese un nombre de area valida</p>
+                      <p class="mensaje" id="mensaje-area">Ingrese un nombre de area valida</p>
   			              <input id="id_area" type="number" name="area_id" style="display: none;"/>
   			            </div>
-                        <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-area">cancel</i> 
-                        </div>
+                    
+                    <div class="col s1">
+                      <i class="material-icons cancel" id="verificar-area">cancel</i> 
+                    </div>
   			          </div>
+
             		</div>
   		        </div>
               
@@ -74,20 +79,22 @@
                       <a class="waves-effect waves-blue btn" type="submit" id="submit"  method="post">Asignar</a>
                     </center>
                   </div>
+                  
                   <div class="col l6 m6 s6">
                     <center>
                       <a class="waves-effect waves-blue btn col2" href="/gestorDatos">Cancelar</a>
                     </center>
                   </div><br><br>
-                </div>    
+                </div>
+
               </div> 
             </form>
           </div>
         </div>
       </div>
-      <br>
     </div>
   </div>
 
   <script type="text/javascript" src="{{ asset('js/profesionales/events.js') }}"></script>
+
 @stop

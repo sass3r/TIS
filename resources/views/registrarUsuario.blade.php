@@ -34,7 +34,7 @@
               <form class="col l12 m12 s12" name="form-usr" id="form-usr" method="post" autocomplete="on" action="{{ url('usuarios/registrar') }}">
                 
                 {{csrf_field()}}
-                <h5>Registrar usuario</h5>
+                <h2>Registrar usuario</h>
                 <div class="row">
                   <div class="input-field col l12 m12 s12">
                     <input id="usrName" name="nombre_cuenta" method="post" type="text" class="validate" minlength="6">

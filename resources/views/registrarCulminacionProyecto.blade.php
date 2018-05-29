@@ -1,6 +1,6 @@
 @extends('app')
 @section('head')
-<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
 
@@ -35,7 +35,7 @@
                 <form class="col l11 m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('proyectos/culminar') }}">
                   {{csrf_field()}}
 
-                   <div class="row">
+                  <div class="row">
                     <div class="input-field col l12 m12 s12">
                       <i class="material-icons prefix">search</i>
                       <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
@@ -57,7 +57,9 @@
                     </div>
                     <!--Registrar fecha del registro por debajo-->
                   </div>
+
                   <br><br>
+                  
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
@@ -74,12 +76,12 @@
                 </form>
 
               </div>
-            </div> 
-          </div>      
-        </div>
+          </div> 
+        </div>      
       </div>
     </div>
   </div>
+
   <!--<script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>-->
   <script>
     document.addEventListener('DOMContentLoaded', function() {

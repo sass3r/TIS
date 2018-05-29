@@ -3,11 +3,11 @@
 <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 @stop
 @section('content')
-	<main><br><br><br>   
+	<main>   
     <div class="row">
-      <br><br><br>
-      <center><h4>Gestor de datos</h4></center>
-      <br><br>
+      <br>
+      <center><h4>Gestor de datos</h4></center><br>
+
       <div class="col l2"></div>
       <div class="col l8">
         <div class="col l4 m12 s12">
@@ -25,17 +25,18 @@
             </div>
           </div>
         </div>
+        
         <div class="col l4 m12 s12">
           <div class="row">
-              <div class="col s12">
-                <div class="card grey lighten-4">
-                  <a href="/registrarProfesional">
-                    <div class="card-content">
-                      <center><i class="material-icons large">group_add</i></center>
-                      <center>Registrar profesional</center>
-                    </div>
-                    <div class="card-action"></div>
-                  </a>
+            <div class="col s12">
+              <div class="card grey lighten-4">
+                <a href="/registrarProfesional">
+                  <div class="card-content">
+                    <center><i class="material-icons large">group_add</i></center>
+                    <center>Registrar profesional</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
               </div>
             </div>
           </div>
@@ -59,11 +60,13 @@
 
       </div>
     </div>
-    <div class="row">
-      <br><br>
+    
+    <div class="row"><br>
+      
       <div class="col l2"></div>
+      
       <div class="col l8">
-        <div class="col l4 m12 s12">
+       <div class="col l4 m12 s12">
           <div class="row">
             <div class="col s12">
               <div class="card grey lighten-4">
@@ -78,37 +81,56 @@
             </div>
           </div>
         </div>
+
         <div class="col l4 m12 s12">
           <div class="row">
-              <div class="col s12">
-                <div class="card grey lighten-4">
-                  <a href="/registrarUsuario">
-                    <div class="card-content">
-                      <center><i class="material-icons large">group_add</i></center>
-                      <center>Registrar usuario</center>
-                    </div>
-                    <div class="card-action"></div>
-                  </a>
+            <div class="col s12">
+              <div class="card grey lighten-4">
+                <a href="/registrarUsuario">
+                  <div class="card-content">
+                    <center><i class="material-icons large">group_add</i></center>
+                    <center>Registrar usuario</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
               </div>
             </div>
           </div>
         </div>
+        
         <div class="col l4 m12 s12">
           <div class="row">
-              <div class="col s12">
-                <div class="card grey lighten-4">
-                  <a href="/registrarCulminacionProyecto">
-                    <div class="card-content">
-                      <center><i class="material-icons large">assignment_turned_in</i></center>
-                      <center>Registrar culminaci&oacute;n de proyecto</center>
-                    </div>
-                    <div class="card-action"></div>
-                  </a>
+            <div class="col s12">
+              <div class="card grey lighten-4">
+                <a href="/registrarCulminacionProyecto">
+                  <div class="card-content">
+                    <center><i class="material-icons large">assignment_turned_in</i></center>
+                    <center>Registrar culminaci&oacute;n de proyecto</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
               </div>
             </div>
           </div>
         </div>
 
+        <div class="col l4 m12 s12">
+          <div class="row">
+            <div class="col s12">
+              <div class="card grey lighten-4">
+                <a href="/renuncias">
+                  <div class="card-content">
+                    <center><i class="material-icons large">assignment_turned_in</i></center>
+                    <center>Renuncias de tribunales</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </main>
 @stop

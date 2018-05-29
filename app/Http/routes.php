@@ -1,5 +1,4 @@
 <?php
-
 /*
 |--------------------------------------------------------------------------
 | Application Routes
@@ -62,18 +61,14 @@ Route::get('profesionales/registrar',function(){
     return view('registrarProfesional');
 });
 
-//
 Route::get('profesionales/registrarRenuncia',function(){
     return view('registrarRenuncia');
 });
-/*end changes*/
 
 Route::get('areas/registrar',function(){
     return view('registroArea');
-
 });
 
-//
 Route::get('registrarCulminacionProyecto',function(){
     return view('registrarCulminacionProyecto');
 });
@@ -82,7 +77,14 @@ Route::get('registrarUsuario',function(){
     return view('/registrarUsuario');
 });
 
-/*end changes*/
+Route::get('renuncias',function(){
+    return view('/renuncias');
+});
+
+Route::get('iniciarSesion',function(){
+    return view('/iniciarSesion');
+});
+
 
 /****************************************************/
 //funciones
