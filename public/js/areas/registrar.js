@@ -39,13 +39,13 @@ $(document).ready(function(){
     });
 
     $('.chips-autocomplete').chips({
-      autocompleteOptions: {
-        data: {}
-      },
+        autocompleteOptions: {
+            data: {}
+        },
     });
 
     let elem = document.querySelector('.chips');
-	let instance = M.Chips.getInstance(elem);
+    let instance = M.Chips.getInstance(elem);
 
     instance.$input[0].onchange = correccionSubArea;
     instance.$input[0].onkeydown = function(){
@@ -53,7 +53,7 @@ $(document).ready(function(){
         search(val);
     };
 
-	console.log(instance);
+    console.log(instance);
 
     submit.click(function(){
         if(validarFormulario()){
@@ -79,33 +79,33 @@ $(document).ready(function(){
 });
 
 function submitForm(){
-	    var modal = $('#modal');
-        var xmlHttpReq = new XMLHttpRequest();
-        var formData = new FormData(document.forms.namedItem("form-areas"));
-        var action = "http://localhost:8000/areas/registrar";
-        xmlHttpReq.open("POST",action,true);
-		xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-		xmlHttpReq.onreadystatechange = function(respuesta) {
-            if (xmlHttpReq.readyState == 4) {
-				var mensaje = JSON.parse(respuesta.target.response);
-                $.unblockUI();
-				console.log('exito');
-				modal.modal();
-				modal.modal('open');
-				console.log(mensaje);
-                modal_titulo.innerHTML = mensaje.titulo;
-                modal_mensaje.innerHTML = mensaje.mensaje;
-            }
+    var modal = $('#modal');
+    var xmlHttpReq = new XMLHttpRequest();
+    var formData = new FormData(document.forms.namedItem("form-areas"));
+    var action = "http://localhost:8000/areas/registrar";
+    xmlHttpReq.open("POST",action,true);
+    xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    xmlHttpReq.onreadystatechange = function(respuesta) {
+        if (xmlHttpReq.readyState == 4) {
+            var mensaje = JSON.parse(respuesta.target.response);
+            $.unblockUI();
+            console.log('exito');
+            modal.modal();
+            modal.modal('open');
+            console.log(mensaje);
+            modal_titulo.innerHTML = mensaje.titulo;
+            modal_mensaje.innerHTML = mensaje.mensaje;
         }
-        $.blockUI({
-            message: $('#block-div'),
-            css: {
-                border: 'none',
-                backgroundColor: 'transparent',
-                color: '#fff'
-            }
-        });
-		xmlHttpReq.send(formData);
+    }
+    $.blockUI({
+        message: $('#block-div'),
+        css: {
+            border: 'none',
+            backgroundColor: 'transparent',
+            color: '#fff'
+        }
+    });
+    xmlHttpReq.send(formData);
 }
 
 function search(termino){
@@ -115,11 +115,11 @@ function search(termino){
     console.log(url);
     xhttp.onreadystatechange = function(data) {
         response = data.target.response;
-		if(response !=""){ 
-			response = JSON.parse(data.target.response);
-			dataArray = response.data;
-			procesarAreas(dataArray);
-		}
+        if(response !=""){ 
+            response = JSON.parse(data.target.response);
+            dataArray = response.data;
+            procesarAreas(dataArray);
+        }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
@@ -129,12 +129,12 @@ function search(termino){
 function procesarAreas(areas){
     modelAreas = {};
     areas.forEach(function(area){
-    	model = {};
+        model = {};
         nombre = area.nombre;
         id = area.id;
-    	model['id'] = id;
-    	model['text'] = nombre;
-    	modelAreas[nombre] = model;
+        model['id'] = id;
+        model['text'] = nombre;
+        modelAreas[nombre] = model;
     });
     console.log("procesarAreas");
     console.log(modelAreas);
@@ -145,9 +145,9 @@ function setTimeoutAreas(){
         console.log("Timeout");
         console.log(modelAreas);
         $('.chips-autocomplete').chips({
-          autocompleteOptions: {
-            data: modelAreas,
-          }
+            autocompleteOptions: {
+                data: modelAreas,
+            }
         });
     },50);
 }
@@ -167,61 +167,61 @@ function validarFormulario(){
     let iconoSubArea = $('#verificar-subarea')[0];
     let mensajeSubArea = $('#mensaje-subarea')[0];
     let areaPadre = instance.chipsData[0];
-	let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
+    let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
 
     let validacion = validarCamposTexto.test(areaNameVal);
     if(validacion){
         res = res && true;
-		iconoNombre.className = "material-icons prefix check";
+        iconoNombre.className = "material-icons prefix check";
         iconoNombre.innerHTML = "check";
         iconoNombre.style.display = "block";
         areaName[0].className = "validate valid";
-		mensajeNombre.className = "text-ok";
+        mensajeNombre.className = "text-ok";
     }else{
         res = res && false;
-		iconoNombre.className = "material-icons sufix cancel";
+        iconoNombre.className = "material-icons sufix cancel";
         iconoNombre.innerHTML = "cancel";
         iconoNombre.style.display = "block";
         areaName[0].className = "validate invalid";
-		mensajeNombre.className = "text-error";
+        mensajeNombre.className = "text-error";
     }
 
     validacion = validarCamposTexto.test(descripcionVal);
     if(validacion){
         res = res && true;
-		iconoDescripcion.className = "material-icons prefix check";
+        iconoDescripcion.className = "material-icons prefix check";
         iconoDescripcion.innerHTML = "check";
         iconoDescripcion.style.display = "block";
         descripcion[0].className = "materialize-textarea validate valid";
-		mensajeDescripcion.className = "text-ok";
+        mensajeDescripcion.className = "text-ok";
     }else{
         res = res && false;
-		iconoDescripcion.className = "material-icons sufix cancel";
+        iconoDescripcion.className = "material-icons sufix cancel";
         iconoDescripcion.innerHTML = "cancel";
         iconoDescripcion.style.display = "block";
         descripcion[0].className = "materialize-textarea validate invalid";
-		mensajeDescripcion.className = "text-error";
+        mensajeDescripcion.className = "text-error";
     }
 
     if(checked){
         if(areaPadre == undefined){
             res = res && false;
-			iconoSubArea.className = "material-icons prefix cancel";
-        	iconoSubArea.innerHTML = "cancel";
-        	iconoSubArea.style.display = "block";
-			mensajeSubArea.className = "text-error";
+            iconoSubArea.className = "material-icons prefix cancel";
+            iconoSubArea.innerHTML = "cancel";
+            iconoSubArea.style.display = "block";
+            mensajeSubArea.className = "text-error";
         }else{
             res = res && true;
-			iconoSubArea.className = "material-icons prefix check";
-        	iconoSubArea.innerHTML = "check";
-        	iconoSubArea.style.display = "block";
-			mensajeSubArea.className = "text-ok";	
-		}
+            iconoSubArea.className = "material-icons prefix check";
+            iconoSubArea.innerHTML = "check";
+            iconoSubArea.style.display = "block";
+            mensajeSubArea.className = "text-ok";	
+        }
     }else{
-            res = res && true;
-        	iconoSubArea.style.display = "none";
-			mensajeSubArea.className = "text-ok";	
-	}
+        res = res && true;
+        iconoSubArea.style.display = "none";
+        mensajeSubArea.className = "text-ok";	
+    }
 
     return res;
 }
@@ -231,11 +231,11 @@ function correccionNombre(){
     let iconoNombre = $('#verificar-nombre')[0];
     let mensajeNombre = $('#mensaje-nombre')[0];
     if(errorForm){ 
-		iconoNombre.className = "material-icons prefix check";
+        iconoNombre.className = "material-icons prefix check";
         iconoNombre.innerHTML = "cancel";
         iconoNombre.style.display = "none";
         areaName[0].className = "validate valid";
-		mensajeNombre.className = "text-ok";
+        mensajeNombre.className = "text-ok";
     }
 }
 
@@ -244,11 +244,11 @@ function correccionDescripcion(){
     let iconoDescripcion = $('#verificar-descripcion')[0];
     let mensajeDescripcion = $('#mensaje-descripcion')[0];
     if(errorForm){ 
-		iconoDescripcion.className = "material-icons prefix check";
+        iconoDescripcion.className = "material-icons prefix check";
         iconoDescripcion.innerHTML = "cancel";
         iconoDescripcion.style.display = "none";
         descripcion[0].className = "materialize-textarea validate valid";
-		mensajeDescripcion.className = "text-ok";
+        mensajeDescripcion.className = "text-ok";
     }
 }
 
@@ -256,10 +256,10 @@ function correccionSubArea(){
     let iconoSubArea = $('#verificar-subarea')[0];
     let mensajeSubArea = $('#mensaje-subarea')[0];
     if(errorForm){ 
-		iconoSubArea.className = "material-icons prefix check";
+        iconoSubArea.className = "material-icons prefix check";
         iconoSubArea.innerHTML = "cancel";
         iconoSubArea.style.display = "none";
-		mensajeSubArea.className = "text-ok";	
+        mensajeSubArea.className = "text-ok";	
     }
 }
 
