@@ -1,6 +1,7 @@
-@extends('app')
+@extends('app1')
 @section('head')
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+<link href="{{ asset('css/app.css') }}" rel="stylesheet">
 @stop
 @section('content')
   <div id="modal" class="modal">
@@ -9,7 +10,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="/migraciones" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
+      <a class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -96,7 +97,7 @@
             </div>
           </div>
         </div>
-      
+
       </div>
     </div>
   </div>
