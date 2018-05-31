@@ -2,20 +2,20 @@ var modelProfesional = [];
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     let entradaTexto = $('#idProf');
-	let asignaBotones = $('.asigna.btn');
+    let asignaBotones = $('.asigna.btn');
     botonBuscar.click(function(){
         buscar(entradaTexto.val());
     }); 
-	for(let i=0;i<asignaBotones.length;i++){
-		let boton = asignaBotones[i];
-		let $boton = $(boton);
-		let profId = $boton.attr('profId');
-		let proyId = $boton.attr('proyId');
-		$boton.click(function(){
-			console.log("registrar tribunal "+profId);
-			registrarTribunal(profId,proyId);
-		});
-	}
+    for(let i=0;i<asignaBotones.length;i++){
+        let boton = asignaBotones[i];
+        let $boton = $(boton);
+        let profId = $boton.attr('profId');
+        let proyId = $boton.attr('proyId');
+        $boton.click(function(){
+            console.log("registrar tribunal "+profId);
+            registrarTribunal(profId,proyId);
+        });
+    }
 
 });
 
@@ -24,8 +24,8 @@ function registrarTribunal(profId,proyId){
     let inputProy = $('#proyecto');
     inputProf.val(profId);
     inputProy.val(proyId);
-	console.log(profId);
-	console.log(proyId);
+    console.log(profId);
+    console.log(proyId);
     submitForm();
 }
 
@@ -35,7 +35,7 @@ function submitForm(){
     let modal_mensaje = $('#mensaje')[0];
     let formData = new FormData(document.forms.namedItem("formAsignacion"));
     let url = "http://localhost:8000/asignarTribunal";
-	let xhttp = new XMLHttpRequest();
+    let xhttp = new XMLHttpRequest();
     xhttp.open("POST",url,true);
     xhttp.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
     xhttp.onreadystatechange = function(respuesta) {
@@ -58,7 +58,7 @@ function submitForm(){
             color: '#fff'
         }
     });
-	xhttp.send(formData);
+    xhttp.send(formData);
 }
 
 function buscar(cadena){
@@ -79,7 +79,7 @@ function buscar(cadena){
     xhttp.send();
     setTimeout(function(){
         mostrarResultados();
-    
+
     },90);
 }
 
@@ -88,9 +88,9 @@ function mostrarResultados(){
     let tablaProfesionales = $('#tBody')[0];
     tablaProfesionales.innerHTML = ""; 
     let profesionales = modelProfesional.data;
-	let path = location.pathname
+    let path = location.pathname
     let division = path.split('/');
-	let proyId = division[2];
+    let proyId = division[2];
     console.log(profesionales);
     for(let profesional of profesionales){
         let tr = document.createElement('tr');
@@ -117,16 +117,16 @@ function mostrarResultados(){
         tablaProfesionales.appendChild(tr);
     }
 
-	let asignaBotones = $('.asigna.btn');
-	for(let i=0;i<asignaBotones.length;i++){
-		let boton = asignaBotones[i];
-		let $boton = $(boton);
-		let profId = $boton.attr('profId');
-		let proyId = $boton.attr('proyId');
-		$boton.click(function(){
-			console.log("registrar tribunal "+profId);
-			registrarTribunal(profId,proyId);
-		});
-	}
+    let asignaBotones = $('.asigna.btn');
+    for(let i=0;i<asignaBotones.length;i++){
+        let boton = asignaBotones[i];
+        let $boton = $(boton);
+        let profId = $boton.attr('profId');
+        let proyId = $boton.attr('proyId');
+        $boton.click(function(){
+            console.log("registrar tribunal "+profId);
+            registrarTribunal(profId,proyId);
+        });
+    }
 }
 

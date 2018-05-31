@@ -37,35 +37,35 @@ $(document).ready(function(){
 });
 
 function submitForm(){
-	    let modal = $('#modal');
-        let modal_titulo = $('#titulo')[0];
-        let modal_mensaje = $('#mensaje')[0];
-        let xmlHttpReq = new XMLHttpRequest();
-        let formData = new FormData(document.forms.namedItem("form-asignacion"));
-        let action = "http://localhost:8000/profesionales/asignar-area";
-        xmlHttpReq.open("POST",action,true);
-		xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-		xmlHttpReq.onreadystatechange = function(respuesta) {
-            if (xmlHttpReq.readyState == 4) {
-				var mensaje = JSON.parse(respuesta.target.response);
-                $.unblockUI();
-				console.log('exito');
-				modal.modal();
-				modal.modal('open');
-				console.log(mensaje);
-                modal_titulo.innerHTML = mensaje.titulo;
-                modal_mensaje.innerHTML = mensaje.mensaje;
-            }
+    let modal = $('#modal');
+    let modal_titulo = $('#titulo')[0];
+    let modal_mensaje = $('#mensaje')[0];
+    let xmlHttpReq = new XMLHttpRequest();
+    let formData = new FormData(document.forms.namedItem("form-asignacion"));
+    let action = "http://localhost:8000/profesionales/asignar-area";
+    xmlHttpReq.open("POST",action,true);
+    xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    xmlHttpReq.onreadystatechange = function(respuesta) {
+        if (xmlHttpReq.readyState == 4) {
+            var mensaje = JSON.parse(respuesta.target.response);
+            $.unblockUI();
+            console.log('exito');
+            modal.modal();
+            modal.modal('open');
+            console.log(mensaje);
+            modal_titulo.innerHTML = mensaje.titulo;
+            modal_mensaje.innerHTML = mensaje.mensaje;
         }
-        $.blockUI({
-            message: $('#block-div'),
-            css: {
-                border: 'none',
-                backgroundColor: 'transparent',
-                color: '#fff'
-            }
-        });
-		xmlHttpReq.send(formData);
+    }
+    $.blockUI({
+        message: $('#block-div'),
+        css: {
+            border: 'none',
+            backgroundColor: 'transparent',
+            color: '#fff'
+        }
+    });
+    xmlHttpReq.send(formData);
 }
 
 function queryProfesional(){
@@ -158,41 +158,41 @@ function validarFormulario(){
     let iconoArea = $('#verificar-area')[0];
     let mensajeProfesional = $('#mensaje-profesional')[0];
     let mensajeArea = $('#mensaje-area')[0];
-	let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
+    let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
     let profesionalValue = profesionalAutocomplete.val();
     let areaValue = areaAutocomplete.val();
     let validacionProfesional = validarCamposTexto.test(profesionalValue);
     let validacionArea = validarCamposTexto.test(areaValue);
     if(validacionProfesional && verificarSeleccionValida("profesional",profesionalValue)){
         res = res && true;
-		iconoProfesional.className = "material-icons check";
+        iconoProfesional.className = "material-icons check";
         iconoProfesional.innerHTML = "check";
         iconoProfesional.style.display = "block";
         profesionalAutocomplete[0].className = "validate valid";
-		mensajeProfesional.className = "text-ok";
+        mensajeProfesional.className = "text-ok";
     }else{
         res = res && false;
-		iconoProfesional.className = "material-icons cancel";
+        iconoProfesional.className = "material-icons cancel";
         iconoProfesional.innerHTML = "cancel";
         iconoProfesional.style.display = "block";
         profesionalAutocomplete[0].className = "validate invalid";
-		mensajeProfesional.className = "text-error";
+        mensajeProfesional.className = "text-error";
     }
 
     if(validacionArea && verificarSeleccionValida("area",areaValue)){
         res = res && true;
-		iconoArea.className = "material-icons check";
+        iconoArea.className = "material-icons check";
         iconoArea.innerHTML = "check";
         iconoArea.style.display = "block";
         areaAutocomplete[0].className = "validate valid";
-		mensajeArea.className = "text-ok";
+        mensajeArea.className = "text-ok";
     }else{
         res = res && false;
-		iconoArea.className = "material-icons cancel";
+        iconoArea.className = "material-icons cancel";
         iconoArea.innerHTML = "cancel";
         iconoArea.style.display = "block";
         areaAutocomplete[0].className = "validate invalid";
-		mensajeArea.className = "text-error";
+        mensajeArea.className = "text-error";
     }
     return res;
 
@@ -218,11 +218,11 @@ function correccionProfesional(){
     let profesionalAutocomplete = $('#autocomplete-profesional');
     let mensajeProfesional = $('#mensaje-profesional')[0];
     if(errorForm){ 
-		iconoProfesional.className = "material-icons cancel";
+        iconoProfesional.className = "material-icons cancel";
         iconoProfesional.innerHTML = "cancel";
         iconoProfesional.style.display = "none";
         profesionalAutocomplete[0].className = "validate valid";
-		mensajeProfesional.className = "text-ok";
+        mensajeProfesional.className = "text-ok";
     }
 }
 
@@ -231,10 +231,10 @@ function correccionArea(){
     let areaAutocomplete = $('#autocomplete-area');
     let mensajeArea = $('#mensaje-area')[0];
     if(errorForm){ 
-		iconoArea.className = "material-icons cancel";
+        iconoArea.className = "material-icons cancel";
         iconoArea.innerHTML = "cancel";
         iconoArea.style.display = "none";
         areaAutocomplete[0].className = "validate valid";
-		mensajeArea.className = "text-ok";
+        mensajeArea.className = "text-ok";
     }
 }

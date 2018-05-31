@@ -8,7 +8,6 @@ $(document).ready(function(){
     botonBuscar.click(function(){
         buscar(entradaTexto.val());
     }); 
-
 });
 
 function buscar(cadena){
@@ -36,7 +35,6 @@ function buscar(cadena){
         generarPaginador();
         resaltarNumeroPagina(paginaActual,true); 
     },90);
-
 }
 
 function mostrarResultados(){
@@ -85,7 +83,6 @@ function generarPaginador(){
         });
         li.appendChild(a);
         paginadorElement.appendChild(li);
-    
     }
 }
 
@@ -114,7 +111,6 @@ function obtenerPagina(url){
     xhttp.send();
     setTimeout(function(){
         mostrarResultados();
-    
     },90);
 }
 
