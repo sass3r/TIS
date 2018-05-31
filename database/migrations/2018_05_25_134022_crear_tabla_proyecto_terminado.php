@@ -9,7 +9,7 @@ class CrearTablaProyectoTerminado extends Migration
   {
     Schema::create('proyectos_terminados', function (Blueprint $table) {
         $table->increments('id');
-        $table->text('descripcion')->nullable();
+        //$table->text('descripcion')->nullable();
         $table->date('fecha_defenza');
         $table->date('fecha_culminacion');
         $table->integer('proyecto_id');

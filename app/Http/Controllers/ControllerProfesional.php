@@ -15,6 +15,8 @@ use App\Http\Controllers\ControllerTitulo;
 use App\Http\Controllers\ControllerTutor;
 use App\Profesional;
 use App\Titulo;
+use App\PerfilProyecto;
+use App\AsignaTribunal;
 use Log;
 
 class ControllerProfesional extends Controller
@@ -266,7 +268,8 @@ class ControllerProfesional extends Controller
         return $respuesta;
     }
 
-    public function normaliza ($cadena){
+    public function normaliza ($cadena)
+    {
         $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
         $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
         $cadena = utf8_decode($cadena);
@@ -274,4 +277,24 @@ class ControllerProfesional extends Controller
         $cadena = strtolower($cadena);
         return utf8_encode($cadena);
     }
+
+    public function proyectosDeprofesional($profesional)
+    {
+      $mensaje = Array();
+      //solucionar problema entidad no coresponde a lo que quieres
+      $idProyectos = AsignaTribunal::where('profesional_id',$profesional)->get()->toArray();
+      //$idProyectos = [1,2,3];
+      if($idProyectos == [])
+      {
+        $mensaje = array("mensaje"=>'el profesional no tiene proyectos asignados');
+      }
+      else{
+        $proyectos = PerfilProyecto::whereIn('id',$idProyectos)
+        ->where('estado',false)->get();
+        dd($proyectos);
+      }
+      //return view('noEcho',compact($proyectos,$otrasVariables);
+      //return $proyectos;
+    }
+
 }

@@ -206,7 +206,7 @@ function verificarSeleccionValida(modelo,clave){
             res = true;
     }
     if(modelo == "profesional"){
-        let profesionalId = modelProfesionales[clave]; 
+        let profesionalId = modelProfesionales[clave];
         if(profesionalId != undefined)
             res = true;
     }
@@ -217,8 +217,8 @@ function correccionProfesional(){
     let iconoProfesional = $('#verificar-profesional')[0];
     let profesionalAutocomplete = $('#autocomplete-profesional');
     let mensajeProfesional = $('#mensaje-profesional')[0];
-    if(errorForm){ 
-        iconoProfesional.className = "material-icons cancel";
+    if(errorForm){
+		iconoProfesional.className = "material-icons cancel";
         iconoProfesional.innerHTML = "cancel";
         iconoProfesional.style.display = "none";
         profesionalAutocomplete[0].className = "validate valid";
@@ -230,8 +230,8 @@ function correccionArea(){
     let iconoArea = $('#verificar-area')[0];
     let areaAutocomplete = $('#autocomplete-area');
     let mensajeArea = $('#mensaje-area')[0];
-    if(errorForm){ 
-        iconoArea.className = "material-icons cancel";
+    if(errorForm){
+		iconoArea.className = "material-icons cancel";
         iconoArea.innerHTML = "cancel";
         iconoArea.style.display = "none";
         areaAutocomplete[0].className = "validate valid";

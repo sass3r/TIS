@@ -19,6 +19,7 @@ use App\Area;
 use App\PerfilProyecto;
 use App\ProyectoTutor;
 use App\ExceptuarTutor;
+use App\AsignaTrinunal;
 
 use DB;
 use Log;
@@ -42,11 +43,11 @@ class ControllerAsignacionTribunal extends Controller
           }
           else
           {
-            $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados"); 
+            $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados");
           }
         }
         else
-        {  
+        {
           $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya esta asignado");
         }
         return Response::json($mensaje);
@@ -84,41 +85,27 @@ class ControllerAsignacionTribunal extends Controller
       //$id = (int)$id_proyecto['0']->id;
       //$this->exceptuarTutores($id);
     }
-// jhonas llama a esta funcion esto esta funcionando
-    public function exceptuarTutores($id_proyecto)
+// function terminada se necesita el titulo del proyecto
+    public function exceptuarTutores($tituloProyecto)
     {
-      $id_tutor = ProyectoTutor::where('proyecto_id',$id_proyecto)->get()->last();
-      // dd($id_tutor);
-      $id_tutor = $id_tutor->tutor_id;
-      $id_exception_tutor = ExceptuarTutor::where('tutor_id',$id_tutor)->get()->last();
-      $id_exception_tutor = $id_exception_tutor->profesional_id;
-
-      $id_exceptuar_docente_renuncia = $this->asignaTribunalRenuncia($id_proyecto)->all();
-      // dd($id_exceptuar_docente_renuncia);
-
-      if($id_exceptuar_docente_renuncia != []){
-        // dd("Proceso complicado");
-        $id_profesional_renuncia = $id_exceptuar_docente_renuncia ;
-        // dd($id_profesional_renuncia);
-        $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
-        // $profesional = Profesional::where('id','<>',$id_exception_tutor)
-        //                           ->whereIn('id','<>',$id_exceptuar_docente_renuncia)
-        //                           ->get();
-        // dd($profesional);
+      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
+      $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
+      if($idExceptionTutor != []){
+        $profesional = Profesional::where('id','<>',$idExceptionTutor)->get();
       }
       else{
-          $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
-
+          $profesional = Profesional::all();
       }
-      // dd($id_exception_tutor);
-      // $exeptuarTutor = ExceptuarTutor::()
-      // $profesional = Profesional::where('id','<>',$id_exception_tutor)->get();
-      // dd($profesional);
       return $profesional;
     }
 
-    public function asignaTribunalRenuncia($proyecto_id){
-      $renuncia = AsignaTribunal::where('proyecto_id',$proyecto_id)
+
+    // Por terminar exception de un profesional que a renuncia a un proyecto
+    //esa parte aun no esta
+    public function asignaTribunalRenuncia($proyectoId,$profesionalId){
+      $renuncia = AsignaTribunal::whereIn('proyecto_id',$proyectoTitulo)
+                                  ->whereIn('profesional_id',$profesionalId)
                                   ->where('renuncia',false)
                                   ->get();
       return $renuncia;

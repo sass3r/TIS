@@ -12,7 +12,6 @@ class CrearTablaRenunciaTribunal extends Migration
         $table->increments('id');
         $table->text('descripcion')->nullable();
         $table->date('fecha_renuncia');
-        $table->boolean('renuncia');
         $table->integer('asigna_tribunales_id');
         $table->foreign('asigna_tribunales_id')->references('id')->on('asigna_tribunales');
         $table->timestamp('updated_at');
