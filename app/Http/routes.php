@@ -85,6 +85,10 @@ Route::get('iniciarSesion',function(){
     return view('/iniciarSesion');
 });
 
+Route::get('proyectosAsignados',function(){
+    return view('/proyectosAsignados');
+});
+
 
 /****************************************************/
 //funciones

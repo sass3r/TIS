@@ -26,7 +26,7 @@
     <div class="row"> 
       <div class="col l6 offset-l3 m12 s12">
         <div class="card">
-          <div class="card-content grey lighten-4">
+          <div class="card-content grey lighten-5">
             <div class="container"> 
               <br>
               <h2>Registrar &aacute;rea</h2>

@@ -130,6 +130,22 @@
           </div>
         </div>
 
+        <div class="col l4 m12 s12">
+          <div class="row">
+            <div class="col s12">
+              <div class="card grey lighten-4">
+                <a href="/proyectosAsignados">
+                  <div class="card-content">
+                    <center><i class="material-icons large">assignment_turned_in</i></center>
+                    <center>Proyectos asignados a tribunales</center>
+                  </div>
+                  <div class="card-action"></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </main>

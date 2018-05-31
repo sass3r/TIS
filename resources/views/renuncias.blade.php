@@ -1,4 +1,7 @@
-@extends('app1')
+@extends('app')
+@section('head')
+  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+@stop
 @section('content')
 	
   <div id="modal" class="modal">
@@ -65,26 +68,22 @@
                     <thead>
                       <tr>
                           <th>ID profesional</th>
+                          <th>Profesional</th>
                           <th>Proyecto</th>
                           <th>Periodo</th>
-                          <th>Profesional</th>
                       </tr>
                     </thead>
 
                     <tbody>
-  										@foreach ($oferta as $profecional)
-                      <tr>
-  											<td>{{$profecional->id}}</td>
-  											<td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
-                        <td>
-                            <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}}>Asignar</button>
-  											</td>
+  										<tr>
+  											<td></td>
+  											<td></td>
+                        <td></td>
                       </tr>
-  										@endforeach
-                    </tbody>
+  									</tbody>
 
                     <tbody id="tBody">
-                    </tbody>
+                    </tbody-->
                   </table>
 
                   <form name="formAsignacion"style="display: none;">

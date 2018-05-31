@@ -32,27 +32,28 @@
             <h2>Registrar culminaci&oacute;n de proyecto</h2>
             <!--p>* Campos requeridos</p-->
               <div class="row">
-                <form class="col l11 m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('proyectos/culminar') }}">
+                <form class="col l11 m12 s12" name="form-CulmProy" id="form-CulmProy" method="post" autocomplete="on" action="{{ url('proyectos/culminar') }}">
                   {{csrf_field()}}
 
                   <div class="row">
-                    <div class="input-field col l12 m12 s12">
+                    <div class="input-field col l9 m12 s12">
                       <i class="material-icons prefix">search</i>
                       <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
                       <label for="idProy">Proyecto *</label>
                       <p class="mensaje" id="msjInvalido">Ingrese un nombre v&aacute;lido</p>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                      <p class="mensaje" id="msjVacio"></p>
+                      <p class="mensaje" id="msjNoEncontrado"></p>
                     </div>
-                    <!--
-                    <div class="col s2 m2">
+                    
+                    <div class="col l2   s2 m2">
                       <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
                     </div>
-                    -->
+                    
                   </div>
 
                   <div class="row">
                     <div class="input-field col l12 m12 s12">
-                      <input type="text" id="fechaDefensa" class="datepicker">
+                      <input type="text" name="fechaDefensa" id="fechaDefensa" class="datepicker">
                       <label for="fechaDefensa">Fecha de defensa *</label>
                     </div>
                     <!--Registrar fecha del registro por debajo-->
@@ -83,10 +84,11 @@
   </div>
 
   <!--<script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>-->
+  <script type="text/javascript" src="js/jquery.js"></script>      
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-    var elems = document.querySelectorAll('.datepicker');
-    var instances = M.Datepicker.init(elems, options);
+     document.addEventListener('DOMContentLoaded', function() {
+      var elems = document.querySelectorAll('.datepicker');
+      var instances = M.Datepicker.init(elems, options);
     });
 
     // Or with jQuery

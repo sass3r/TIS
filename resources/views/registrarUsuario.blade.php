@@ -1,6 +1,6 @@
 @extends('app1')
 @section('head')
-<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
 <!--<div id="modal" class="modal">
@@ -32,7 +32,6 @@
             <!--p>* Campos requeridos</p-->
             <div class="row">
               <form class="col l12 m12 s12" name="form-usr" id="form-usr" method="post" autocomplete="on" action="{{ url('usuarios/registrar') }}">
-                
                 {{csrf_field()}}
                 <h2>Registrar usuario</h>
                 <div class="row">
@@ -65,27 +64,34 @@
                 </div>
                 
                 <div class="row">
+                  
                   <div class="input-field col l12 m12 s12">
                     <input id="confPasswd" name="confPasswd"  method="post" type="password" class="validate" minlength="6">
                     <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
                     <p class="mensaje" id="">Este campo es obligatorio</p>
                   </div>
+
                   <div class="col s1">
                         <i class="material-icons cancel" id="verificar-conf-pass">cancel</i> 
                   </div>
+
                 </div><br>
                 <!--Add captcha-->
+                
                 <div class="row">
+                  
                   <div class="col l6 m6 s6">
                     <center>
                       <a class="waves-effect waves-blue btn" id="submit-usuario">Registrar</a>
                     </center>
                   </div>
+                  
                   <div class="col l6 m6 s6">
                     <center>
                       <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a><!--cambiar a /proyectos-->
                     </center>
                   </div>
+                
                 </div>
               </form>
             </div>
