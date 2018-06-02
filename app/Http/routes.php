@@ -81,8 +81,8 @@ Route::get('renuncias',function(){
     return view('renuncias');
 });
 
-Route::get('iniciarSesion',function(){
-    return view('iniciarSesion');
+Route::get('inicio',function(){
+    return view('/inicio');
 });
 
 Route::get('proyectosAsignados',function(){
