@@ -36,7 +36,7 @@
                 <h2>Registrar usuario</h>
                 <div class="row">
                   <div class="input-field col l12 m12 s12">
-                    <input id="usrName" name="nombre_cuenta" method="post" type="text" class="validate" minlength="6">
+                    <input id="usrName" name="name" method="post" type="text" class="validate" minlength="6">
                     <label for="usrName">Nombre de usuario</label>
                   </div>
                 </div>
@@ -66,7 +66,7 @@
                 <div class="row">
                   
                   <div class="input-field col l12 m12 s12">
-                    <input id="confPasswd" name="confPasswd"  method="post" type="password" class="validate" minlength="6">
+                    <input id="confPasswd" name="password_confirmation"  method="post" type="password" class="validate" minlength="6">
                     <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
                     <p class="mensaje" id="">Este campo es obligatorio</p>
                   </div>
@@ -82,7 +82,7 @@
                   
                   <div class="col l6 m6 s6">
                     <center>
-                      <a class="waves-effect waves-blue btn" id="submit-usuario">Registrar</a>
+                      <button class="waves-effect waves-blue btn" type="submit" id="submit-usuario">Registrar</button>
                     </center>
                   </div>
                   

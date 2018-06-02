@@ -74,15 +74,15 @@ Route::get('registrarCulminacionProyecto',function(){
 });
 
 Route::get('registrarUsuario',function(){
-    return view('/registrarUsuario');
+    return view('registrarUsuario');
 });
 
 Route::get('renuncias',function(){
-    return view('/renuncias');
+    return view('renuncias');
 });
 
 Route::get('iniciarSesion',function(){
-    return view('/iniciarSesion');
+    return view('iniciarSesion');
 });
 
 Route::get('proyectosAsignados',function(){
@@ -113,3 +113,5 @@ Route::post('asignarTribunal','ControllerAsignacionTribunal@crear');
 Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 //oferta profesionales
 Route::get('/oferta/{param}', 'ControllerOfertaTribunal@index')->name(10);
+Route::post('usuarios/registrar','Auth\AuthController@postRegister');
+Route::post('auth/login', 'Auth\AuthController@postLogin');
