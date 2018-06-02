@@ -141,8 +141,7 @@
             <div class="container">
               <h6>Estudiante(s):</h6>
               <div class=nav-div>
-                <p>$nombEstud</p>
-                <p>$nombEstud</p>
+                <p>{{ $nombreEstudiante->nombre }}</p>
               </div>
             </div>
           </li>

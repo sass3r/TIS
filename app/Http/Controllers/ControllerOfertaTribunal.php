@@ -7,6 +7,15 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\Profesional;
+use App\AsignaTutor;
+use App\AsignaTribunal;
+use App\Area;
+use App\PerfilProyecto;
+use App\ProyectoTutor;
+use App\ExceptuarTutor;
+use App\AsignaTrinunal;
+
 class ControllerOfertaTribunal extends Controller
 {
 
@@ -20,6 +29,10 @@ class ControllerOfertaTribunal extends Controller
                         ->select('tutor_id')
                         ->where('proyecto_id',$idProy)->first();
 
+        $idEstudiante = \DB::table('proyectos_estudiantes')
+                        ->select('estudiante_id')
+                        ->where('proyecto_id',$idProy)->first();
+
         if($idTutor != null){
             $nombreTutor = \DB::table('tutores')
                                       ->select('nombre','apellido_paterno','apellido_materno')
@@ -29,8 +42,16 @@ class ControllerOfertaTribunal extends Controller
         {
             $nombreTutor = (object) array("nombre"=>"undefined","apellido_paterno"=>"undefined","apellido_materno"=>"undefined");
         }
-                
-            
+
+        if($idEstudiante != null){
+           $nombreEstudiante = \DB::table('estudiantes')
+                          ->select('nombre')
+                          ->where('id',$idEstudiante->estudiante_id)->first();
+        }
+        else
+        {
+            $nombreEstudiante = (object) array("nombre"=>"undefined");
+        }
 
       $uno = \DB::table('areas_proyectos')
                 ->select('area_id')
@@ -52,15 +73,30 @@ class ControllerOfertaTribunal extends Controller
                 ->select('profesional_id')
                 ->whereIn('area_id',$tres->select('id'));
       //obtenemos los profecionales
-    //  $sinTutor = $trib->exceptuarTutores();
-
-      $oferta =\DB::table('profesionales')
+    //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
+      $oferta = $this->exceptuarTutores($nombreProy->titulo)
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
-      return view('profPropuestos', compact('oferta','uno','nombreProy','nombreTutor','idProy'));
+
+      $oferta2 =\DB::table('profesionales')
+                ->select('*')
+                ->whereIn('id',$cuatro)->limit(10)->get();
+      return view('profPropuestos', compact('oferta','nombreProy','nombreTutor','idProy','nombreEstudiante'));
 
     }
-
+    public function exceptuarTutores($tituloProyecto)
+    {
+      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
+      $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
+      if($idExceptionTutor != []){
+        $profesional = Profesional::where('id','<>',$idExceptionTutor);
+      }
+      else{
+        $profesional = Profesional::select('*');
+      }
+      return $profesional;
+    }
 
 
 }
