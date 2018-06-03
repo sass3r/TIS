@@ -13,6 +13,7 @@ use App\Http\Controllers\ControllerAreaProyecto;
 use App\Http\Controllers\ControllerProyectoTutor;
 use App\Http\Controllers\ControllerProyectoEstudiante;
 use App\Http\Controllers\ControllerEstudiante;
+use App\Http\Controllers\ControllerExceptuarTutor;
 
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\SheetCollection;
@@ -79,6 +80,8 @@ class ControllerProyectoFinal extends Controller
                       $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
                       $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
                       $proyectoEstudiante->procesarProyectoEstudiante($excelProyectoEstudiante);
+                      $exceptuarTutor = new App\ControllerExceptuarTutor;
+                      $exceptuarTutor->relacionarProfesionalTutor();
                   }
                   else
                   {
@@ -379,7 +382,7 @@ class ControllerProyectoFinal extends Controller
         });
         Paginator::currentPageResolver(function() use ($pagina){
                 return $pagina;
-            
+
         });
         $proyectosPaginados = $proyectosEncontrados->paginate(15);
         return Response::json($proyectosPaginados,200);

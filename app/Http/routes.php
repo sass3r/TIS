@@ -92,11 +92,12 @@ Route::get('proyectosAsignados',function(){
 
 /****************************************************/
 //funciones
-Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
+//Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
 Route::get('renuncia/{tituloproyecto}','ControllerAsignacionTribunal@renunciaTribunal');// exceptua renuncia
 Route::get('profesional-proyecto/{codigo}','ControllerProfesional@proyectosDeprofesional');
 Route::get('mostrar-renuncia/{idProfesional}','ControllerRenunciaTribunal@renunciaProyectoProfesional');
+Route::get('carga-horaria/{idProfesional}','ControllerAsignacionTribunal@cargaHoraria');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');

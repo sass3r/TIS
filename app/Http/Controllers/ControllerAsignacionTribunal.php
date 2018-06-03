@@ -114,13 +114,19 @@ class ControllerAsignacionTribunal extends Controller
       }
       return $profesional;
     }
-    // public function asignaTribunalRenuncia($proyecto_id)
-    // {
-    //     $renuncia = \DB::('asigna_tribunales')
-    //     ->join('renuncia_tribunales','renuncia_tribunales.id_asigna_tribunal','=','asigna_tritubales.id')
-    //     ->where('asigna_tribunal.proyecto_id',$tribunal_id)
-    //     ->where('renuncia_tribunales','<>','true');
-    //     ->select('asigna_tribunales.profesional_id',)->get();
-    //     return $renuncia;
-    // }
+    public function cargaHoraria($profesionalId){
+       $cantidadProyectos = 0;
+       $proyectoAsignado = AsignaTribunal::where('profesional_id',$profesionalId)
+                                          ->where('renuncia',false)->get(['proyecto_id'])->toArray();
+
+       if($proyectoAsignado != []){
+        //  dd($proyectoAsignado);
+         $proyectos = PerfilProyecto::whereIn('id',$proyectoAsignado)
+                                    ->where('estado',false)->get()->toArray();
+         $cantidadProyectos = count($proyectos);
+        //  dd($cantidadProyectos);
+        //  dd($proyectos);
+       }
+       return view('tribunalAsuCargo',$cantidadProyectos);
+    }
   }

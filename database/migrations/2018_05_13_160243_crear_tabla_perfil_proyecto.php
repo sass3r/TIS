@@ -12,7 +12,7 @@ class CrearTablaPerfilProyecto extends Migration
         $table->string('codigo_proyecto')->nullable();
         $table->text('titulo')->nullable();
         $table->text('descripcion')->nullable();
-        $table->boolean('estado');
+        $table->boolean('terminado');
         $table->integer('codigo_gestion_ini_proyecto');
         $table->integer('codigo_gestion_fin_proyecto');
         $table->integer('cod_ges_fec')->nullable();
