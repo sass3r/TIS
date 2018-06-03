@@ -92,9 +92,11 @@ Route::get('proyectosAsignados',function(){
 
 /****************************************************/
 //funciones
+Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
-Route::get('renuncia/{id}','ControllerAsignacionTribunal@renunciaTribunal');
+Route::get('renuncia/{tituloproyecto}','ControllerAsignacionTribunal@renunciaTribunal');// exceptua renuncia
 Route::get('profesional-proyecto/{codigo}','ControllerProfesional@proyectosDeprofesional');
+Route::get('mostrar-renuncia/{idProfesional}','ControllerRenunciaTribunal@renunciaProyectoProfesional');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
@@ -110,7 +112,6 @@ Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrer
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera');
 Route::post('asignarTribunal','ControllerAsignacionTribunal@crear');
 
-Route::get('relacionarProfesionalTutor','ControllerExceptuarTutor@relacionarProfesionalTutor');
 //oferta profesionales
 Route::get('/oferta/{param}', 'ControllerOfertaTribunal@index')->name(10);
 Route::post('usuarios/registrar','Auth\AuthController@postRegister');
