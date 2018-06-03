@@ -82,7 +82,7 @@
           </div>
         </div>
 
-        <div class="card-content grey lighten-4">
+        <div class="card-content grey lighten-5">
           <div class="row">
             <div class="col l6 m6 s6">
               <center>

@@ -36,7 +36,7 @@
         <ul id="dropdown1" class="dropdown-content">
           <li><a href="#!" class="red-text">Editar cuenta</a></li>
           <li class="divider"></li>
-          <li><a href="#!" class="red-text">Cerrar sesi&oacuten</a></li>
+          <li><a href="#!" class="red-text">Cerrar sesi&oacute;n</a></li>
         </ul>
 
        </nav>

@@ -1,5 +1,6 @@
 @extends('app1')
 @section('head')
+  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
@@ -23,28 +24,27 @@
   </div>-->
   
   <div class="row"> 
-    <div class="col l5 offset-l4 s12 m12"><br>
+    <div class="col l4 offset-l4 s12 m12"><br>
       <div class="card grey lighten-5">
         <div class="card-content">
-          <div class="container"> 
-            <br>
+          <div class="container"><br>
             
             <!--p>* Campos requeridos</p-->
             <div class="row">
               <form class="col l12 m12 s12" name="form-usr" id="form-usr" method="post" autocomplete="on" action="{{ url('usuarios/registrar') }}">
                 {{csrf_field()}}
-                <h2>Registrar usuario</h>
-                <div class="row">
+                <h2>Registrar usuario</h2>
+                <!--<div class="row">
                   <div class="input-field col l12 m12 s12">
-                    <input id="usrName" name="name" method="post" type="text" class="validate" minlength="6">
-                    <label for="usrName">Nombre de usuario</label>
+                    <input id="nombUsr" name="nombUsr" method="post" type="text" class="validate" minlength="6">
+                    <label for="nombUsr">Nombre de usuario (Opcional)</label>
                   </div>
-                </div>
+                </div>-->
                 
                 <div class="row">
                   <div class="input-field col l12 m12 s12">
                     <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" >
-                    <label for="email" data-error="wrong">Correo electr&oacute;nico *</label>
+                    <label for="email" data-error="wrong">Correo electr&oacute;nico</label>
                     <p class="mensaje" id="">Este campo es obligatorio</p>
                   </div>
                   <div class="col s1">
@@ -54,8 +54,8 @@
                   
                 <div class="row">
                   <div class="input-field col l12 m12 s12">
-                    <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" >
-                    <label for="password">Contrase&ntilde;a *</label>
+                    <input id="contUsr" name="contUsr"  method="post" type="password" class="validate" minlength="6" >
+                    <label for="contUsr">Contrase&ntilde;a</label>
                     <p class="mensaje" id="">Este campo es obligatorio</p>
                   </div>
                   <div class="col s1">
@@ -64,18 +64,17 @@
                 </div>
                 
                 <div class="row">
-                  
                   <div class="input-field col l12 m12 s12">
-                    <input id="confPasswd" name="password_confirmation"  method="post" type="password" class="validate" minlength="6">
-                    <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
+                    <input id="confCont" name="confCont"  method="post" type="password" class="validate" minlength="6">
+                    <label for="confCont">Confirmar contrase&ntilde;a</label>
                     <p class="mensaje" id="">Este campo es obligatorio</p>
                   </div>
 
                   <div class="col s1">
-                        <i class="material-icons cancel" id="verificar-conf-pass">cancel</i> 
+                    <i class="material-icons cancel" id="verificar-conf-pass">cancel</i> 
                   </div>
 
-                </div><br>
+                </div>
                 <!--Add captcha-->
                 
                 <div class="row">

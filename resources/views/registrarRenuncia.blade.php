@@ -1,5 +1,6 @@
 @extends('app')
 @section('head')
+  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
@@ -24,11 +25,10 @@
   </div>-->
   
   <div class="row">
-    <div class="col l5 offset-l3 s12 m12"><br>
+    <div class="col l6 offset-l3 s12 m12"><br>
       <div class="card grey lighten-5">
         <div class="card-content">
-          <div class="container"> 
-            <br>
+          <div class="container"><br>
             <h2>Registrar renuncia</h2>
             <!--p>* Campos requeridos</p-->
               <div class="row">
@@ -99,61 +99,8 @@
         </div>
       </div>
     </div>
-    
-    <nav> <!-- navbar content here  --> </nav>
-      <ul id="slide-out" class="sidenav">
-        <li>
-          <div class="user-view">
-            <div class="background">
-              <img src="images/office.jpg">
-            </div>
-            <a href="#user"><img class="circle" src="images/yuna.jpg"></a>
-            <a href="#name"><span class="white-text name">John Doe</span></a>
-            <a href="#email"><span class="white-text email">jdandturk@gmail.com</span></a>
-          </div>
-        </li>
-        <li><a href="#!"><i class="material-icons">cloud</i>First Link With Icon</a></li>
-        <li><a href="#!">Second Link</a></li>
-        <li><div class="divider"></div></li>
-        <li><a class="subheader">Subheader</a></li>
-        <li><a class="waves-effect" href="#!">Third Link With Waves</a></li>
-      </ul>
-    <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
   </div>
   
   <!--<script type="text/javascript" src="{{ asset('js/profesionales/renunciar.js') }}"></script>-->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-    var elems = document.querySelectorAll('.autocomplete');
-    var instances = M.Autocomplete.init(elems, options);
-  });
-
-  // Or with jQuery
-  $(document).ready(function(){
-    $('input.autocomplete').autocomplete({
-      data: {
-        "Apple": null,
-      },
-    });
-  });
-  </script>
-
-<!--sidenav-->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-    var elems = document.querySelectorAll('.sidenav');
-    var instances = M.Sidenav.init(elems, options);
-    });
-
-    // Initialize collapsible (uncomment the lines below if you use the dropdown variation)
-    // var collapsibleElem = document.querySelector('.collapsible');
-    // var collapsibleInstance = M.Collapsible.init(collapsibleElem, options);
-    // Or with jQuery
-
-    $(document).ready(function(){
-      $('.sidenav').sidenav();
-    });
-
-  </script>
-
+  
 @stop

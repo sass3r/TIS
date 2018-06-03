@@ -17,22 +17,12 @@
 
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="nav-wrapper col l12 m12  s12  indigo darken-2">
-          <a href="#" class="brand-logo left regular-text">SAT</a>
-        </div>
-       </nav>
-    </header>
-
     @yield('content')
-
   </body>
-  <br>
-  <footer class="page-footer #d32f2f red darken-2">
+  <footer class="page-footer ">
     <div class="footer-copyright">
-      <div class="">
-        <a class="grey-text text-lighten-4" href="#!">&nbsp;&nbsp;&nbsp;&nbsp;© 2018 CS-UMSS</a>
+      <div>
+        <a class="grey-text text-lighten-5">&nbsp;&nbsp;&nbsp;&nbsp;© 2018 CS-UMSS</a>
       </div>
     </div>
   </footer>
