@@ -9,7 +9,6 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Response;
 // use App\Http\Controllers\ExceptuarTutor;
-// use App\Http\Controllers\ExceptuarTutor;
 // use App\Http\Controllers\ControllerRenunciaTribunal;
 
 use App\Profesional;
@@ -100,15 +99,20 @@ class ControllerAsignacionTribunal extends Controller
       return $profesional;
     }
 
-
-    // Por terminar exception de un profesional que a renuncia a un proyecto
-    //esa parte aun no esta
-    public function asignaTribunalRenuncia($proyectoId,$profesionalId){
-      $renuncia = AsignaTribunal::whereIn('proyecto_id',$proyectoTitulo)
-                                  ->whereIn('profesional_id',$profesionalId)
-                                  ->where('renuncia',false)
-                                  ->get();
-      return $renuncia;
+// Resive el nombre del proyecto
+    public function renunciaTribunal($tituloProyecto){
+      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
+      $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
+      $idProfeionalRenuncia = AsignaTribunal::where('proyecto_id',$idproyecto)->where('renuncia',true)->get(['profesional_id'])->toArray();
+      if($idExceptionTutor != []){
+        $profesional = Profesional::where('id','<>',$idExceptionTutor)
+                                  ->where('id','<>',$idProfeionalRenuncia)->get()->toArray();
+      }
+      else{
+          $profesional = Profesional::where('id','<>',$idProfeionalRenuncia)->get()->toArray();
+      }
+      return $profesional;
     }
     // public function asignaTribunalRenuncia($proyecto_id)
     // {

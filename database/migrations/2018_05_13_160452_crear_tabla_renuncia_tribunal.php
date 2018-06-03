@@ -8,7 +8,7 @@ class CrearTablaRenunciaTribunal extends Migration
 
   public function up()
   {
-    Schema::create('renuncia_tribunal', function (Blueprint $table) {
+    Schema::create('renuncia_tribunales', function (Blueprint $table) {
         $table->increments('id');
         $table->text('descripcion')->nullable();
         $table->date('fecha_renuncia');

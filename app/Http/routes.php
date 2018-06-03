@@ -93,8 +93,8 @@ Route::get('proyectosAsignados',function(){
 /****************************************************/
 //funciones
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
+Route::get('renuncia/{id}','ControllerAsignacionTribunal@renunciaTribunal');
 Route::get('profesional-proyecto/{codigo}','ControllerProfesional@proyectosDeprofesional');
-
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
