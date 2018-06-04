@@ -472,6 +472,7 @@ class ControllerProyectoFinal extends Controller
         $cadena = strtolower($cadena);
         return utf8_encode($cadena);
     }
+
     public function mensaje($fecha,&$mensaje)
     {
         $rangoInicial ='';
@@ -579,7 +580,8 @@ class ControllerProyectoFinal extends Controller
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;
         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-        $proyectosEncontrados = PerfilProyecto::where(function($consulta) use ($terminosClave) {
+        $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
+        ->where(function($consulta) use ($terminosClave) {
             foreach($terminosClave as $terminoClave)
             {
                 $consulta->orWhere('indice','like',$terminoClave);
