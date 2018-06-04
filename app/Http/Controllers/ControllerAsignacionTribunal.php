@@ -114,6 +114,7 @@ class ControllerAsignacionTribunal extends Controller
       }
       return $profesional;
     }
+    //Revise el id dl profesional nos muestra su carga horaria y sus proyectos
     public function cargaHoraria($profesionalId){
        $cantidadProyectos = 0;
        $proyectoAsignado = AsignaTribunal::where('profesional_id',$profesionalId)
@@ -127,6 +128,6 @@ class ControllerAsignacionTribunal extends Controller
         //  dd($cantidadProyectos);
         //  dd($proyectos);
        }
-       return view('tribunalAsuCargo',$cantidadProyectos);
+       return view('tribunalAsuCargo',,compact($proyectoAsignado,$cantidadProyectos));
     }
   }

@@ -13,7 +13,8 @@ use App\Http\Controllers\ControllerAreaProyecto;
 use App\Http\Controllers\ControllerProyectoTutor;
 use App\Http\Controllers\ControllerProyectoEstudiante;
 use App\Http\Controllers\ControllerEstudiante;
-use App\Http\Controllers\ControllerExceptuarTutor;
+
+//use App\Http\Controllers\ControllerExceptuarTutor;
 
 use Maatwebsite\Excel\Collections\CellCollection;
 use Maatwebsite\Excel\Collections\SheetCollection;
@@ -28,6 +29,9 @@ use App\AsignaTutor;
 use App\Profesional;
 use App\Area;
 
+use App\Tutor;
+use App\ExceptuarTutor;
+use App\ProyectoTutor;
 
 use DB;
 use Log;
@@ -80,8 +84,7 @@ class ControllerProyectoFinal extends Controller
                       $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
                       $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
                       $proyectoEstudiante->procesarProyectoEstudiante($excelProyectoEstudiante);
-                      $exceptuarTutor = new App\ControllerExceptuarTutor;
-                      $exceptuarTutor->relacionarProfesionalTutor();
+                      $this->relacionarProfesionalTutor();
                   }
                   else
                   {
@@ -220,7 +223,7 @@ class ControllerProyectoFinal extends Controller
       $nombreNormalizado = $this->normaliza($proyecto->titulo);
       $proyecto->indice = $nombreNormalizado;
       $proyecto->descripcion = $lista->descripcion;
-      $proyecto->estado = $lista->estado;
+      $proyecto->terminado = $lista->estado;
       $proyecto->codigo_gestion_ini_proyecto = $lista->cod_ges_per_ini;
       $proyecto->codigo_gestion_fin_proyecto = $lista->cod_ges_per_fin;
       $proyecto->cod_ges_fec = $lista->cod_ges_fec;// codigo de la fecha
@@ -257,6 +260,208 @@ class ControllerProyectoFinal extends Controller
         }
         return $respuesta;
     }
+
+    public function relacionarProfesionalTutor()
+    {
+       $profesionales = Profesional::all();
+       $tutores = Tutor::all();
+       foreach($tutores as $tutor)
+       {
+         Log::info("Tutor: " . $tutor->nombre . $tutor->apellido_paterno . $tutor->apellido_materno);
+         $nombre = trim($tutor->nombre);
+         $nombre = $this->normaliza($nombre);
+         $nombres = $this->splitCadena($nombre);
+         $tutorPrimerNombre = $nombres[0];
+         $tutorSegundoNombre = "";
+         $numeroNomTutor = count($nombres);
+         if($numeroNomTutor>1)
+           $tutorSegundoNombre = $nombres[1];
+         $apellidoPaterno = trim($tutor->apellido_paterno);
+         $apellidoPaterno = $this->normaliza($apellidoPaterno);
+         $apellidoPaterno = $this->quitarEspacioPunto($apellidoPaterno);
+
+         $apellidoMaterno = trim($tutor->apellido_materno);
+         $apellidoMaterno = $this->normaliza($apellidoMaterno);
+         $apellidoMaterno = $this->quitarEspacioPunto($apellidoMaterno);
+         $profEncontrado = false;
+         $profesionalEncontrado = null;
+         $contador = 0;
+
+         //$profesionalesEncontrados = Profesional::where('indice','like',$primerNombre.'%')->where('indice','like','%'.$apellidoPaterno.'%')->get();
+         $profesionalesEncontrados = Profesional::where('indice','like','%'. $apellidoPaterno . ' ' . $apellidoMaterno)->orWhere('indice','like','%'. $apellidoPaterno . ' ' . $apellidoMaterno .'%')->get();
+         $numeroProfesionalesEncontrados = count($profesionalesEncontrados);
+         Log::info("Profesionales encontrados " . $numeroProfesionalesEncontrados);
+         while(!$profEncontrado && $contador < $numeroProfesionalesEncontrados)
+         {
+           $encontrado = $profesionalesEncontrados[$contador];
+           Log::info("Profesional: " . $encontrado->nombre . $encontrado->apellido_paterno . $encontrado->apellido_materno);
+           $profNombre = trim($encontrado->nombre);
+           $profNombre = $this->normaliza($profNombre);
+           $profNombres = $this->splitCadena($profNombre);
+           $profPrimerNombre = $profNombres[0];
+           $profSegundoNombre = "";
+           $numeroNomProf = count($profNombres);
+           if($numeroNomProf>1)
+               $profSegundoNombre = $profNombres[1];
+           //$profesionalEncontrado = $encontrado;
+           if(count($profesionalesEncontrados)!=0)
+           {
+               if($numeroNomTutor == $numeroNomProf)
+               {
+                   if($numeroNomTutor == 2)
+                   {
+                       $longitudSegundoNomTutor = strlen($tutorSegundoNombre);
+                       $longitudSegundoNomProf = strlen($profSegundoNombre);
+                       $verificacionPrimerNom = ($profPrimerNombre == $tutorPrimerNombre) ? true : false;
+                       if($longitudSegundoNomTutor == $longitudSegundoNomProf)
+                       {
+                           $verificacionSegundoNom = ($profSegundoNombre == $tutorSegundoNombre) ? true : false;
+                           Log::info("Caso longitud nombres iguales " . $verificacionPrimerNom . " " . $profPrimerNombre . " " . $profSegundoNombre . " " . $tutorPrimerNombre . " "  .$tutorSegundoNombre . " " .$verificacionSegundoNom );
+                           if($verificacionPrimerNom && $verificacionSegundoNom)
+                           {
+                               $profEncontrado = true;
+                               $profesionalEncontrado = $encontrado;
+                           }
+                           else
+                           {
+                               if($verificacionPrimerNom)
+                               {
+                                   $inicialProf = $profSegundoNombre{0};
+                                   $inicialTutor = $tutorSegundoNombre{0};
+                                   if($inicialProf == $inicialTutor)
+                                   {
+                                       $profEncontrado = true;
+                                       $profesionalEncontrado = $encontrado;
+                                   }
+
+                               }
+
+                           }
+                       }
+                       else
+                       {
+                           Log::info("Caso longitud segundo nombre diferente " . var_dump($tutor));
+                           Log::info("Segundos nombres: " . $profSegundoNombre . " " . $tutorSegundoNombre);
+
+                           $inicialProf = $profSegundoNombre{0};
+                           $inicialTutor = $tutorSegundoNombre{0};
+                           Log::info("iniciales : " . $inicialProf . " " . $inicialTutor);
+                           if($inicialProf == $inicialTutor)
+                           {
+                               $profEncontrado = true;
+                               $profesionalEncontrado = $encontrado;
+                           }
+                       }
+                   }
+
+                   if($numeroNomTutor == 1)
+                   {
+                       $verificacionPrimerNom = ($profPrimerNombre == $tutorPrimerNombre) ? true : false;
+                       if($verificacionPrimerNom)
+                       {
+                           $profEncontrado = true;
+                           $profesionalEncontrado = $encontrado;
+                       }
+
+                   }
+
+               }
+               else
+               {
+                   if($numeroNomTutor == 1 && $numeroNomProf == 2)
+                   {
+                       $verificacionPrimerNom = ($tutorPrimerNombre == $profPrimerNombre) ? true : false;
+                       $verificacionSegundoNom = ($tutorPrimerNombre == $profSegundoNombre) ? true : false;
+                       if($verificacionPrimerNom || $verificacionSegundoNom)
+                       {
+                           $profEncontrado = true;
+                           $profesionalEncontrado = $encontrado;
+                       }
+
+                   }
+
+                   if($numeroNomTutor == 2 && $numeroNomProf == 1)
+                   {
+                       $verificacionPrimerNom = ($profPrimerNombre == $tutorPrimerNombre) ? true : false;
+                       $verificacionSegundoNom = ($profPrimerNombre == $tutorSegundoNombre) ? true : false;
+                       if($verificacionPrimerNom || $verificacionSegundoNom)
+                       {
+                           $profEncontrado = true;
+                           $profesionalEncontrado = $encontrado;
+                       }
+                       else
+                       {
+                         $nombreNuevo = $this->normaliza($tutorPrimerNombre . $tutorSegundoNombre);
+                         if($nombreNuevo == $profPrimerNombre)
+                         {
+                             $profEncontrado = true;
+                             $profesionalEncontrado = $encontrado;
+                         }
+                       }
+                   }
+               }
+           }
+           $contador++;
+         }
+         if($profesionalEncontrado != null)
+         {
+             Log::info("Profesional Encontrado: " . $profesionalEncontrado->nombre . $profesionalEncontrado->apellido_paterno . $profesionalEncontrado->apellido_materno);
+             if(!$this->verificarRegistroExistente($tutor->id,$profesionalEncontrado->id))
+             {
+                 $exceptuarTutor = new ExceptuarTutor;
+                 $exceptuarTutor->tutor_id = $tutor->id;
+                 $exceptuarTutor->profesional_id = $profesionalEncontrado->id;
+                 $exceptuarTutor->save();
+             }
+         }
+       }
+    }
+
+    public function verificarRegistroExistente($idTutor,$idProf)
+    {
+        $respuesta = false;
+        $registroEncontrado = ExceptuarTutor::where('tutor_id',$idTutor)->where('profesional_id',$idProf)->get()->first();
+        if($registroEncontrado != null)
+        {
+            $respuesta = true;
+        }
+        return $respuesta;
+
+    }
+
+    public function splitCadena($cadena)
+    {
+      $nombres = explode(" ",$cadena);
+      Log::info('Tamanio nombres' . count($nombres));
+      $primerNombre = $nombres[0];
+      $primerNombre = $this->quitarEspacioPunto($primerNombre);
+      $nombres[0] = $primerNombre;
+      if(count($nombres)>1)
+      {
+        $segundoNombre = $nombres[1];
+        $segundoNombre = $this->quitarEspacioPunto($segundoNombre);
+        $nombres[1] = $segundoNombre;
+      }
+      return $nombres;
+    }
+
+    public function quitarEspacioPunto($cadena)
+    {
+      $cadena = trim($cadena);
+      $longitudCadena = strlen($cadena);
+      if($this->char_at($cadena,($longitudCadena-1)) == '.')
+      {
+        $cadena = substr($cadena,0,$longitudCadena-1);
+      }
+      return $cadena;
+    }
+
+    public function char_at($cadena,$pos)
+    {
+      if(strlen($cadena)>0)
+        return $cadena{$pos};
+    }
+
 
     public function normaliza($cadena)
     {

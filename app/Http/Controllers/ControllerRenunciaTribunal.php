@@ -24,7 +24,7 @@ class ControllerRenunciaTribunal extends Controller
         if($proyectos !=[]){
           $numeroRenuncias = count($proyectos);
         }// falta crear la vista
-        return view('profesional_renuncia',$proyectos,$numeroRenuncias);
+        return view('profesional_renuncia',compact($proyectos,$numeroRenuncias));
     }
 
     /**
