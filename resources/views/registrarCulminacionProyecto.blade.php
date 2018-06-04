@@ -58,9 +58,7 @@
                       <label for="fechaDefensa">Fecha de defensa *</label>
                     </div>
                     <!--Registrar fecha del registro por debajo-->
-                  </div>
-
-                  <br><br>
+                  </div><br><br>
                   
                   <div class="row">
                     <div class="col l6 m6 s6">
@@ -87,16 +85,16 @@
   <!--<script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>-->
   <script type="text/javascript" src="js/jquery.js"></script>      
   <script>
-     document.addEventListener('DOMContentLoaded', function() {
-      var elems = document.querySelectorAll('.datepicker');
-      var instances = M.Datepicker.init(elems, options);
-    });
-
-    // Or with jQuery
-
-    $(document).ready(function(){
-      $('.datepicker').datepicker();
-    });
+      var calendario = document.querySelectorAll('.datepicker');
+      M.Datepicker.init(calendario, {
+        format: 'dd-mm-yy',
+        i18n:{
+          meses ['Enero','Febrero','Marzo', 'Abril','Mayo','Junio','Julio', 'Agosto', 'Septiembre', 'Octubre','Noviembre', 'Diciembre'],
+          weekdaysAbbrev  ['D','L','M','M','J','V','S'] 
+        },
+        autoClose: true,
+      });
+    
   </script>
 
 @stop

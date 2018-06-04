@@ -10,7 +10,7 @@
         <ul class="tabs">
           <li class="tab col s3"><a class="active" href="#profs">Profesionales</a></li>
           <li class="tab col s3"><a class="active" href="#areas">&Aacute;reas</a></li>
-          <li class="tab col s3"><a class="active" href="#proyectos">Proyectos</a></li>
+          <li class="tab col s3"><a class="active" href="#proyectos">Proyectos y asignaciones</a></li>
           <li class="tab col s3"><a class="active" href="#usuarios">Usuarios</a></li>
         </ul>
       </div>
