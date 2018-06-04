@@ -23,20 +23,29 @@
           <a href="#" class="brand-logo left regular-text">SAT</a>
           <ul id="nav-mobile" class="right hide-on-med-and-down">
             <!--li><a href="/trial1">abreme</a></li-->
+            @can ('opcion-inicio')
             <li><a href="/">Inicio</a></li>
+            @endcan
+			@can ('migrar-registros')
             <li><a href="/migraciones">Migrar registros</a></li>
+			@endcan
+			@can ('asignar-tribunal')
             <li><a href="/asigTribunal">Asignar tribunal</a></li>
+			@endcan
+			@can ('acceder-gestor')
             <li><a href="/gestorDatos">Gestor de datos</a></li>
-
+			@endcan
             <!-- Dropdown Trigger -->
-            <li><a class="dropdown-button" href="#!" data-activates="dropdown1"><i class="material-icons right">perm_identity</i></a></li>
+            @can ('opcion-login')
+            <li><a class="dropdown-button" href="#!" data-activates="dropdown2">{{$nombreUsuario}}<i class="material-icons right">perm_identity</i></a></li>
+            @endcan
           </ul>
         </div>
         <!-- Dropdown Structure -->
         <ul id="dropdown1" class="dropdown-content">
           <li><a href="#!" class="red-text">Editar cuenta</a></li>
           <li class="divider"></li>
-          <li><a href="#!" class="red-text">Cerrar sesi&oacute;n</a></li>
+          <li><a href="auth/logout" class="red-text">Cerrar sesi&oacute;n</a></li>
         </ul>
 
        </nav>

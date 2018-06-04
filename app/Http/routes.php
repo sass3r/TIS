@@ -12,73 +12,196 @@
 use App\Area;
 use App\Profesional;
 use App\Titulo;
-
+use Silber\Bouncer\BouncerFacade;
+//use Silber\Bouncer\Bouncer;
 Route::get('/', function () {
-    return view('index');
+    if(Auth::guest()){
+        return Redirect::to('login');
+    } else {
+        return Redirect::to('inicio'); 
+    }
+});
+
+Route::get('/inicio', function () {
+    if(Auth::guest()){
+        return Redirect::to('login');
+    } else {
+    	$usuario = Auth::user();
+    	$nombreUsuario = $usuario->name;
+        return view('inicio',compact('nombreUsuario')); 
+    }
+});
+
+
+Route::get('login',function () {
+    return view('login');
 });
 
 Route::get('asigTribunal', function () {
-    return view('asigTribunal');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('asigTribunal',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
-
+//****Vista no encontrada****
 Route::get('asigTribunal/proponerTrib', function () {
     return view('proponerTrib');
 });
 
 Route::get('gestorDatos', function () {
-    return view('gestorDatos');
+    if(Auth::guest()){
+        return Redirect::to('login');
+    }else{
+        $usuario = Auth::user();
+        $nombreUsuario = $usuario->name;
+        return view('gestorDatos',compact('nombreUsuario'));
+    }
 });
-
+//****Ruta innecesaria****
 Route::get('profPropuestos', function () {
     return view('profPropuestos');
 });
-
+//***Ruta innecesaria***
 Route::get('registrarArea',function(){
     return view('registrarArea');
 });
 
 Route::get('registrarProfesional',function(){
-    return view('registrarProfesional');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('registrarProfesional',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('migraciones', function (){
-    return view('migraciones');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('migraciones',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('proyecto', function () {
-    return view('welcome');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('welcome');
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('profesionales/asignar-area', function () {
-    return view('asignacionAreaProfesional');
-});
-
-Route::get('profesionales/asignar-area', function () {
-    return view('asignacionAreaProfesional');
-});
-
-Route::get('profesionales/registrar',function(){
-    return view('registrarProfesional');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('asignacionAreaProfesional',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('profesionales/registrarRenuncia',function(){
-    return view('registrarRenuncia');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('registrarRenuncia',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('areas/registrar',function(){
-    return view('registroArea');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('registroArea',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('registrarCulminacionProyecto',function(){
-    return view('registrarCulminacionProyecto');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('registrarCulminacionProyecto',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('registrarUsuario',function(){
-    return view('registrarUsuario');
+    $respuesta;
+	if(Auth::guest()){
+		$respuesta =  Redirect::to('login');
+	}else{
+		$usuario = Auth::user();
+		$nombreUsuario = $usuario->name;
+		if(Bouncer::is($usuario)->an('administrador'))
+			$respuesta = view('registrarUsuario',compact('nombreUsuario'));
+		else
+			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
 });
 
 Route::get('renuncias',function(){
-    return view('renuncias');
+    if(Auth::guest()){
+        return Redirect::to('login');
+    }else{
+        $usuario = Auth::user();
+        $nombreUsuario = $usuario->name;
+        return view('renuncias',compact('nombreUsuario'));
+    }
 });
 
 Route::get('inicio',function(){
@@ -86,7 +209,13 @@ Route::get('inicio',function(){
 });
 
 Route::get('proyectosAsignados',function(){
-    return view('/proyectosAsignados');
+    if(Auth::guest()){
+        return Redirect::to('login');
+    }else{
+        $usuario = Auth::user();
+        $nombreUsuario = $usuario->name;
+        return view('proyectosAsignados',compact('nombreUsuario'));
+    }
 });
 
 
@@ -117,3 +246,4 @@ Route::post('asignarTribunal','ControllerAsignacionTribunal@crear');
 Route::get('/oferta/{param}', 'ControllerOfertaTribunal@index')->name(10);
 Route::post('usuarios/registrar','Auth\AuthController@postRegister');
 Route::post('auth/login', 'Auth\AuthController@postLogin');
+Route::get('auth/logout', 'Auth\AuthController@getLogout');

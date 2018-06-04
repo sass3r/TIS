@@ -6,6 +6,9 @@ use App\User;
 use Validator;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesAndRegistersUsers;
+use Log;
+use Illuminate\Http\Request;
+use Silber\Bouncer\BouncerFacade;
 
 class AuthController extends Controller
 {
@@ -18,7 +21,9 @@ class AuthController extends Controller
     | authentication of existing users. By default, this controller uses
     | a simple trait to add these behaviors. Why don't you explore it?
     |
-    */
+     */
+    protected $redirectTo = "/";
+    protected $loginPath = "/login";
 
     use AuthenticatesAndRegistersUsers;
 
@@ -29,7 +34,7 @@ class AuthController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => 'getLogout']);
+        $this->middleware('guest', ['only' => ['getLogin','postLogin']]);
     }
 
     /**
@@ -55,10 +60,31 @@ class AuthController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
+        $rol = $data['rol'];
+        Log::info("registrando usuario " . $rol );
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
         ]);
+        $user->assign($rol);
+        Log::info("rol asignado");
+        return $user;
+    }	
+
+
+    public function postRegister(Request $request)
+    {
+        $validator = $this->validator($request->all());
+
+        if ($validator->fails()) {
+            $this->throwValidationException(
+                $request, $validator
+            );
+        }
+
+        $user = $this->create($request->all());
+
+        return redirect($this->redirectPath());
     }
 }

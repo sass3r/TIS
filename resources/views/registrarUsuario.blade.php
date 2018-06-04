@@ -4,7 +4,7 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
-<!--<div id="modal" class="modal">
+   <!--<div id="modal" class="modal">
       <div class="modal-content">
         <h4 id="titulo">Titulo</h4>
         <p id="mensaje">Mensaje</p>
@@ -34,44 +34,63 @@
               <form class="col l12 m12 s12" name="form-usr" id="form-usr" method="post" autocomplete="on" action="{{ url('usuarios/registrar') }}">
                 {{csrf_field()}}
                 <h2>Registrar usuario</h2>
-                <!--<div class="row">
-                  <div class="input-field col l12 m12 s12">
-                    <input id="nombUsr" name="nombUsr" method="post" type="text" class="validate" minlength="6">
-                    <label for="nombUsr">Nombre de usuario (Opcional)</label>
+                <div class="row">
+                  <div class="input-field col l11 m11 s11">
+                    <input id="usrName" name="name" method="post" type="text" class="validate" minlength="6" required>
+                    <label for="usrName">Nombre de usuario</label>
+                    <p class="mensaje" id="mensaje-nombre">Este campo es obligatorio</p>
                   </div>
-                </div>-->
+                  <div class="col l1 m1 s1">
+                    <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
+                  </div>
+                </div>
                 
                 <div class="row">
-                  <div class="input-field col l12 m12 s12">
-                    <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" >
-                    <label for="email" data-error="wrong">Correo electr&oacute;nico</label>
-                    <p class="mensaje" id="">Este campo es obligatorio</p>
+                  <div class="input-field col l11 m11 s11">
+                    <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" required>
+                    <label for="email" data-error="wrong">Correo electr&oacute;nico *</label>
+                    <p class="mensaje" id="mensaje-correo">Este campo es obligatorio</p>
                   </div>
-                  <div class="col s1">
+                  <div class="col l1 m1 s1">
                     <i class="material-icons cancel" id="verificar-correo">cancel</i> 
                   </div>
                 </div>
+
+
+              <div class="row">
+                <div class="input-field col l11 m11 s11">
+                  <select id="option" name="rol" required>
+                    <option value="" disabled selected><a>Seleccionar rol</a></option>
+                    <option value="usuario"><a>Usuario</a></option>
+                    <option value="administrador"><a>Administrador</a></option>
+                  </select>
+                  <p class="mensaje" id="mensaje-rol">Este campo es obligatorio</p>
+                </div>
+                  <div class="col l1 m1 s1">
+                    <i class="material-icons cancel" id="verificar-rol">cancel</i> 
+                  </div>
+              </div>
                   
                 <div class="row">
-                  <div class="input-field col l12 m12 s12">
-                    <input id="contUsr" name="contUsr"  method="post" type="password" class="validate" minlength="6" >
-                    <label for="contUsr">Contrase&ntilde;a</label>
-                    <p class="mensaje" id="">Este campo es obligatorio</p>
+                  <div class="input-field col l11 m11 s11">
+                    <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" required>
+                    <label for="password">Contrase&ntilde;a *</label>
+                    <p class="mensaje" id="mensaje-password">Este campo es obligatorio</p>
                   </div>
-                  <div class="col s1">
+                  <div class="col l1 m1 s1">
                         <i class="material-icons cancel" id="verificar-pass">cancel</i> 
                   </div>
                 </div>
                 
-                <div class="row">
-                  <div class="input-field col l12 m12 s12">
-                    <input id="confCont" name="confCont"  method="post" type="password" class="validate" minlength="6">
-                    <label for="confCont">Confirmar contrase&ntilde;a</label>
-                    <p class="mensaje" id="">Este campo es obligatorio</p>
+                <div class="row"> 
+                  <div class="input-field col l11 m11 s11">
+                    <input id="confPasswd" name="password_confirmation"  method="post" type="password" class="validate" minlength="6" required>
+                    <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
+                    <p class="mensaje" id="mensaje-conf-pass">Este campo es obligatorio</p>
                   </div>
 
-                  <div class="col s1">
-                    <i class="material-icons cancel" id="verificar-conf-pass">cancel</i> 
+                  <div class="col l1 m1 s1">
+                        <i class="material-icons cancel" id="verificar-conf-pass">cancel</i>
                   </div>
 
                 </div>
@@ -99,8 +118,5 @@
       </div>
     </div>
   </div>
-  <!--<script type="text/javascript" src="{{ asset('js/usuarios/registrar.js') }}"></script>-->
-  <script>
-   
-  </script>
+  <script type="text/javascript" src="{{ asset('js/usuarios/registrar.js') }}"></script>
 @stop
