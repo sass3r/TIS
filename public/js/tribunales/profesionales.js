@@ -1,32 +1,65 @@
 var modelProfesional = [];
+var tribunalMax=0;
+var idTribunales=[];
+var idProyectoFinal;
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     let entradaTexto = $('#idProf');
     let asignaBotones = $('.asigna.btn');
     botonBuscar.click(function(){
         buscar(entradaTexto.val());
-    }); 
+    });
     for(let i=0;i<asignaBotones.length;i++){
         let boton = asignaBotones[i];
         let $boton = $(boton);
         let profId = $boton.attr('profId');
         let proyId = $boton.attr('proyId');
+        let profNombre = $boton.attr('profNombre');
         $boton.click(function(){
-            console.log("registrar tribunal "+profId);
-            registrarTribunal(profId,proyId);
+            console.log("registrar tribunal "+profNombre);
+            registrarTribunal(profId,proyId,profNombre);
         });
     }
 
 });
 
-function registrarTribunal(profId,proyId){
+function registrarTribunal(profId,proyId,profNombre){
     let inputProf = $('#profesional');
     let inputProy = $('#proyecto');
     inputProf.val(profId);
     inputProy.val(proyId);
+    idProyectoFinal=proyId;
     console.log(profId);
-    console.log(proyId);
-    submitForm();
+    if(tribunalMax<4){
+      if (!idTribunales.includes(profId)) {
+        idTribunales.push(profId);
+        console.log(idTribunales);
+        aderirTrubunal(profNombre);
+        tribunalMax = tribunalMax+1;
+      }
+      else {
+        alert("profesional ya Asignado");
+      }
+    }
+    else {
+      alert("tribunales maximos");
+    }
+    //submitForm();
+}
+function aderirTrubunal(profNombre){
+    let profTag = document.createElement("p");
+    profTag.innerText=profNombre;
+    let cont = document.getElementById("tribunal")
+    cont.appendChild(profTag);
+}
+function subirFormulario(){
+    if (idTribunales.length < 3) {
+      alert("minimo 3 tribunales");
+    }
+    else {
+      alert("proyecto :"+idProyectoFinal+" profesionales : "+idTribunales);
+    }
+    //pasar el formulario
 }
 
 function submitForm(){
@@ -86,7 +119,7 @@ function buscar(cadena){
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProfesionales = $('#tBody')[0];
-    tablaProfesionales.innerHTML = ""; 
+    tablaProfesionales.innerHTML = "";
     let profesionales = modelProfesional.data;
     let path = location.pathname
     let division = path.split('/');
@@ -104,16 +137,25 @@ function mostrarResultados(){
         attrProy.value = proyId;
         let attrProf = document.createAttribute('profId');
         attrProf.value = profesional.id;
+        let attrNomProf = document.createAttribute('profNombre');
+        attrNomProf.value = profesional.nombre + " " + profesional.apellido_paterno + " " + profesional.apellido_materno;
         button.setAttributeNode(attrClass);
         button.setAttributeNode(attrProy);
         button.setAttributeNode(attrProf);
+        button.setAttributeNode(attrNomProf);
         tdButton.appendChild(button);
         tdId.innerHTML = profesional.id;
         tdNombre.innerHTML = profesional.nombre + " " + profesional.apellido_paterno + " " + profesional.apellido_materno;
         button.innerHTML = "Asignar";
-        tr.appendChild(tdId);
-        tr.appendChild(tdNombre);
-        tr.appendChild(tdButton);
+        let tutor = document.getElementById("tutor").innerText;
+        if(tutor == tdNombre.innerText){
+          alert("El profesional: "+tutor +" es tutor del proyecto | No está habilitado para la asignación")
+        }
+        else {
+          tr.appendChild(tdId);
+          tr.appendChild(tdNombre);
+          tr.appendChild(tdButton);
+        }
         tablaProfesionales.appendChild(tr);
     }
 
@@ -123,10 +165,10 @@ function mostrarResultados(){
         let $boton = $(boton);
         let profId = $boton.attr('profId');
         let proyId = $boton.attr('proyId');
+        let profNombre = $boton.attr('profNombre');
         $boton.click(function(){
             console.log("registrar tribunal "+profId);
-            registrarTribunal(profId,proyId);
+            registrarTribunal(profId,proyId,profNombre);
         });
     }
 }
-

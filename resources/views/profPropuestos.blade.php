@@ -71,10 +71,25 @@
 											<td>{{$profecional->id}}</td>
 											<td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
                       <td>
-                          <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}}>Asignar</button>
+                          <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}} profNombre={{$profecional->apellido_paterno."_".$profecional->apellido_materno."_".$profecional->nombre}}>Asignar</button>
 											</td>
                     </tr>
 										@endforeach
+
+                  </tbody>
+                  <tbody>
+                    <td>
+                      <h2>Orden Alfabetico</h2>
+                    </td>
+                    @foreach ($oferta2 as $profecional)
+                    <tr>
+                      <td>{{$profecional->id}}</td>
+                      <td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
+                      <td>
+                          <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}} profNombre={{$profecional->apellido_paterno."_".$profecional->apellido_materno."_".$profecional->nombre}}>Asignar</button>
+                      </td>
+                    </tr>
+                    @endforeach
 
                   </tbody>
                   <tbody id="tBody">
@@ -151,7 +166,7 @@
            <li>
             <div class="container">
               <h6>Tutor(es):</h6>
-              <p>{{ $nombreTutor->nombre . " " . $nombreTutor->apellido_paterno . " " . $nombreTutor->apellido_materno }}</p>
+              <p id="tutor">{{ $nombreTutor->nombre . " " . $nombreTutor->apellido_paterno . " " . $nombreTutor->apellido_materno }}</p>
             </div>
           </li>
           <!--<li>
@@ -163,11 +178,12 @@
           <li><div class="divider"></div></li>
 
           <li>
-              <div class="container">
+              <div class="container" id="tribunal">
                   <br>
                   <h6>Tribunal Asignado</h6>
-                  <p>sin asignar</p>
-                  <p>$nombProf</p>
+              </div>
+              <div class="container" id="tribunal">
+                  <button type="button" name="button" class="btn" onclick="subirFormulario()">Terminar </button>
               </div>
           </li>
 
@@ -176,9 +192,8 @@
           <li><div class="divider"></div></li>
           <br>
           <li>
-            <div class="container">
+            <div class="container" >
               <h6>Proyectos sin asignaci&oacute;n:</h6>
-              <p>$numProy</p>
             </div>
           </li>
 

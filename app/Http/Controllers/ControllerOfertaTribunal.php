@@ -78,10 +78,10 @@ class ControllerOfertaTribunal extends Controller
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
 
-      $oferta2 =\DB::table('profesionales')
+      $oferta2 =$this->exceptuarTutores($nombreProy->titulo)
                 ->select('*')
-                ->whereIn('id',$cuatro)->limit(10)->get();
-      return view('profPropuestos', compact('oferta','nombreProy','nombreTutor','idProy','nombreEstudiante'));
+                ->orderBy('apellido_paterno')->get();
+      return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante'));
 
     }
     public function exceptuarTutores($tituloProyecto)
