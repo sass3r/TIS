@@ -21,6 +21,6 @@ class CrearTablaRenunciaTribunal extends Migration
 
   public function down()
   {
-      Schema::drop('renuncia_tribunal');
+      Schema::drop('renuncia_tribunales');
   }
 }
