@@ -95,6 +95,23 @@ class BouncerSeeder extends Seeder
             'url' => '#',
         ]);
 
+        $accederTabProf = Bouncer::ability()->create([
+            'name' => 'acceder-tab-prof',
+        ]);
+
+
+        $accederTabAreas = Bouncer::ability()->create([
+            'name' => 'acceder-tab-areas',
+        ]);
+
+        $accederTabProy = Bouncer::ability()->create([
+            'name' => 'acceder-tab-proy',
+        ]);
+
+        $accederTabUsr = Bouncer::ability()->create([
+            'name' => 'acceder-tab-usr',
+        ]);
+
         Bouncer::allow($rolAdmin)->everything();
 
         $rolUsuario = Bouncer::role()->create([
@@ -107,6 +124,8 @@ class BouncerSeeder extends Seeder
         Bouncer::allow($rolUsuario)->to($verProyectosAsignados);
         Bouncer::allow($rolUsuario)->to($opcionInicio);
         Bouncer::allow($rolUsuario)->to($opcionMenuLogin);
+        Bouncer::allow($rolUsuario)->to($accederTabProf);
+        Bouncer::allow($rolUsuario)->to($accederTabProy);
 
 	    $userAdmin = new User;
 		$userAdmin->name = "Administrador";

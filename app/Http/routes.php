@@ -13,7 +13,7 @@ use App\Area;
 use App\Profesional;
 use App\Titulo;
 use Silber\Bouncer\BouncerFacade;
-//use Silber\Bouncer\Bouncer;
+
 Route::get('/', function () {
     if(Auth::guest()){
         return Redirect::to('login');
@@ -22,7 +22,7 @@ Route::get('/', function () {
     }
 });
 
-Route::get('/inicio', function () {
+Route::get('inicio', function () {
     if(Auth::guest()){
         return Redirect::to('login');
     } else {
@@ -202,10 +202,6 @@ Route::get('renuncias',function(){
         $nombreUsuario = $usuario->name;
         return view('renuncias',compact('nombreUsuario'));
     }
-});
-
-Route::get('inicio',function(){
-    return view('/inicio');
 });
 
 Route::get('proyectosAsignados',function(){

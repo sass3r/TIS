@@ -1,4 +1,4 @@
-@extends('app')
+@extends('app1')
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 @stop
@@ -14,6 +14,4 @@
       </div>
     </div>
   </main>
-
-  <script type="text/javascript" src="{{ asset('js/sesiones/iniciarSesion.js') }}"></script>
 @stop

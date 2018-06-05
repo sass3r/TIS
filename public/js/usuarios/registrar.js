@@ -97,7 +97,7 @@ function validarFormulario(){
                 iconoNombre.style.display = "block";
                 nombreUsuario[0].className = "validate invalid";
                 mensajeNombre.className = "text-error";
-                mensajeNombre.innerHTML = "La longitud del nombre debe ser mayor a 6 caracteres";
+                mensajeNombre.innerHTML = "Ingrese al menos 6 caracteres";
             }
         }else{
             res = res && false;
@@ -133,7 +133,7 @@ function validarFormulario(){
             iconoCorreo.style.display = "block";
             correo[0].className = "validate invalid";
             mensajeCorreo.className = "text-error";
-            mensajeCorreo.innerHTML = "Direccion de correo invalido";
+            mensajeCorreo.innerHTML = "Ingrese una dirección de correo electrónico válida";
         }
     }else{
             res = res && false;
@@ -177,7 +177,7 @@ function validarFormulario(){
             iconoPassword.style.display = "block";
             password[0].className = "validate invalid";
             mensajePassword.className = "text-error";
-            mensajePassword.innerHTML = "El password ingresado debe ser mayor o igual a 6 contar con una mayuscula y un numero";
+            mensajePassword.innerHTML = "La contraseña debe tener entre 8 y 16 caracteres, al menos un dígito, una minúscula y una mayúscula.";
         }
     }else{
             res = res && false;
@@ -204,7 +204,7 @@ function validarFormulario(){
             iconoPasswordConf.style.display = "block";
             passwordConf[0].className = "validate invalid";
             mensajePasswordConf.className = "text-error";
-            mensajePasswordConf.innerHTML = "Passwords desiguales";
+            mensajePasswordConf.innerHTML = "Las contraseñas no coinciden";
         }
     }else{
             res = res && false;
