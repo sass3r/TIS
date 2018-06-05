@@ -13,16 +13,199 @@ $(document).ready(function(){
     errorForm = false;
     submit.click(function(){
 	   //form_profesional.submit();
-       if(validateProf()){
-            console.log('submit form');
-            submitForm();
-        }else{
-            errorForm = true;
-            console.log(errorForm);
-        }
+//     let formulario = validarFormularioProfesional();
+
+     if(validarFormularioProfesional()){
+       alert("accedio al formulario ");
+       // si todo esta bien lo que se hace es registrar
+       submitForm();
+     }
+     else{
+       errorForm = true;
+       
+     }
     });
 });
 
+function validarFormularioProfesional(){
+  let res = false;
+  let nombreProfesional = $('#firstName');
+  let apellidoPaternoProfesional = $('#patLastname');
+  let apellidoMaternoProfesional = $('#matLastname');
+  let ci = $('#ci');
+  // let direccion = $('#address');
+  let email = $('#email');
+  let telefono = $('#phone');
+  //
+  let nombreProfesionalVal = nombreProfesional.val();
+  let apellidoPaternoProfesionalVal = apellidoPaternoProfesional.val();
+  let apellidoMaternoProfesionalVal = apellidoMaternoProfesional.val();
+  let ciVal = ci.val();
+  let telefonoVal = telefono.val();
+  let emailVal = email.val();
+  // let direccionVal = direccion.val();
+
+  let iconoNombreProfesional = $('#verificar-nombre')[0];
+  let iconoApellidoPaternoProfesional = $('#icono-apellidoPat')[0];
+  let iconoApellidoMaternoProfesional = $('#icono-Mat')[0];
+  let iconoCi = $('#icono-ci')[0];
+  let iconoTelefono = $('#iconoMensaje')[0];
+  let iconoEmail = $('#verificar-correo')[0];
+  // let iconoDireccion = $('#iconoAddress');
+  //
+  let mensajeNombreProfesional = $('#mensaje-nombre')[0];
+  let mensajeApellidoPaternoProfesional = $('#mensaje-apellido')[0];
+  let mensajeApellidoMaternoProfesional = $('#apellidoMaterno')[0];
+  let mensajeCi = $('#Mensaje-ci')[0];
+  let mensajeTelefono = $('#menajeTelefono')[0];
+  let mensajeEmail = ('#msjVacio')[0];
+  // //let MensajeDireccion = $('#');
+  //
+  let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
+  let validacion = validarCamposTexto.test(nombreProfesionalVal);
+   if(validacion){
+      res = res && true;
+      iconoNombreProfesional.className = "material-icons prefix check";
+      iconoNombreProfesional.innerHTML = "check";
+      iconoNombreProfesional.style.display = "block";
+      nombreProfesional[0].className = "validate valid";
+      mensajeNombreProfesional.className = "text-ok";
+  }else{
+    res = res && false;
+    iconoNombreProfesional.className = "material-icons sufix cancel";
+    iconoNombreProfesional.innerHTML = "cancel";
+    iconoNombreProfesional.style.display = "block";
+    nombreProfesional[0].className = "validate invalid";
+    mensajeNombreProfesional.className = "text-error";
+  }
+  // validacion de apellido paterno
+  validacion = validarCamposTexto.test(apellidoPaternoProfesionalVal);
+   if(validacion){
+      res = res && true;
+      iconoApellidoPaternoProfesional.className = "material-icons prefix check";
+      iconoApellidoPaternoProfesional.innerHTML = "check";
+      iconoApellidoPaternoProfesional.style.display = "block";
+      apellidoPaternoProfesional[0].className = "validate valid";
+      mensajeApellidoPaternoProfesional.className = "text-ok";
+  }else{
+    res = res && false;
+    iconoApellidoPaternoProfesional.className = "material-icons sufix cancel";
+    iconoApellidoPaternoProfesional.innerHTML = "cancel";
+    iconoApellidoPaternoProfesional.style.display = "block";
+    apellidoPaternoProfesional[0].className = "validate invalid";
+    mensajeApellidoPaternoProfesional.className = "text-error";
+  }
+  // validacion de apellido materno
+  validacion = validaApellidoMaterno(apellidoMaternoProfesionalVal);
+   if(validacion){
+      res = res && true;
+      iconoApellidoMaternoProfesional.className = "material-icons prefix check";
+      iconoApellidoMaternoProfesional.innerHTML = "check";
+      iconoApellidoMaternoProfesional.style.display = "block";
+      apellidoPaternoProfesional[0].className = "validate valid";
+      mensajeApellidoMaternoProfesional.className = "text-ok";
+  }else{
+    res = res && false;
+    iconoApellidoPaternoProfesional.className = "material-icons sufix cancel";
+    iconoApellidoPaternoProfesional.innerHTML = "cancel";
+    iconoApellidoPaternoProfesional.style.display = "block";
+    apellidoMaternoProfesional[0].className = "validate invalid";
+    mensajeApellidoMaternoProfesional.className = "text-error";
+  }
+  // validacion de carnet de identidad
+  let validacionCi = new RegExp('[0-9]*[a-zA-Z]{1}?');
+  let validaNumero = validacionCi.test(ciVal);
+  if(validaNumero){
+      res = res && true;
+      iconoCi.className = "material-icons prefix check";
+      iconoCi.innerHTML = "check";
+      iconoCi.style.display = "block";
+      ci[0].className = "validate valid";
+      mensajeNombre.className = "text-ok";
+  }else{
+      res = res && false;
+      iconoCi.className = "material-icons sufix cancel";
+      iconoCi.innerHTML = "cancel";
+      iconoCi.style.display = "block";
+      ci[0].className = "validate invalid";
+      mensajeCi.className = "text-error";
+  }
+  // validacion de telefono
+  let validaTelefono = validarTelefono(telefonoVal);
+  if(validaTelefono){
+    res = res && true;
+    iconoTelefono.className = "material-icons prefix check";
+    iconoTelefono.innerHTML = "check";
+    iconoTelefono.style.display = "block";
+    telefono[0].className = "validate valid";
+    mensajeTelefono.className = "text-ok";
+  }
+  else{
+    res = res && false;
+    iconoTelefono.className = "material-icons sufix cancel";
+    iconoTelefono.innerHTML = "cancel";
+    iconoTelefono.style.display = "block";
+    telefono[0].className = "validate invalid";
+    mensajeTelefono.className = "text-error";
+  }
+  // validacion de correo electronico
+  let validaCorreo = validaEmail(emailVal);
+  if(validaCorreo){
+     res = res && true;
+     iconoEmail.className = "material-icons prefix check";
+     iconoEmail.innerHTML = "check";
+     iconoEmail.style.display = "block";
+     email[0].className = "validate valid";
+     mensajeEmail.className = "text-ok";
+ }else{
+   res = res && false;
+   iconoEmail.className = "material-icons sufix cancel";
+   iconoEmail.innerHTML = "cancel";
+   iconoEmail.style.display = "block";
+   email[0].className = "validate invalid";
+   mensajeEmail.className = "text-error";
+ }
+  return false;
+}
+function validaApellidoMaterno(apellidoMaterno){
+  let valida = false;
+  let validaApMaterno = RegExp('^[a-zA-Z]*');
+  if(apellidoMaterno.length != 0 && apellidoMaterno!= null){
+    let validar = validaApMaterno.test(apellidoMaterno);
+    if(validar){
+      valida = true;
+    }
+  }else{
+    valida = true;
+  }
+  return valida;
+}
+function validaEmail(correo){
+  let valida = false;
+  let expresion = new RegExp("^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$");
+  if(correo.length != 0 || correo != null){
+      let validar = expresion.test(correo);
+      if(validar){
+        valida = true;
+      }
+  }
+  return valida;
+}
+function validarTelefono(telefono){
+    let valida = false;
+    let expresion = new RegExp('[0-9]*');
+    if(telefono.lengh != null || telefono.length != 0){
+      let validar = expresion.test(telefono);
+        if(valida === true){
+          valida = true;
+        }
+    }
+    else{
+      valida = true;
+    }
+
+    return valida;
+}
 function submitForm(){
     var modal = $('#modal');
     var xmlHttpReq = new XMLHttpRequest();
@@ -52,388 +235,88 @@ function submitForm(){
     });
     xmlHttpReq.send(formData);
 }
+function ValidaNombre(){
+  let firstName = $('#firstName');
+  let iconoNombre = $('#verificar-nombre')[0];
+  let mensajeNombre = $('#mensaje-nombre')[0];
+  if(errorForm){
+      iconoNombre.className = "material-icons prefix check";
+      iconoNombre.innerHTML = "cancel";
+      iconoNombre.style.display = "none";
+      firstName[0].className = "validate valid";
+      mensajeNombre.className = "text-ok";
+  }
+}
+function validatePatLastName(){
+  let patLastName = $('#patLastname');
+  let mensajeLastName = $('#mensaje-apellido')[0];
+  let iconoLastName = $('#icono-apellidoPat')[0];
+  if(errorForm){
+    iconoLastName.className = "material-icons prefix check";
+    iconoLastName.innerHTML = "cancel";
+    iconoLastName.style.display = "none";
+    patLastName[0].className = "validate valid";
+    mensajeLastName.className = "text-ok";
+  }
+}
+function validateMonLastName(){
+  let matLastName = $('#matLastname');
+  //let mensajeMatLastName = $('#Mensaje-ci');
+  let iconoMatLastName = $('#icono-Mat')[0];
+  if(errorForm){
+    iconoMatLastName.className = "material-icons prefix check";
+    iconoMatLastName.innerHTML = "cancel";
+    iconoMatLastName.style.display = "none";
+    matLastName[0].className = "validate valid";
+    //mensajeMatLastName.className = "text-ok";
+  }
+}
+function validateCi(){
+  let ci = $('#ci');
+  let mensajeCi = $('#Mensaje-ci');
+  let iconoCi = $('#icono-ci');
+  if(errorForm){
+    iconoCi.className = "material-icons prefix check";
+    iconoCi.innerHTML = "cancel";
+    iconoCi.style.display = "none";
+    ci[0].className = "validate valid";
+    mensajeCi.className = "text-ok";
+  }
+}
+function validaTelefono(){
+   let telefono = $('#phone');
+   let mensajeTelefono = $('#menajeTelefono');
+   let iconoTefono = $('#iconoMensaje');
+   if(errorForm){
+     iconoTefono.className = "material-icons prefix check";
+     iconoTefono.innerHTML = "cancel";
+     iconoTefono.style.display = "none";
+     telefono[0].className = "validate valid";
+     mensajeTelefono.className = "text-ok";
+   }
+}
+function validarDireccion(){
+  let direccion = $('#address');
+  // let mensajeDireccion =$('#');
+  let iconoDescripcion = $('#iconoAddress');
+  if(errorForm){
+    iconoDescripcion.className = "material-icons prefix check";
+    iconoDescripcion.innerHTML = "cancel";
+    iconoDescripcion.style.display = "none";
+    direccion[0].className = "validate valid";
+    //direccion.className = "text-ok";
+  }
+}
+function validaCorreo(){
+  let correo = $('#email');
+  let mensajeCorreo = $('#msjVacio');
+  let iconoCorreo = $('#verificar-correo');
+  if(errorForm){
+    iconoCorreo.className = "material-icons prefix check";
+    iconoCorreo.innerHTML = "cancel";
+    iconoCorreo.style.display = "none";
+    correo[0].className = "validate valid";
+    mensajeCorreo.className = "text-ok";
+  }
 
-function validateProf(){
-    let res = true;
-    let profName = $('#firstName').val();
-    let profNameVal = profname.val();
-    alert(profNameVal);
-    /*
-    let patLastname = $('#patLastname').val();
-    let profMatLastname = $("#matLastname").val();
-    let ci = $("#ci").val();
-    var profPhone = $("#phone").val();
-    let photoFile = $("#photoFile").val();
-    //let photoFilePath = $("#pFilePath").value();
-    let profEmail = $("#email").val();
-    let pUsrName = $("#usrName").val();
-    let passwd = $("#password").val();
-    let confPasswd = $("#confPasswd").val();
-    let profile = $("#textarea1").val();
-    //the var isTeacher is true if checkbox is picked
-    let isTeacher = document.querySelector("#filled-in-box").checked;
-    let codSis = $("#codSis").val();
-    let isAssigned = document.querySelector("#esAsignado").checked;
-    let expresionAlf = /^[a-zA-Z]*$/;
-    let expresionAlfnum1 = /^[a-zA-Z]*$/;
-    //mensajes
-    let mensajeVacio = $('#msjVacio')[0];
-    let mensajeInvalido = $('#msjInvalido')[0];
-
-    validate professional's name*/
-
-    if(profNameVal == ""){
-        res = res && false;
-        iconoNombre.className = "material-icons sufix cancel";
-        iconoNombre.innerHTML = "cancel";
-        iconoNombre.style.display = "block";
-        profName[0].className = "validate invalid";
-        mensajeVacio.className = "text-error";
-        //alert("Nombre es un campo requerido");
-    }
-    else{
-        console.log(res);
-        let nameLength = profName.length;
-
-        if (nameLength < 51) {
-            if (!expresionAlf.test(profName)) {
-                /*
-                document.querySelector("label[for = 'firstName']").innerHTML += "<br>Solo se admiten caracteres alfab&eacute;ticos.");
-                return false;
-                */
-                res = res && false;
-                iconoNombre.className = "material-icons sufix cancel";
-                iconoNombre.innerHTML = "cancel";
-                iconoNombre.style.display = "block";
-                profName[0].className = "materialize-textarea validate invalid";
-                mensajeInvalido.className = "text-error";
-
-            }
-            res = res && true;
-            console.log(res);
-            iconoNombre.className = "material-icons prefix check";
-            iconoNombre.innerHTML = "check";
-            iconoNombre.style.display = "block";
-            profName[0].className = "validate valid";
-            mensajeInvalido.className = "text-ok";
-            //document.querySelector("label[for = 'firstName']").innerHTML += "<br>Solo se admiten 50 caracteres.";
-        }
-        else{
-            res = res && false;
-            console.log(res);
-            iconoNombre.className = "material-icons sufix cancel";
-            iconoNombre.innerHTML = "cancel";
-            iconoNombre.style.display = "block";
-            profName[0].className = "materialize-textarea validate invalid";
-            mensajeInvalido.className = "text-error";
-        }
-    }
-    //
-    // /*validate professional's paternal lastname*/
-    // if(patLastname == ""){
-    //     res = res && true;
-    //     iconoNombre.className = "material-icons sufix cancel";
-    //     iconoNombre.innerHTML = "cancel";
-    //     iconoNombre.style.display = "block";
-    //     patLastname[0].className = "validate invalid";
-    //     mensajeVacio.className = "text-error";
-    //     /*
-    //     alert("Apellido paterno es un campo requerido");
-    //     return false;
-    //     */
-    // }
-    //
-    // else{
-    //
-    //     let plnLength = patLastname.length;
-    //     if (nameLength > 25) {
-    //         res = res && true;
-    //         iconoNombre.className = "material-icons sufix cancel";
-    //         iconoNombre.innerHTML = "cancel";
-    //         iconoNombre.style.display = "block";
-    //         patLastname[0].className = "validate invalid";
-    //         mensajeInvalido.className = "text-error";
-    //         /*document.querySelector("label[for = 'patLastname']").innerHTML += "<br>Solo se admiten 25 caracteres.";
-    //         return false;
-    //         */
-    //     }else {
-    //         console.log(res);
-    //         iconoNombre.className = "material-icons prefix check";
-    //         iconoNombre.innerHTML = "check";
-    //         iconoNombre.style.display = "block";
-    //         patLastname[0].className = "validate valid";
-    //         mensajeInvalido.className = "text-ok";
-    //     }
-    //
-    //     if (!expresionAlf.test(patLastname)) {
-    //         /*document.querySelector("label[for = 'patLastname']").innerHTML += "<br>Solo se admiten caracteres alfabeticos.");
-    //         return false;
-    //         */
-    //     }
-    // }
-    //
-    // /*validate professional's maternal lastname*/
-    //
-    // if(matLastname != ""){
-    //     let mlnLength = matLastname.length;
-    //     if (nameLength < 25){
-    //         /*document.querySelector("label[for = 'matLastname']").innerHTML += "<br>Solo se admiten 25 caracteres.";
-    //         return false;
-    //         */
-    //         res = res && true;
-    //         console.log(res);
-    //         iconoNombre.className = "material-icons prefix check";
-    //         iconoNombre.innerHTML = "check";
-    //         iconoNombre.style.display = "block";
-    //         matLastname[0].className = "validate valid";
-    //         mensajeInvalido.className = "text-ok";
-    //
-    //     }else{
-    //         res = res && false;
-    //         iconoNombre.className = "material-icons sufix cancel";
-    //         iconoNombre.innerHTML = "cancel";
-    //         iconoNombre.style.display = "block";
-    //         patLastname[0].className = "validate invalid";
-    //         mensajeInvalido.className = "text-error";
-    //     }
-    //
-    //      /*if (!expresionAlf.test(matLastname)){
-    //         /*document.querySelector("label[for = 'matLastname']").innerHTML += "<br>Solo se admiten caracteres alfabeticos.");
-    //         return false;
-    //         */
-    //     }
-    // }
-    //
-    // if(ci != ""){
-    //     let ciLength = ci.length;
-    //     while(ciLength > 7 && ciLength < 15){
-    //
-    //     }
-    //     if (ciLength > 7) {
-    //         /*
-    //         document.querySelector("label[for = ci]").innerHTML += "<br>Se requiere 7 n&uacute;meros como m&iacute;nimo";
-    //         return false;
-    //         */
-    //         if (ciLength < 15) {
-    //         /*
-    //         document.querySelector("label[for = 'ci']").innerHTML += "<br>S&oacutelo se admiten 15 n&uacute;meros como m&acute;ximo";
-    //         return false;
-    //         */
-    //         res = res && false;
-    //         console.log(res);
-    //         iconoNombre.className = "material-icons prefix check";
-    //         iconoNombre.innerHTML = "check";
-    //         iconoNombre.style.display = "block";
-    //         ci[0].className = "validate valid";
-    //         mensajeInvalido.className = "text-ok";
-    //
-    //         }else{
-    //             res = res && false;
-    //             iconoNombre.className = "material-icons sufix cancel";
-    //             iconoNombre.innerHTML = "cancel";
-    //             iconoNombre.style.display = "block";
-    //             ci[0].className = "validate invalid";
-    //             mensajeInvalido.className = "text-error";
-    //         }
-    //     }
-    //
-    //     /*alert("CI es un campo requerido");
-    //     return false;
-    //     */
-    // }
-    // else{
-    //         res = res && false;
-    //         iconoNombre.className = "material-icons sufix cancel";
-    //         iconoNombre.innerHTML = "cancel";
-    //         iconoNombre.style.display = "block";
-    //         ci[0].className = "validate invalid";
-    //         mensajeInvalido.className = "text-error";
-    // }
-
-    /*if (profPhone !== "") {
-        let phoneLength = profPhone.length;
-        if (phoneLength > 7) {
-            if (phoneLength < 8) {
-                res = res && true;
-                console.log(res);
-                iconoNombre.className = "material-icons prefix check";
-                iconoNombre.innerHTML = "check";
-                iconoNombre.style.display = "block";
-                profPhone[0].className = "validate valid";
-                mensajeInvalido.className = "text-ok";
-            }
-            else{
-                res = res && false;
-                iconoNombre.className = "material-icons sufix cancel";
-                iconoNombre.innerHTML = "cancel";
-                iconoNombre.style.display = "block";
-                profPhone[0].className = "validate invalid";
-                mensajeInvalido.className = "text-error";
-                /*
-                document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten 8 n&uacute;meros como m&acute;ximo";
-                return false;
-
-            }
-
-        }
-        else {
-            res = res && false;
-            iconoNombre.className = "material-icons sufix cancel";
-            iconoNombre.innerHTML = "cancel";
-            iconoNombre.style.display = "block";
-            profPhone[0].className = "validate invalid";
-            mensajeInvalido.className = "text-error";
-            /*
-            document.querySelector("label[for = 'profPhone']").innerHTML += "<br>Se requiere 7 n&uacute;meros como m&iacute;nimo";
-            return false;
-
-        }
-    }*/
-
-
-    /*if (profEmail != "") {
-        let expresionMail= /^\w+([./-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,4})+$/;
-        if (expresionMail.test(profEmail)) {
-            res = res && true;
-                console.log(res);
-                iconoNombre.className = "material-icons prefix check";
-                iconoNombre.innerHTML = "check";
-                iconoNombre.style.display = "block";
-                profPhone[0].className = "validate valid";
-                mensajeInvalido.className = "text-ok";
-            /*
-            document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten caracteres";
-            return false;
-
-        }else{
-            res = res && false;
-            iconoNombre.className = "material-icons sufix cancel";
-            iconoNombre.innerHTML = "cancel";
-            iconoNombre.style.display = "block";
-            profEmail[0].className = "validate invalid";
-            mensajeVacio.className = "text-error";
-        }
-        /*
-        //alert("Correo electronico es un campo requerido");
-        //return false;
-
-    }else{
-        res = res && false;
-        iconoNombre.className = "material-icons sufix cancel";
-        iconoNombre.innerHTML = "cancel";
-        iconoNombre.style.display = "block";
-        profEmail[0].className = "validate invalid";
-        mensajeVacio.className = "text-error";
-    }
-    */
-
-/*
-    if (pUsrName != "") {
-        if (pUsrName.length > 6) {
-            /*
-            document.querySelector("label[for = 'pUsrName']").innerHTML += "<br>Se requiere 6 caracteres como m&iacute;nimo";
-            return false;
-            //ERROR!
-            if (!expresionAlf.test(pUsrName)) {
-                document.querySelector("label[for = 'pUserName']").innerHTML += "<br>Solo se admiten caracteres alfabeticos.");
-                return false;
-            }
-
-        }
-    }
-
-    if (isTeacher){
-        codSis == ""
-    }else{
-        alert("Codigo SIS es un campo requerido");
-        return false;
-
-        if (codSis.length > 9) {
-
-            document.querySelector("label[for = 'codSis]").innerHTML += "<br>Se requiere  caracteres como m&acute;ximo";
-            return false;
-
-        }
-    }
-    else{
-
-    }
-*/
-/*
-    function validatetitulo(){
-        let t1 = document.getElementById('lic').checked;
-        let t2 = document.getElementById('msc').checked;
-        let t3 = document.getElementById('phd').checked;
-
-        if (t1 == false && t2 == false && t3 == false) {
-            alert("Seleccione un tipo de carga horaria");
-            return false;
-        }
-    }
-
-        //function validateCargaHoraria(){
-        let ch1 = document.getElementById('tc').checked;
-        let ch2 = document.getElementById('tp').checked;
-
-        if (ch1 == false && ch2 == false) {
-            alert("Seleccione un tipo de carga horaria");
-            return false;
-        }
-
-        if (ch1 == true && ch2 == true) {
-            alert("Seleccione solo un tipo de carga horaria");
-            return false;
-        }
-        //}
-
-        //function checkFile(){
-        let input = document.getElementById('photoFile');
-        let file = input.files[0];
-        let fileSize= file.size;
-
-        if (fileSize < 10) {
-            alert("El tamaño del archivo debe ser menor a 10 Mb.");
-            return false;
-        }
-          }
-*/
-        //function matchPasswds(){
-        // if (passwd !== '' && confPasswd !== '') {
-        //     if (passwd === confPasswd) {
-        //         res = res && true;
-        //         console.log(res);
-        //         iconoNombre.className = "material-icons prefix check";
-        //         iconoNombre.innerHTML = "check";
-        //         iconoNombre.style.display = "block";
-        //         passwd[0].className = "validate valid";
-        //         mensajeInvalido.className = "text-ok";
-        //         /*
-        //         document.querySelector("label[for = 'passwd']").innerHTML += "<br>Las contraseñas no coinciden";
-        //         return false;
-        //         */
-        //     }else{
-        //         res = res && false;
-        //         iconoNombre.className = "material-icons sufix cancel";
-        //         iconoNombre.innerHTML = "cancel";
-        //         iconoNombre.style.display = "block";
-        //         passwd[0].className = "validate invalid";
-        //         mensajeInvalido.className = "text-error";
-        //     }
-        //
-        // } else {
-        //     res = res && false;
-        //     iconoNombre.className = "material-icons sufix cancel";
-        //     iconoNombre.innerHTML = "cancel";
-        //     iconoNombre.style.display = "block";
-        //     passwd[0].className = "validate invalid";
-        //     mensajeVacio.className = "text-error";
-        //      /*alert('Introduzca la clave en los campos: contraseña y confirmaci&oacute;n de contraseña.');
-        //     return false
-        //     */
-        //     iconoNombre.className = "material-icons sufix cancel";
-        //     iconoNombre.innerHTML = "cancel";
-        //     iconoNombre.style.display = "block";
-        //     confPasswd[0].className = "validate invalid";
-        //     mensajeVacio.className = "text-error";
-        //
-        // }
+}

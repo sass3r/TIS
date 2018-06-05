@@ -46,7 +46,8 @@ class BouncerSeeder extends Seeder
             'title' => 'Registrar profesional',
             'url' => '/registrarProfesional',
         ]);
-        
+
+
         $asignarAreaProfesional = Bouncer::ability()->create([
             'name' => 'asignar-areaprof',
             'title' => 'Asignar area a profesionales',
@@ -76,7 +77,6 @@ class BouncerSeeder extends Seeder
             'title' => 'Renuncias de tribunales',
             'url' => '/renuncias',
         ]);
-        
         $verProyectosAsignados = Bouncer::ability()->create([
             'name' => 'ver-asignacion',
             'title' => 'Proyectos asignados a tribunales',
@@ -132,9 +132,9 @@ class BouncerSeeder extends Seeder
 		$userAdmin->email = "admin@capsulesrl.org";
 		$userAdmin->password = bcrypt('capsule');
 		$userAdmin->save();
-		$userAdmin->assign('administrador'); 
+		$userAdmin->assign('administrador');
 
-	
+
 	    $userU = new User;
 		$userU->name = "Usuario";
 		$userU->email = "usuario@capsulesrl.org";

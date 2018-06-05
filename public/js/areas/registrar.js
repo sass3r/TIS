@@ -31,7 +31,7 @@ $(document).ready(function(){
             checked = false;
             checkBox[0].checked = false;
             subarea[0].style = "display:none;";
-        }else{ 
+        }else{
             checked = true;
             checkBox[0].checked = true;
             subarea[0].style = "display:block;";
@@ -115,7 +115,7 @@ function search(termino){
     console.log(url);
     xhttp.onreadystatechange = function(data) {
         response = data.target.response;
-        if(response !=""){ 
+        if(response !=""){
             response = JSON.parse(data.target.response);
             dataArray = response.data;
             procesarAreas(dataArray);
@@ -215,12 +215,12 @@ function validarFormulario(){
             iconoSubArea.className = "material-icons prefix check";
             iconoSubArea.innerHTML = "check";
             iconoSubArea.style.display = "block";
-            mensajeSubArea.className = "text-ok";	
+            mensajeSubArea.className = "text-ok";
         }
     }else{
         res = res && true;
         iconoSubArea.style.display = "none";
-        mensajeSubArea.className = "text-ok";	
+        mensajeSubArea.className = "text-ok";
     }
 
     return res;
@@ -230,7 +230,7 @@ function correccionNombre(){
     let areaName = $('#arName');
     let iconoNombre = $('#verificar-nombre')[0];
     let mensajeNombre = $('#mensaje-nombre')[0];
-    if(errorForm){ 
+    if(errorForm){
         iconoNombre.className = "material-icons prefix check";
         iconoNombre.innerHTML = "cancel";
         iconoNombre.style.display = "none";
@@ -243,7 +243,7 @@ function correccionDescripcion(){
     let descripcion = $('#textarea1');
     let iconoDescripcion = $('#verificar-descripcion')[0];
     let mensajeDescripcion = $('#mensaje-descripcion')[0];
-    if(errorForm){ 
+    if(errorForm){
         iconoDescripcion.className = "material-icons prefix check";
         iconoDescripcion.innerHTML = "cancel";
         iconoDescripcion.style.display = "none";
@@ -255,11 +255,10 @@ function correccionDescripcion(){
 function correccionSubArea(){
     let iconoSubArea = $('#verificar-subarea')[0];
     let mensajeSubArea = $('#mensaje-subarea')[0];
-    if(errorForm){ 
+    if(errorForm){
         iconoSubArea.className = "material-icons prefix check";
         iconoSubArea.innerHTML = "cancel";
         iconoSubArea.style.display = "none";
-        mensajeSubArea.className = "text-ok";	
+        mensajeSubArea.className = "text-ok";
     }
 }
-

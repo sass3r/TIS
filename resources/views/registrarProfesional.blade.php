@@ -4,92 +4,97 @@
 @stop
 @section('content')
 
-  <!--div id="block-div" style="height: 50px; display: none;">
+  <div id="block-div" style="height: 50px; display: none;">
       <div>
       <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
       </div>
       <div>
       <strong>Cargando...</strong>
       </div>
-  </div-->
+  </div>
 
-  <div class="row">
-    <div class="col l6 offset-l3 s12 m12"><br>
-      <div class="card grey lighten-5">
-        <div class="card-content">
-          <div class="container">
-            <br>
-            <h5>Registrar profesional</h5>
-            <!--p>* Campos requeridos</p-->
-              <div class="row">
-                <form class="col m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('profesionales/registrar') }}">
+  <div  class="row">
+     <div class="col l6 offset-l3 s12 m12"><br>
+       <div class="card grey lighten-5">
+         <div class="card-content">
+           <div class="container">
+             <br>
+             <h5>Registrar profesional</h5>
+             <!--p>* Campos requeridos</p-->
+               <div class="row">
+                 <form class="col m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('profesionales/registrar') }}">
 
-                  {{csrf_field()}}
+                   {{csrf_field()}}
 
+                   <!-- formulario nombre -->
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="firstName" name="nomProf" method="post" type="text" class="validate" autocomplete="on" data-length="50" maxlength="50" spellcheck="true" onchange="validateProf()">
+                      <input id="firstName" name="nomProf" method="post" type="text"  pattern="[a-zA-Z]*" class="validate"  data-length="50" maxlength="50" spellcheck="true" onchange="ValidaNombre()" >
                       <label for="firstName">Nombre(s) *</label>
-                      <p class="mensaje" id="msjInvalido">Ingrese un nombre v&aacute;lido</p>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                      <!--p class="mensaje" id="msjInvalido">Ingrese un nombre v&aacute;lido</p>
+                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p-->
+                      <p class="mensaje" id="mensaje-nombre"> Ingrese un nombre v&aacute;lido</p>
                     </div>
                     <div class="col s1">
                       <i class="material-icons cancel" id="verificar-nombre">cancel</i>
                     </div>
                   </div>
-
+                  <!-- formulario  apellidos paterno y materno  -->
                   <div class="row">
                     <div class="input-field col s6">
-                      <input id="patLastname" method="post" type="text" class="validate" name="apellido_paterno" autocomplete="on" data-length="25" maxlength="25" spellcheck="true" onchange="validateProf()">
+                      <input id="patLastname" method="post" type="text" pattern="[a-zA-Z]*" class="validate" name="apellido_paterno" autocomplete="on" data-length="25" maxlength="25" spellcheck="true" onchange="validatePatLastName">
                       <label for="patLastname">Apellido Paterno *</label>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                      <p class="mensaje" id="mensaje-apellido">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-apellidoPat">cancel</i>
+                      <i class="material-icons cancel" id="icono-apellidoPat">cancel</i>
                     </div>
 
 
                     <div class="input-field col s6">
-                      <input id="matLastname" method="post" type="text" class="validate" name="apellido_materno" data-length="25" maxlength="25" spellcheck="true" autocomplete="on" onchange="validateProf()">
+                        <input id="matLastname" method="post" type="text" pattern="^[a-zA-Z]*" class="validate" name="apellido_materno" data-length="25" maxlength="25" spellcheck="true" autocomplete="on" onchange="validateMonLastName()">
                       <label for="matLastName">Apellido Materno</label>
+                      <p class="mensaje" id="apellidoMaterno">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-apellidoMat">cancel</i>
+                      <i class="material-icons cancel" id="icono-Mat">cancel</i>
                     </div>
 
                   </div>
-
+                  <!-- formulario ci y telefono -->
                   <div class="row">
                     <div class="input-field col s6">
-                      <input id="ci" method="post" type="text" oninput="validateProf()" class="validate" name="ci" data-length="15" maxlength="15" autocomplete="on">
+                      <input id="ci" method="post" type="text" pattern="[0-9]*[a-zA-Z]?" class="validate" name="ci" data-length="15" maxlength="15" autocomplete="on" onchange="validateCi()"/>
                       <label for="ci">Carnet de identidad *</label>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
+                      <p class="mensaje" id="Mensaje-ci">Este campo es obligatorio</p>
                     </div>
                     <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-ci">cancel</i>
+                          <i class="material-icons cancel" id="icono-ci">cancel</i>
                     </div>
 
                     <div class="input-field col s6">
-                      <input id="phone" method="post" type="text" oninput="validateProf()" class="validate" name="phone" data-length="8" minlength="7" maxlength="8" autocomplete="on">
+                      <input id="phone" method="post" type="text" pattern="[0-9]*" class="validate" name="phone" data-length="8" minlength="7" maxlength="8" autocomplete="on" onchange="validaTelefono()">
                       <label for="phone">Tel&eacute;fono</label>
+                      <p id='menajeTelefono'> Ingrese solo Numeros </p>
                     </div>
                     <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-nombre">cancel</i>
+                        <i class="material-icons cancel" id="iconoMensaje">cancel</i>
                     </div>
 
                   </div>
-
+                  <!-- formulario direccion -->
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="address" method="post" type="text" class="validate" name="direccion" data-length="50" maxlength="50" autocomplete="on">
+                      <input id="address" method="post" type="mail" class="validate" name="direccion" data-length="50" maxlength="50" autocomplete="on" onchange="validarDireccion()">
                       <label for="address">Direcci&oacute;n</label>
+                      <!-- no debe insertar valores como < > * + = % $ @!~ o demas caracteres esperciales-->
                     </div>
                     <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-nombre">cancel</i>
+                          <i class="material-icons cancel" id="iconoAddress">cancel</i>
                     </div>
 
                   </div>
-
+                  <!-- selector de titulo profesional -->
                   <div class="row">
                     <div class="input-field col s12" >
                       <select multiple method="post" id="titulo" name="grado_academico">
@@ -102,15 +107,13 @@
                       </select>
                     </div>
                   </div>
-
+                  <!-- formulario de fotogracia -->
                   <div class="row">
                     <div class="file-field input-field col s12">
-
                       <div class="waves-effect waves-blue btn">
                         <span>Cargar fotograf&iacute;a</span>
                           <input id="photoFile" onclick="checkFile();" method="post" type="file" name="fotografia" autocomplete="on">
                       </div>
-
 
                       <div class="file-path-wrapper">
                         <!--<span>Elegir archivo</span>-->
@@ -122,10 +125,10 @@
 
                     </div>
                   </div>
-
+                  <!-- formulario de correo electronico -->
                   <div class="row">
                     <div class="input-field col s12">
-                      <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" >
+                      <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" onchange="validaCorreo()">
                       <label for="email" data-error="wrong">Correo Electr&oacute;nico *</label>
                       <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
                     </div>
@@ -133,39 +136,8 @@
                           <i class="material-icons cancel" id="verificar-correo">cancel</i>
                     </div>
                   </div>
-
-                  <div class="row">
-                    <div class="input-field col s10">
-                      <input id="usrName" name="nombre_cuenta" method="post" type="text" class="validate" minlength="6">
-                      <label for="usrName">Nombre de usuario</label>
-                    </div>
-
-                  </div>
-
-                  <div class="row">
-                    <div class="input-field col s8">
-                      <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" >
-                      <label for="password">Contrase&ntilde;a *</label>
-                      <p class="mensaje" id="">Este campo es obligatorio</p>
-                    </div>
-                    <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-pass">cancel</i>
-                    </div>
-
-                  </div>
-
-                  <div class="row">
-                    <div class="input-field col s8">
-                      <input id="confPasswd" name="confPasswd"  method="post" type="password" class="validate" minlength="6">
-                      <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
-                    <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-conf-pass">cancel</i>
-                    </div>
-
-                  </div>
-
-                  <div class="row">
+                  <!-- formulario de perfil de usuario -->
+                  <!--div class="row">
                     <div class="input-field col s10">
                       <textarea id="textarea1" class="materialize-textarea" name="perfil"></textarea>
                       <label for="textarea1">Perfil</label>
@@ -173,9 +145,8 @@
                     <div class="col s1">
                           <i class="material-icons cancel" id="verificar-nom-usr">cancel</i>
                     </div>
-                  </div>
-
-
+                  </div-->
+                  <!-- formulario de si el docente imparte docencia en la universidad -->
                   <div class="row">
                     <div class="col s12">
                       <div class="card">
@@ -185,7 +156,7 @@
 
                           <div class="row">
                             <div class="input-field col s5">
-                              <input id="codSis"  method="post" name="cod_sis" method="post" type="text" class="validate" data-length="9" maxlength="9">
+                              <input id="codSis"  method="post" name="cod_sis" method="post" type="text" pattern="[0-9]*" class="validate" data-length="9" maxlength="9" required>
                               <label for="codSis">C&oacute;digo SIS</label>
                               <p class="mensaje" id="">Este campo es obligatorio</p>
                             </div>
@@ -199,8 +170,8 @@
                     </div>
                   </div>
 
-                  <div class="row">
-                    <!-- Switch /-->
+                  <!--div class="row">
+                     Switch
                     <div class="switch">
                       <label>
                       <h6 class="col s10">Habilitado para asignaci&oacute;n de tribunal</h6>
@@ -208,12 +179,12 @@
                       <span class="lever"></span>
                       </label>
                     </div>
-                  </div>
+                  </div -->
 
                   <div class="row">
                     <div class="col l6 m6 s6">
                       <center>
-                        <a class="waves-effect waves-blue btn" id="submit-profesional">Añadir</a>
+                        <a id="submit-profesional" class="waves-effect waves-blue btn" >Añadir</a>
                       </center>
                     </div>
                     <div class="col l6 m6 s6">
@@ -229,8 +200,6 @@
           </div>
         </div>
       </div>
-    </div>
   </div>
   <script type="text/javascript" src="{{ asset('js/profesionales/registrar.js') }}"></script>
-
 @stop

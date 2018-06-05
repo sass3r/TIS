@@ -594,4 +594,26 @@ class ControllerProyectoFinal extends Controller
         $proyectosPaginados = $proyectosEncontrados->paginate(15);
         return Response::json($proyectosPaginados,200);
     }
+
+    // public function buscarTerinados($terminoBusqueda,$pagina)
+    // {
+    //     $terminoBusqueda = $this->normaliza($terminoBusqueda);
+    //     $primerTermino = $terminoBusqueda.'%';
+    //     $segundoTermino = '%'.$terminoBusqueda.'%';
+    //     $tercerTermino = '%'.$terminoBusqueda;
+    //     $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
+    //     $proyectosEncontrados = PerfilProyecto::where('terminado',true)// exceptua proyecto terminado
+    //     ->where(function($consulta) use ($terminosClave) {
+    //         foreach($terminosClave as $terminoClave)
+    //         {
+    //             $consulta->orWhere('indice','like',$terminoClave);
+    //         }
+    //     });
+    //     Paginator::currentPageResolver(function() use ($pagina){
+    //             return $pagina;
+    //
+    //     });
+    //     $proyectosPaginados = $proyectosEncontrados->paginate(15);
+    //     return Response::json($proyectosPaginados,200);
+    // }
 }
