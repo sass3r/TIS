@@ -63,7 +63,7 @@ function validarFormulario(){
     let iconoPasswordConf = $('#verificar-conf-pass')[0];
     let validarCamposTexto = new RegExp("[a-zA-ZñíÁÍÚs]+");
     let validarCorreo = new RegExp("^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$");
-	let validarPasswd = new RegExp("^(?=\\w*\\d)(?=\\w*[A-Z])(?=\\w*[a-z])\\S{8,16}$");
+    let validarPasswd = new RegExp("^(?=\\w*\\d)(?=\\w*[A-Z])(?=\\w*[a-z])\\S{8,16}$");
     let nombreVal = nombreUsuario.val();
     let correoVal = correo.val();
     let passwordVal = password.val();
@@ -71,15 +71,15 @@ function validarFormulario(){
     let passwordConfVal = passwordConf.val();
     let validacionNombre = validarCamposTexto.test(nombreVal);
     let validacionNombreVacio = (nombreVal == "");
-	let validacionCorreo = validarCorreo.test(correoVal);
+    let validacionCorreo = validarCorreo.test(correoVal);
     let validacionCorreoVacio = (correoVal == "");
-	let validacionTamNombre = (nombreVal.length >= 6);
-	let validacionPasswd = validarPasswd.test(passwordVal);
+    let validacionTamNombre = (nombreVal.length >= 6);
+    let validacionPasswd = validarPasswd.test(passwordVal);
     let validacionPasswdVacio = (passwordVal == "");
     let validacionPasswordConf = validarPasswd.test(passwordConfVal);
     let validacionPasswdConfVacio = (passwordConfVal == "");
-	let validacionConfirmacion = (passwordVal == passwordConfVal);
-	let validacionRol = (rolVal != null);
+    let validacionConfirmacion = (passwordVal == passwordConfVal);
+    let validacionRol = (rolVal != null);
 
     if(!validacionNombreVacio){
         if(validacionNombre){
@@ -109,13 +109,13 @@ function validarFormulario(){
             mensajeNombre.innerHTML = "Nombre invalido";
         }
     }else{
-            res = res && false;
-            iconoNombre.className = "material-icons cancel";
-            iconoNombre.innerHTML = "cancel";
-            iconoNombre.style.display = "block";
-            nombreUsuario[0].className = "validate invalid";
-            mensajeNombre.className = "text-error";
-            mensajeNombre.innerHTML = "Este campo es obligatorio";
+        res = res && false;
+        iconoNombre.className = "material-icons cancel";
+        iconoNombre.innerHTML = "cancel";
+        iconoNombre.style.display = "block";
+        nombreUsuario[0].className = "validate invalid";
+        mensajeNombre.className = "text-error";
+        mensajeNombre.innerHTML = "Este campo es obligatorio";
     }
 
     if(!validacionCorreoVacio){
@@ -136,24 +136,24 @@ function validarFormulario(){
             mensajeCorreo.innerHTML = "Ingrese una dirección de correo electrónico válida";
         }
     }else{
-            res = res && false;
-            iconoCorreo.className = "material-icons cancel";
-            iconoCorreo.innerHTML = "cancel";
-            iconoCorreo.style.display = "block";
-            correo[0].className = "validate invalid";
-            mensajeCorreo.className = "text-error";
-            mensajeCorreo.innerHTML = "Este campo es obligatorio";
+        res = res && false;
+        iconoCorreo.className = "material-icons cancel";
+        iconoCorreo.innerHTML = "cancel";
+        iconoCorreo.style.display = "block";
+        correo[0].className = "validate invalid";
+        mensajeCorreo.className = "text-error";
+        mensajeCorreo.innerHTML = "Este campo es obligatorio";
     }
 
 
-	if(validacionRol){
+    if(validacionRol){
         res = res && true;
         iconoRol.className = "material-icons check";
         iconoRol.innerHTML = "check";
         iconoRol.style.display = "block";
         rol[0].className = "validate valid";
         mensajeRol.className = "text-ok";
-	}else{
+    }else{
         res = res && false;
         iconoRol.className = "material-icons cancel";
         iconoRol.innerHTML = "cancel";
@@ -161,7 +161,7 @@ function validarFormulario(){
         rol[0].className = "validate invalid";
         mensajeRol.className = "text-error";
     }
-    
+
     if(!validacionPasswdVacio){
         if(validacionPasswd){
             res = res && true;
@@ -180,13 +180,13 @@ function validarFormulario(){
             mensajePassword.innerHTML = "La contraseña debe tener entre 8 y 16 caracteres, al menos un dígito, una minúscula y una mayúscula.";
         }
     }else{
-            res = res && false;
-            iconoPassword.className = "material-icons cancel";
-            iconoPassword.innerHTML = "cancel";
-            iconoPassword.style.display = "block";
-            password[0].className = "validate invalid";
-            mensajePassword.className = "text-error"; 
-            mensajePassword.innerHTML = "Este campo es obligatorio";
+        res = res && false;
+        iconoPassword.className = "material-icons cancel";
+        iconoPassword.innerHTML = "cancel";
+        iconoPassword.style.display = "block";
+        password[0].className = "validate invalid";
+        mensajePassword.className = "text-error"; 
+        mensajePassword.innerHTML = "Este campo es obligatorio";
     }
 
     if(!validacionPasswdVacio){
@@ -207,13 +207,13 @@ function validarFormulario(){
             mensajePasswordConf.innerHTML = "Las contraseñas no coinciden";
         }
     }else{
-            res = res && false;
-            iconoPasswordConf.className = "material-icons cancel";
-            iconoPasswordConf.innerHTML = "cancel";
-            iconoPasswordConf.style.display = "block";
-            passwordConf[0].className = "validate invalid";
-            mensajePasswordConf.className = "text-error";
-            mensajePasswordConf.innerHTML = "Este campo es obligatorio";
+        res = res && false;
+        iconoPasswordConf.className = "material-icons cancel";
+        iconoPasswordConf.innerHTML = "cancel";
+        iconoPasswordConf.style.display = "block";
+        passwordConf[0].className = "validate invalid";
+        mensajePasswordConf.className = "text-error";
+        mensajePasswordConf.innerHTML = "Este campo es obligatorio";
     }
 
     return res;
