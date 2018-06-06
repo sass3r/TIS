@@ -86,15 +86,17 @@ function submitForm(){
     xmlHttpReq.open("POST",action,true);
     xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
     xmlHttpReq.onreadystatechange = function(respuesta) {
-        if (xmlHttpReq.readyState == 4) {
-            var mensaje = JSON.parse(respuesta.target.response);
-            $.unblockUI();
-            console.log('exito');
-            modal.modal();
-            modal.modal('open');
-            console.log(mensaje);
-            modal_titulo.innerHTML = mensaje.titulo;
-            modal_mensaje.innerHTML = mensaje.mensaje;
+        if(xmlHttpReq.readyState == 4 && xmlHttpReq.status == 200){
+            if(respuesta.target.response != undefined && respuesta.target.response != "" ){
+                let mensaje = JSON.parse(respuesta.target.response);
+                $.unblockUI();
+                console.log('exito');
+                modal.modal();
+                modal.modal('open');
+                console.log(mensaje);
+                modal_titulo.innerHTML = mensaje.titulo;
+                modal_mensaje.innerHTML = mensaje.mensaje;
+            }
         }
     }
     $.blockUI({
@@ -114,11 +116,13 @@ function search(termino){
     url += termino;
     console.log(url);
     xhttp.onreadystatechange = function(data) {
-        response = data.target.response;
-        if(response !=""){
-            response = JSON.parse(data.target.response);
-            dataArray = response.data;
-            procesarAreas(dataArray);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            response = data.target.response;
+            if(response != undefined && response !=""){ 
+                response = JSON.parse(response);
+                dataArray = response.data;
+                procesarAreas(dataArray);
+            }
         }
     };
     xhttp.open("GET",url,true);

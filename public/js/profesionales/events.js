@@ -45,16 +45,18 @@ function submitForm(){
     let action = "http://localhost:8000/profesionales/asignar-area";
     xmlHttpReq.open("POST",action,true);
     xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-    xmlHttpReq.onreadystatechange = function(respuesta) {
-        if (xmlHttpReq.readyState == 4) {
-            var mensaje = JSON.parse(respuesta.target.response);
-            $.unblockUI();
-            console.log('exito');
-            modal.modal();
-            modal.modal('open');
-            console.log(mensaje);
-            modal_titulo.innerHTML = mensaje.titulo;
-            modal_mensaje.innerHTML = mensaje.mensaje;
+    xmlHttpReq.onreadystatechange = function(respuesta) { 
+        if(xmlHttpReq.readyState == 4 && xmlHttpReq.status == 200){
+            if(respuesta.target.response != undefined){
+                var mensaje = JSON.parse(respuesta.target.response);
+                $.unblockUI();
+                console.log('exito');
+                modal.modal();
+                modal.modal('open');
+                console.log(mensaje);
+                modal_titulo.innerHTML = mensaje.titulo;
+                modal_mensaje.innerHTML = mensaje.mensaje;
+            }
         }
     }
     $.blockUI({
@@ -88,13 +90,17 @@ function search(termino,modelo){
     url += termino;
     console.log(url);
     xhttp.onreadystatechange = function(data) {
-        response = JSON.parse(data.target.response);
-        dataArray = response.data;
-        console.log(dataArray);
-        if(modelo == "areas")
-            procesarAreas(dataArray);
-        if(modelo == "profesionales")
-            procesarProfesionales(dataArray);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                response = JSON.parse(data.target.response);
+                dataArray = response.data;
+                console.log(dataArray);
+                if(modelo == "areas")
+                    procesarAreas(dataArray);
+                if(modelo == "profesionales")
+                    procesarProfesionales(dataArray);
+            }
+        }
     };
     xhttp.open("GET",url,true);
     xhttp.send();

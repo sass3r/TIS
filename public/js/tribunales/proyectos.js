@@ -7,7 +7,7 @@ $(document).ready(function(){
     let entradaTexto = $('#idProy');
     botonBuscar.click(function(){
         buscar(entradaTexto.val());
-    }); 
+    });
 });
 
 function buscar(cadena){
@@ -16,13 +16,17 @@ function buscar(cadena){
     let urlPagina = url + '/1';
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                modelProyectos = json;
-                console.log(json);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            console.log("funcion asincrona");
+            console.log(data);
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelProyectos = json;
+                    console.log(json);
+                }
             }
         }
     };
@@ -79,7 +83,9 @@ function generarPaginador(){
         a.innerHTML = i;
         let $li = $(li);
         $li.click(function(){
+            let href = location.origin + location.pathname + "#";
             mostrarPagina(i);
+            location.href = href;
         });
         li.appendChild(a);
         paginadorElement.appendChild(li);

@@ -28,24 +28,27 @@ $(document).ready(function(){
             xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
             xmlHttpReq.onreadystatechange = function(respuesta) {
                 if (xmlHttpReq.readyState == 4) {
-                    var mensaje = JSON.parse(respuesta.target.response);
-                    var repetidos = mensaje.repetidos;
-                    $.unblockUI();
-                    console.log('exito');
-                    modal.modal();
-                    modal.modal('open');
-                    console.log(mensaje);
-                    modal_titulo.innerHTML = mensaje.titulo;
-                    modal_mensaje.innerHTML = mensaje.mensaje;
-                    if(repetidos != undefined){
-                        if(repetidos.length > 0){
-                            modal_titulo.innerHTML = "Error";
-                            var buffer = "El archivo ya ha sido migrado en el sistema anteriormente";
-                            /*repetidos.forEach(function(repetido){
-                                buffer += repetido.repetido + "<br/>";
-                            });
-                            */
-                            modal_mensaje.innerHTML = buffer;
+                    console.log(respuesta);
+                    if(respuesta.target.response != undefined){
+                        var mensaje = JSON.parse(respuesta.target.response);
+                        var repetidos = mensaje.repetidos;
+                        $.unblockUI();
+                        console.log('exito');
+                        modal.modal();
+                        modal.modal('open');
+                        console.log(mensaje);
+                        modal_titulo.innerHTML = mensaje.titulo;
+                        modal_mensaje.innerHTML = mensaje.mensaje;
+                        if(repetidos != undefined){
+                            if(repetidos.length > 0){
+                                modal_titulo.innerHTML = "Error";
+                                var buffer = "El archivo ya ha sido migrado en el sistema anteriormente";
+                                /*repetidos.forEach(function(repetido){
+                                    buffer += repetido.repetido + "<br/>";
+                                });
+                                */
+                                modal_mensaje.innerHTML = buffer;
+                            }
                         }
                     }
                 }
