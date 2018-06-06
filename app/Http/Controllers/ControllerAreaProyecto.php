@@ -18,14 +18,14 @@ use Response;
 
 class ControllerAreaProyecto extends Controller
 {
-    public function procesarAreaProyecto($excel, &$mensaje)
+    public function procesarAreaProyecto($excel)
     {
         // dd($excel);
         $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
         // dd($validacionExcelAreaProyecto);
         if($validacionExcelAreaProyecto)
         {
-            $this->migrar($excel,$mensaje);
+            $this->migrar($excel);
         }
     }
 
@@ -52,7 +52,7 @@ class ControllerAreaProyecto extends Controller
         return $respuesta;
     }
 
-    public function migrar($excel, &$mensaje)
+    public function migrar($excel)
     {
           $repetidos = array();
           // dd($excel);
@@ -63,7 +63,7 @@ class ControllerAreaProyecto extends Controller
                 $existe = $this->existe($lista);
                 //dd($existe);
                 if($existe == false){
-                  $this->insertarAreaProyecto($lista, $mensaje);
+                  $this->insertarAreaProyecto($lista);
                 }
               }
               else{
@@ -71,7 +71,7 @@ class ControllerAreaProyecto extends Controller
               }
          }
     }
-    public function insertarAreaProyecto($lista, &$mensaje){
+    public function insertarAreaProyecto($lista){
       $areaProyecto = new AreaProyecto;
       $areaProyecto->proyecto_id = $lista->cod_tes;
       $areaProyecto->area_id = $lista->cod_are;

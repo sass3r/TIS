@@ -42,7 +42,7 @@ class ControllerProyectoFinal extends Controller
 
     public function importarExcelCarrera(Request $request)
     {
-        //set_time_limit(300);
+        set_time_limit(300);
         $mensaje =Array();
         if($request->hasFile('excel'))
         {
@@ -81,8 +81,8 @@ class ControllerProyectoFinal extends Controller
                       $areaProyecto = new ControllerAreaProyecto;
                       $proyectoTutor = new ControllerProyectoTutor;
                       $proyectoEstudiante = new ControllerProyectoEstudiante;
-                      $areaProyecto->procesarAreaProyecto($excelAreaProyecto, $mensaje);
-                      $proyectoTutor->procesarProyectoTutor($excelProyectoTutor, $mensaje);
+                      $areaProyecto->procesarAreaProyecto($excelAreaProyecto);
+                      $proyectoTutor->procesarProyectoTutor($excelProyectoTutor);
                       $proyectoEstudiante->procesarProyectoEstudiante($excelProyectoEstudiante);
                       $this->relacionarProfesionalTutor();
                   }
@@ -106,7 +106,7 @@ class ControllerProyectoFinal extends Controller
         else{
           $mensaje = array("titulo"=>"Error","mensaje"=>"No se envio el archivo");
         }
-        return $mensaje;
+        return Response::json($mensaje);
     }
 
     private function validarExcelProyecto($hojaExcel)
@@ -201,21 +201,21 @@ class ControllerProyectoFinal extends Controller
                 $existe = $this->existe($lista);
 
                 if($existe == false){
-                  $this->insertarproyecto($lista, $mensaje);
+                  $this->insertarproyecto($lista);
                 }
                 else{
                   $cadena = "Repetido  :".$lista->codigo_tesis."  ".$lista->nombre;
                   array_push($repetidos, array('repetido'=>$cadena));
-                  $mensaje = array('titulo'=>"Error",'mensaje'=>"El archivo ya ha sido migrado en el sistema anteriormente", 'repetido'=>$repetidos);
                 }
               }
               else{
                 break;
               }
          }
-         return $mensaje;
+         $mensaje = array('titulo'=>"Correcto",'mensaje'=>"Proceso Completado", 'repetidos'=>$repetidos);
+         //return $mensaje;
     }
-    public function insertarproyecto($lista,&$mensaje){
+    public function insertarproyecto($lista){
       $proyecto = new PerfilProyecto;
       $proyecto->id = $lista->codigo;
       $proyecto->codigo_proyecto = $lista->codigo_tesis;
@@ -235,8 +235,7 @@ class ControllerProyectoFinal extends Controller
       $proyecto->area_emp = $lista->cod_are_emp;
       $proyecto->objetivo_general = $lista->objetivo_gral;
       $proyecto->save();
-      $mensaje = array('titulo'=>"Correcto",'mensaje'=>"Proceso Completado");
-      return $mensaje;
+      //return $mensaje;
     }
 
     public function existe($lista){
@@ -340,7 +339,7 @@ class ControllerProyectoFinal extends Controller
                        }
                        else
                        {
-                           Log::info("Caso longitud segundo nombre diferente " . var_dump($tutor));
+                           Log::info("Caso longitud segundo nombre diferente");
                            Log::info("Segundos nombres: " . $profSegundoNombre . " " . $tutorSegundoNombre);
 
                            $inicialProf = $profSegundoNombre{0};

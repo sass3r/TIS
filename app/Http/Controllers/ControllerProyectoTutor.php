@@ -15,16 +15,16 @@ use Log;
 
 class ControllerProyectoTutor extends Controller
 {
-  public function procesarProyectoTutor($excel,&$mensaje)
+  public function procesarProyectoTutor($excel)
   {
     // dd($excel);
     $validacionExcelProyectoTutor = $this->validarExcelProyectoTutor($excel);
     // dd($validacionExcelProyectoTutor);
     if($validacionExcelProyectoTutor)
     {
-        $this->migrar($excel,$mensaje);
+        $this->migrar($excel);
     }
-    return $mensaje;
+    //return $mensaje;
   }
 
   private function validarExcelProyectoTutor($hojaExcel)
@@ -54,7 +54,7 @@ class ControllerProyectoTutor extends Controller
       return $respuesta;
   }
 
-  public function migrar($excel,&$mensaje)
+  public function migrar($excel)
   {
         $repetidos = array();
         foreach ($excel as $lista)
@@ -64,7 +64,7 @@ class ControllerProyectoTutor extends Controller
               $existe = $this->existe($lista);
               if($existe == false)
               {
-                $this->insertarTutorProyecto($lista, $mensaje);
+                $this->insertarTutorProyecto($lista);
               }
 
             }
@@ -74,7 +74,7 @@ class ControllerProyectoTutor extends Controller
        }
   }
 
-  public function insertarTutorProyecto($lista,&$mensaje){
+  public function insertarTutorProyecto($lista){
     $tutorProyecto = new ProyectoTutor;
     $tutorProyecto->proyecto_id = $lista->cod_tes;
     $tutorProyecto->tutor_id = $lista->cod_res;
