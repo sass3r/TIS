@@ -37,7 +37,7 @@
 			@endcan
             <!-- Dropdown Trigger -->
             @can ('opcion-login')
-            <li><a class="dropdown-button" href="#!" data-activates="dropdown2">{{$nombreUsuario}}<i class="material-icons right">perm_identity</i></a></li>
+            <li><a class="dropdown-button" href="#!" data-activates="dropdown2">{{Auth::user()->name}}<i class="material-icons right">perm_identity</i></a></li>
             @endcan
           </ul>
         </div>
