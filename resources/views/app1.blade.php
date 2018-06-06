@@ -35,11 +35,8 @@
             <li><a href="/gestorDatos">Gestor de datos</a></li>
 			      @endcan
             @can ('opcion-login')
-
-            <li><a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">{{Auth::user()->name}}<i class="material-icons right">perm_identity</i></a></li>
             <li>
-              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">{{$nombreUsuario}}
-              <i class="material-icons right">perm_identity</i>
+              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">{{Auth::user()->name}}<i class="material-icons right">perm_identity</i>
               </a>
             </li>
             @endcan
@@ -64,4 +61,3 @@
     </div>
   </footer>
 </html>
- 
