@@ -24,9 +24,7 @@ $(document).ready(function(){
 });
 
 function registrarTribunal(profId,proyId,profNombre){
-    let inputProf = $('#profesional');
     let inputProy = $('#proyecto');
-    inputProf.val(profId);
     inputProy.val(proyId);
     idProyectoFinal=proyId;
     console.log(profId);
@@ -42,6 +40,7 @@ function registrarTribunal(profId,proyId,profNombre){
       }
     }
     else {
+
       alert("tribunales maximos");
     }
     //submitForm();
@@ -57,7 +56,9 @@ function subirFormulario(){
       alert("minimo 3 tribunales");
     }
     else {
-      alert("proyecto :"+idProyectoFinal+" profesionales : "+idTribunales);
+      let inputProf = $('#tribunalform');
+      inputProf.val(idTribunales.toString());
+      submitForm();
     }
     //pasar el formulario
 }

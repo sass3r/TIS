@@ -98,7 +98,7 @@
 
                 <form name="formAsignacion"style="display: none;">
                     {{csrf_field()}}
-                    <input id="profesional" name="profesional_id" type="number">
+                    <input id="tribunalform" name="tribunal_final" type="text">
                     <input id="proyecto" name="proyecto_id" type="number">
                 </form>
 

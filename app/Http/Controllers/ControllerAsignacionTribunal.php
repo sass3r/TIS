@@ -26,28 +26,31 @@ class ControllerAsignacionTribunal extends Controller
 {
     public function crear(Request $proyecto){
         $mensaje = Array();
-		$proyectoId = $proyecto->proyecto_id;
-        $profId = $proyecto->profesional_id;
-        Log::info("registrando asignacion " .$proyectoId . " " . $profId);
-        $existe = $this->existeAsignacion($proyectoId,$profId,$mensaje);
-        if($existe == null){
-          if($this->verificarNumeroTribunales($proyectoId)){
-              Log::info("registrando asignacion " .$proyectoId . " " . $profId);
-              $asignaTribual = new AsignaTribunal;
-              $asignaTribual->proyecto_id = $proyecto->proyecto_id;
-              $asignaTribual->profesional_id = $proyecto->profesional_id;
-              $asignaTribual->renuncia = false;
-              $asignaTribual->save();
-              $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada");
+		    $proyectoId = $proyecto->proyecto_id;
+        $listaProfId =array_map('intval', explode(',', $proyecto->tribunal_final));
+        foreach ($listaProfId as $profId) {
+          Log::info("registrando asignacion " .$proyectoId . " " . $profId);
+          $existe = $this->existeAsignacion($proyectoId,$profId,$mensaje);
+          if($existe == null){
+            if($this->verificarNumeroTribunales($proyectoId)){
+                Log::info("registrando asignacion " .$proyectoId . " " . $profId);
+                $asignaTribual = new AsignaTribunal;
+                $asignaTribual->proyecto_id = $proyecto->proyecto_id;
+                $asignaTribual->profesional_id = $profId;
+                $asignaTribual->renuncia = false;
+                $asignaTribual->save();
+                $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada");
+            }
+            else
+            {
+              $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados");
+            }
           }
           else
           {
-            $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados");
+            $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya esta asignado");
           }
-        }
-        else
-        {
-          $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya esta asignado");
+
         }
         return Response::json($mensaje);
     }
@@ -115,19 +118,5 @@ class ControllerAsignacionTribunal extends Controller
       return $profesional;
     }
     //Revise el id dl profesional nos muestra su carga horaria y sus proyectos
-    public function cargaHoraria($profesionalId){
-       $cantidadProyectos = 0;
-       $proyectoAsignado = AsignaTribunal::where('profesional_id',$profesionalId)
-                                          ->where('renuncia',false)->get(['proyecto_id'])->toArray();
-
-       if($proyectoAsignado != []){
-        //  dd($proyectoAsignado);
-         $proyectos = PerfilProyecto::whereIn('id',$proyectoAsignado)
-                                    ->where('estado',false)->get()->toArray();
-         $cantidadProyectos = count($proyectos);
-        //  dd($cantidadProyectos);
-        //  dd($proyectos);
-       }
-       return view('tribunalAsuCargo',,compact($proyectoAsignado,$cantidadProyectos));
-    }
+//
   }
