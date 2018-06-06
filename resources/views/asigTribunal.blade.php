@@ -1,18 +1,28 @@
 @extends('app1')
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
+  
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
+    </div>
+    <div class="modal-footer">
+      <a href="/profesionales/asignar-area" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+    </div>
+  </div>
+
 	<div class="row">
     <div class="col l8 offset-l2 s12 m12">
-
         <div class="row">
-
           <h1>Asignaci&oacute;n de tribunal</h1>
 
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
-            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
+            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100" required="Inserte el nombre del proyecto o nombre del estudiante a buscar"/>
             <label for="idProy">Inserte el nombre del proyecto o nombre del estudiante a buscar</label>
           </div>
           <div class="col s2 m2">

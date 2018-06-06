@@ -6,7 +6,7 @@
   <main>
     <div class="row">
       <div class="mainPic col l5 offset-l1 m12 s12 ">
-          <br><br><br><br><br>
+          <br><br><br><br>
           <center>
             <img src="images/main.png">
             <h1>Sistema de asignaci&oacute;n de tribunales para proyectos finales de grado</h1>
@@ -24,9 +24,9 @@
         <br><br><br>
         <div class="card-panel grey lighten-5">
           <div class="card-content">
-            <div class="container"> 
-              
-              <h2>Iniciar sesi&oacute;n</h2>
+            <div class="container"><br> 
+              <div class="row">
+                <h2>Iniciar sesi&oacute;n</h2>
               <!--p>* Campos requeridos</p-->
                 <div class="row">
                   <form class="col m12 s12" name="form-login" id="form-prof" method="post" autocomplete="on" action="{{ url('auth/login') }}">
@@ -47,15 +47,21 @@
                     </div>
 
                     <div class="row">
+                      <div class="col l12 m12 s12">
+                        <a href="recupCuenta">¿Olvid&oacute; su contraseña?</a>
+                      </div>
+                    </div><br>
+
+                    <div class="row">
                       <div class="col l12 m6 s6">
                         <center>
                           <button class="waves-effect waves-blue btn" type="submit" id="validar-sesion">Acceder</button>
                         </center>
                       </div>
                     </div> 
-
                   </form>
-                </div> 
+                </div>
+              </div> 
             </div>      
           </div>
         </div>
