@@ -3,7 +3,7 @@
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 @stop
 @section('content')
-	
+
   <div id="modal" class="modal">
       <div class="modal-content">
         <h4 id="titulo">Titulo</h4>
@@ -29,7 +29,7 @@
       <div class="col l7 s12 m12">
         <br>{{csrf_field()}}
         <h1>Proyectos asignados a profesional</h1>
-          
+
   	    <div class="row">
   	      <div class="input-field col l9 s10 m10">
   	        <i class="material-icons prefix">search</i>
@@ -76,6 +76,8 @@
                     <td></td>
                   </tr>
   							</tbody-->
+                <tbody = id="tBody">
+                </tbody>
               </table>
 
               <form name="formAsignacion"style="display: none;">
@@ -105,4 +107,5 @@
     </div>
   </div>
 </div>
+<script type="text/javascript" src="{{ asset('js/proyectos/proyectos.js') }}"></script>
 @stop

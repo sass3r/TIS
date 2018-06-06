@@ -81,7 +81,7 @@
   									</tbody>
 
                     <tbody id="tBody">
-                    </tbody-->
+                    </tbody>
                   </table>
 
                   <form name="formAsignacion"style="display: none;">
