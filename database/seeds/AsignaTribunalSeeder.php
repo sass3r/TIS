@@ -12,6 +12,27 @@ class AsignaTribunalSeeder extends Seeder
     public function run()
     {
       DB::table('asigna_tribunales')->insert([
+        'profesional_id' => 4,
+        'proyecto_id' => 244,
+        'renuncia'=> false,
+        'created_at'=>'2018-05-15 23:35:16',
+        'updated_at'=>'2018-05-15 23:35:16'
+      ]);
+      DB::table('asigna_tribunales')->insert([
+        'profesional_id' => 3,
+        'proyecto_id' =>  250,
+        'renuncia'=> false,
+        'created_at'=>'2018-05-15 23:35:16',
+        'updated_at'=>'2018-05-15 23:35:16'
+      ]);
+      DB::table('asigna_tribunales')->insert([
+        'profesional_id' => 2,
+        'proyecto_id' => 254,
+        'renuncia'=> false,
+        'created_at'=>'2018-05-15 23:35:16',
+        'updated_at'=>'2018-05-15 23:35:16'
+      ]);
+      DB::table('asigna_tribunales')->insert([
         'profesional_id' => 1,
         'proyecto_id' => 211,
         'renuncia'=> false,

@@ -117,6 +117,43 @@ class ControllerAsignacionTribunal extends Controller
       }
       return $profesional;
     }
+
+    public function buscarProfesional($nombreProfesional){
+        $proyectos = Array();
+        $nombreProfesional = $this->normaliza($nombreProfesional);
+        $profesional = Profesional::where('indice',$nombreProfesional)->get()->last();
+        if($profesional != null){
+          dd($profesional->id);
+          $idProfesional = $profesional->id;
+          $proyectosProfesional = $this->cargaHoraria($idProfesional);
+          dd($proyectosProfesional);
+          $proyectos = $proyectosProfesional;
+        }
+        return Response::json($proyectos,200);//->paginate(10);
+    }
+
     //Revise el id dl profesional nos muestra su carga horaria y sus proyectos
 //
+    public function cargaHoraria($profesionalId){
+       $cantidadProyectos = 0;
+       $proyectos = Array();
+       $proyectoAsignado = AsignaTribunal::where('profesional_id',$profesionalId)
+                                          ->where('renuncia',false)->get(['proyecto_id'])->toArray();
+
+       if($proyectoAsignado != []){
+         $proyectos = PerfilProyecto::whereIn('id',$proyectoAsignado)
+                                    ->where('terminado',false)->get()->toArray();
+       }
+       return $proyectos;
+      //  return view('tribunalAsuCargo',compact($proyectoAsignado,$cantidadProyectos));
+    }
+    public function normaliza ($cadena)
+    {
+        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
+        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
+        $cadena = utf8_decode($cadena);
+        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
+        $cadena = strtolower($cadena);
+        return utf8_encode($cadena);
+    }
   }

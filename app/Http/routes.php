@@ -18,7 +18,7 @@ Route::get('/', function () {
     if(Auth::guest()){
         return Redirect::to('login');
     } else {
-        return Redirect::to('inicio'); 
+        return Redirect::to('inicio');
     }
 });
 
@@ -28,7 +28,7 @@ Route::get('inicio', function () {
     } else {
     	$usuario = Auth::user();
     	$nombreUsuario = $usuario->name;
-        return view('inicio',compact('nombreUsuario')); 
+        return view('inicio',compact('nombreUsuario'));
     }
 });
 
@@ -221,8 +221,8 @@ Route::get('proyectosAsignados',function(){
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
 Route::get('renuncia/{tituloproyecto}','ControllerAsignacionTribunal@renunciaTribunal');// exceptua renuncia
 Route::get('profesional-proyecto/{codigo}','ControllerProfesional@proyectosDeprofesional');
-Route::get('mostrar-renuncia/{idProfesional}','ControllerRenunciaTribunal@renunciaProyectoProfesional');
-Route::get('carga-horaria/{idProfesional}','ControllerAsignacionTribunal@cargaHoraria');
+Route::get('renuncia/proyecto/{nomProfesional}','ControllerRenunciaTribunal@buscarProfesional');
+Route::get('carga/profesional/{nomProfesional}','ControllerAsignacionTribunal@buscarProfesional');
 /****************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
@@ -232,6 +232,9 @@ Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarExcel');
 Route::post('import-profesional', 'ControllerProfesional@importarExcel');
+//*****************************************************************************
+//Route::get('profesionales/renuncia/{param}','ControllerRenunciaTribunal@renunciaProyectoProfesional');
+
 //*****************************************************************************
 //Migracion de Proyectos
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
