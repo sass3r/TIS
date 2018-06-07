@@ -81,17 +81,20 @@ class ControllerOfertaTribunal extends Controller
       $oferta2 =$this->exceptuarTutores($nombreProy->titulo)
                 ->select('*')
                 ->orderBy('apellido_paterno')->paginate(10);
-      try {
+        try {
+        $arrayProy[] = $idProy;   
         $tribunal =\DB::table('asigna_tribunales')
                   ->select('profesional_id')
-                  ->whereIn('area_id',$idProy);
-        $nombresTribunal = $this->exceptuarTutores($nombreProy->titulo)
+                  ->whereIn('proyecto_id',$arrayProy)->get();
+        $idTribunales = json_decode(json_encode($tribunal), true); 
+        /*$nombresTribunal = $this->exceptuarTutores($nombreProy->titulo)
                     ->select('*')
-                    ->whereIn('id',$tribunal);
+                    ->whereIn('id',$tribunal);*/
+		$nombresTribunal=\DB::table('profesionales')->select('*')->whereIn('id',$idTribunales)->get();
       } catch (\Exception $e) {
 
       }
-      return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante'));
+      return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal'));
 
     }
     public function exceptuarTutores($tituloProyecto)
