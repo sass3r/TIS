@@ -184,6 +184,9 @@
               <div class="container" id="tribunal">
                   <br>
                   <h6>Tribunal Asignado</h6>
+                  @foreach ($nombresTribunal as $nobTribunal)
+                    <p id="valTribunal"> {{$nobTribunal->nombre}}</p>
+                  @endforeach
               </div>
               <div class="container" id="tribunal">
                   <button type="button" name="button" class="btn" onclick="subirFormulario()">Terminar </button>

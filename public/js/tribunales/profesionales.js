@@ -21,6 +21,7 @@ $(document).ready(function(){
         });
     }
 	verificarEstudianteTutor();
+  verificarTribunal();
 
 });
 
@@ -108,6 +109,10 @@ function eliminarProf(id,iconoId){
     idTribunales.splice(idTribunales.indexOf(id),1);
     tribunalMax = tribunalMax - 1;
     console.log(idTribunales);
+
+}
+function verificarTribunal(){
+    tribunalMax= $('#valTribunal').length;
 
 }
 function subirFormulario(){
