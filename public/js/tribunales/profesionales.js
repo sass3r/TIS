@@ -20,6 +20,7 @@ $(document).ready(function(){
             registrarTribunal(profId,proyId,profNombre);
         });
     }
+	verificarEstudianteTutor();
 
 });
 
@@ -43,6 +44,27 @@ function registrarTribunal(profId,proyId,profNombre){
       mensaje("Error","Tribunales maximos");
     }
     //submitForm();
+}
+
+function verificarEstudianteTutor(){
+	let estudiante = $('#estudiante')[0];
+	let tutor = $('#tutor')[0];
+	let estudianteInner = estudiante.innerHTML;
+	let tutorInner = tutor.innerHTML;
+	let verificacionEstudiante = (estudianteInner == "undefined");
+	let verificacionTutor = (tutorInner == "undefined undefined undefined");
+	if(verificacionEstudiante || verificacionTutor){
+		if(verificacionEstudiante && verificacionTutor){
+			mensaje("Advertencia","El proyecto a asignar no cuenta con un estudiante y tutor");
+		}else{
+			if(verificacionEstudiante){
+				mensaje("Advertencia","El proyecto a asignar no cuenta con un estudiante");
+			}
+			if(verificacionTutor){
+				mensaje("Advertencia","El proyecto a asignar no cuenta con un tutor");
+			}
+		}
+	}
 }
 
 function mensaje(titulo,contenido){
