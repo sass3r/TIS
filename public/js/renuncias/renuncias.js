@@ -34,7 +34,7 @@ function buscar(cadena){
     setTimeout(function(){
         mostrarResultados();
 
-    },90);
+    },1000);
 }
 function mostrarResultados(){
     console.log("mostrando resultados");

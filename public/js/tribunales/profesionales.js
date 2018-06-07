@@ -111,7 +111,7 @@ function eliminarProf(id,iconoId){
 
 }
 function verificarTribunal(){
-    let tribunales = $(".tribunalMember"); 
+    let tribunales = $(".tribunalMember");
     tribunalMax = tribunales.length;
     for(let i = 0;i < tribunalMax;i++){
         let elementoTribunal = tribunales[i];
@@ -191,7 +191,7 @@ function buscar(cadena){
     setTimeout(function(){
         mostrarResultados();
 
-    },90);
+    },1000);
 }
 
 function mostrarResultados(){

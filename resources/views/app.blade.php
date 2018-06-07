@@ -44,7 +44,7 @@
         <ul id="dropdown1" class="dropdown-content">
           <li><a href="#!" class="red-text">Editar cuenta</a></li>
           <li class="divider"></li>
-          <li><a href="auth/logout" class="red-text">Cerrar sesi&oacute;n</a></li>
+          <li><a href="http://localhost:8000/auth/logout" class="red-text">Cerrar sesi&oacute;n</a></li>
         </ul>
        </nav>
     </header>

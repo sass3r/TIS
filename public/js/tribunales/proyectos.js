@@ -37,14 +37,14 @@ function buscar(cadena){
         mostrarResultados();
         limpiarPaginador();
         generarPaginador();
-        resaltarNumeroPagina(paginaActual,true); 
-    },90);
+        resaltarNumeroPagina(paginaActual,true);
+    },1000);
 }
 
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProyectos = $('#tBody')[0];
-    tablaProyectos.innerHTML = ""; 
+    tablaProyectos.innerHTML = "";
     let proyectos = modelProyectos.data;
     console.log(proyectos);
     for(let proyecto of proyectos){
@@ -128,11 +128,11 @@ function resaltarNumeroPagina(idPagina,activar){
     if(activar){
         li.className = "waves-effect active";
     }else{
-        li.className = "waves-effect"; 
+        li.className = "waves-effect";
     }
 }
 
-function limpiarPaginador(){ 
+function limpiarPaginador(){
     let paginador = $('.pagination')[0];
-    paginador.innerHTML = ""; 
+    paginador.innerHTML = "";
 }
