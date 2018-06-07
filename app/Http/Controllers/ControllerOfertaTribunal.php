@@ -102,7 +102,7 @@ class ControllerOfertaTribunal extends Controller
       $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
       $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
       $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
-      if($idExceptionTutor != []){
+      if($idExceptionTutor != [] && count($idExceptionTutor) < 2){
         $profesional = Profesional::where('id','<>',$idExceptionTutor);
       }
       else{
