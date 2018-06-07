@@ -81,12 +81,12 @@ function validarFormularioProfesional(){
   // validacion de apellido paterno
   validacion = validarCamposTexto.test(apellidoPaternoProfesionalVal);
    if(validacion){
-      res = res && true;
-      iconoApellidoPaternoProfesional.className = "material-icons prefix check";
-      iconoApellidoPaternoProfesional.innerHTML = "check";
-      iconoApellidoPaternoProfesional.style.display = "block";
-      apellidoPaternoProfesional[0].className = "validate valid";
-      mensajeApellidoPaternoProfesional.className = "text-ok";
+    res = res && true;
+    iconoApellidoPaternoProfesional.className = "material-icons prefix check";
+    iconoApellidoPaternoProfesional.innerHTML = "check";
+    iconoApellidoPaternoProfesional.style.display = "block";
+    apellidoPaternoProfesional[0].className = "validate valid";
+    mensajeApellidoPaternoProfesional.className = "text-ok";
   }else{
     res = res && false;
     iconoApellidoPaternoProfesional.className = "material-icons sufix cancel";
@@ -165,6 +165,24 @@ function validarFormularioProfesional(){
    email[0].className = "validate invalid";
    mensajeEmail.className = "text-error";
  }
+
+  //validacion de selector para titulos academicos
+  if(select.val() != null){
+      res = res && true;
+      iconoSelect.className = "material-icons check";
+      iconoSelect.innerHTML = "check";
+      iconoSelect.style.display = "block";
+      selectInput.className = "select-dropdown valid";
+      mensajeSelect.className = "text-ok";
+  }else{
+      res = res && false;
+      iconoSelect.className = "material-icons cancel";
+      iconoSelect.innerHTML = "cancel";
+      iconoSelect.style.display = "block";
+      selectInput.className = "select-dropdown invalid";
+      mensajeSelect.className = "text-error";
+  }
+
   return false;
 }
 function validaApellidoMaterno(apellidoMaterno){
@@ -318,5 +336,4 @@ function validaCorreo(){
     correo[0].className = "validate valid";
     mensajeCorreo.className = "text-ok";
   }
-
 }

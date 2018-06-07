@@ -20,7 +20,7 @@ $(function() {
         }
        else
            alert('Fecha invalida. La fecha no debe sobrepasar la fecha actual');
-    });
+});
 
     function isDate(txtDate){
         var currVal = txtDate;

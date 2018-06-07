@@ -24,7 +24,8 @@
   </div>-->
   
   <div class="row"> 
-    <div class="col l4 offset-l4 s12 m12"><br>
+    <div class="col l4"></div>
+    <div class="col l5 s12 m12"><br>
       <div class="card grey lighten-5">
         <div class="card-content">
           <div class="container"><br>

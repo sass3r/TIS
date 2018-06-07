@@ -46,11 +46,11 @@
                       </div>
                     </div>
 
-                    <div class="row">
+                    <!--div class="row">
                       <div class="col l12 m12 s12">
                         <a href="recupCuenta">¿Olvid&oacute; su contraseña?</a>
                       </div>
-                    </div><br>
+                    </div--><br>
 
                     <div class="row">
                       <div class="col l12 m6 s6">

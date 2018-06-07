@@ -22,8 +22,9 @@
 
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
-            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100" required="Inserte el nombre del proyecto o nombre del estudiante a buscar"/>
-            <label for="idProy">Inserte el nombre del proyecto o nombre del estudiante a buscar</label>
+            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100" required="Inserte el nombre del proyecto"/>
+            <label for="idProy">Inserte el nombre del proyecto a buscar</label>
+            <!--o nombre del estudiante a buscar-->
           </div>
           <div class="col s2 m2">
             <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
@@ -69,8 +70,8 @@
         </div>
     </div>
   </div>
-  <div class="fixed-action-btn">
-  <a class="btn-floating btn-large red">
+  <!--div class="fixed-action-btn">
+  <a class="btn-floating btn-large red">Subir
     <i class="large material-icons">mode_edit</i>
   </a>
   <ul>
@@ -79,7 +80,6 @@
     <li><a class="btn-floating green"><i class="material-icons">publish</i></a></li>
     <li><a class="btn-floating blue"><i class="material-icons">attach_file</i></a></li>
   </ul>
-</div>
-        
+</div--> 
   <script type="text/javascript" src="{{ asset('js/tribunales/proyectos.js') }}"></script>
 @stop
