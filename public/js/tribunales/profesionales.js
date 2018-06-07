@@ -32,7 +32,7 @@ function registrarTribunal(profId,proyId,profNombre){
       if (!idTribunales.includes(profId)) {
         idTribunales.push(profId);
         console.log(idTribunales);
-        aderirTrubunal(profNombre);
+        aderirTrubunal(profNombre,profId);
         tribunalMax = tribunalMax+1;
       }
       else {
@@ -45,11 +45,24 @@ function registrarTribunal(profId,proyId,profNombre){
     }
     //submitForm();
 }
-function aderirTrubunal(profNombre){
+function aderirTrubunal(profNombre,profId){
     let profTag = document.createElement("p");
+    let atr = document.createAttribute('id');
+    let profClick = document.createAttribute('onClick');
+    atr.value=profId;
+    profClick.value='eliminarProf(id)';
+    profTag.setAttributeNode(atr);
+    profTag.setAttributeNode(profClick);
     profTag.innerText=profNombre;
     let cont = document.getElementById("tribunal")
     cont.appendChild(profTag);
+}
+function eliminarProf(id){
+    $('#'+id).remove();
+    idTribunales.splice(idTribunales.indexOf(id),1);
+    tribunalMax = tribunalMax - 1;
+    console.log(idTribunales);
+
 }
 function subirFormulario(){
     if (idTribunales.length < 3) {
