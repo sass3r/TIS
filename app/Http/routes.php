@@ -223,17 +223,18 @@ Route::get('renuncia/{tituloproyecto}','ControllerAsignacionTribunal@renunciaTri
 Route::get('profesional-proyecto/{codigo}','ControllerProfesional@proyectosDeprofesional');
 Route::get('renuncia/proyecto/{nomProfesional}','ControllerRenunciaTribunal@buscarProfesional');
 Route::get('carga/profesional/{nomProfesional}','ControllerAsignacionTribunal@buscarProfesional');
-/****************************************************/
+/*******************************************************************************************/
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
 Route::get('proyectos/search/{param}/{param1}','ControllerProyectoFinal@buscar');
+//****************************************************************************************
 Route::post('profesionales/registrar','ControllerProfesional@crear');
 Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarExcel');
 Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 //*****************************************************************************
-//Route::get('profesionales/renuncia/{param}','ControllerRenunciaTribunal@renunciaProyectoProfesional');
+Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminado');
 
 //*****************************************************************************
 //Migracion de Proyectos
