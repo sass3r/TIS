@@ -21,8 +21,7 @@ $(document).ready(function(){
         });
     }
 	verificarEstudianteTutor();
-  verificarTribunal();
-
+    verificarTribunal();
 });
 
 function registrarTribunal(profId,proyId,profNombre){
@@ -85,7 +84,7 @@ function aderirTrubunal(profNombre,profId){
     let iconoEliminar = document.createElement("i");
     let iconoClass = document.createAttribute("class");
     let iconoIdAttr = document.createAttribute("id");
-    let cont = document.getElementById("tribunal");
+    let cont = document.getElementsByClassName(".tribunales")[0];
     let iconoId = "eliminar"+profId;
     iconoClass.value = "material-icons minus-circle";
     iconoIdAttr.value = iconoId;
@@ -112,8 +111,22 @@ function eliminarProf(id,iconoId){
 
 }
 function verificarTribunal(){
-    tribunalMax= $('#valTribunal').length;
-
+    let tribunales = $(".tribunalMember"); 
+    tribunalMax = tribunales.length;
+    for(let i = 0;i < tribunalMax;i++){
+        let elementoTribunal = tribunales[i];
+        let idTribunal = $(elementoTribunal).attr('id');
+        let nombreTribunal = elementoTribunal.innerHTML;
+        console.log(idTribunal);
+        console.log(nombreTribunal);
+        idTribunales.push(idTribunal);
+    }
+    console.log(tribunalMax);
+    console.log(idTribunales);
+    if(tribunales.length == 4){
+		$("#botonEnviar").prop("disabled",true);
+		console.log("boton deshabilitado");
+    }
 }
 function subirFormulario(){
     if (idTribunales.length < 3) {
