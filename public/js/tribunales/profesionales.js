@@ -36,15 +36,25 @@ function registrarTribunal(profId,proyId,profNombre){
         tribunalMax = tribunalMax+1;
       }
       else {
-        alert("profesional ya Asignado");
+        mensaje("Error","Profesional ya Asignado");
       }
     }
     else {
-
-      alert("tribunales maximos");
+      mensaje("Error","Tribunales maximos");
     }
     //submitForm();
 }
+
+function mensaje(titulo,contenido){
+	let modal = $('#modal');
+	let modal_titulo = $('#titulo')[0];
+	let modal_mensaje = $('#mensaje')[0];
+    modal.modal();
+    modal.modal('open');
+    modal_titulo.innerHTML = titulo;
+    modal_mensaje.innerHTML = contenido;
+}
+
 function aderirTrubunal(profNombre,profId){
     console.log("aderir profesional");
     let profTag = document.createElement("p");
@@ -80,7 +90,7 @@ function eliminarProf(id,iconoId){
 }
 function subirFormulario(){
     if (idTribunales.length < 3) {
-      alert("minimo 3 tribunales");
+      mensaje("Error","minimo 3 tribunales");
     }
     else {
       let inputProf = $('#tribunalform');
@@ -177,7 +187,7 @@ function mostrarResultados(){
         button.innerHTML = "Asignar";
         let tutor = document.getElementById("tutor").innerText;
         if(tutor == tdNombre.innerText){
-          alert("El profesional: "+tutor +" es tutor del proyecto | No está habilitado para la asignación")
+          mensaje("Advertencia","El profesional: "+tutor +" es tutor del proyecto | No está habilitado para la asignación")
         }
         else {
           tr.appendChild(tdId);

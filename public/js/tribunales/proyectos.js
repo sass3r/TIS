@@ -54,8 +54,11 @@ function mostrarResultados(){
         let tdHref = document.createElement('td');
         let aHref = document.createElement('a');
         let attrHref = document.createAttribute('href');
+        let aClass = document.createAttribute('class');
+		aClass.value = "btn";
         attrHref.value = "oferta/"+proyecto.id;
         aHref.setAttributeNode(attrHref);
+        aHref.setAttributeNode(aClass);
         tdHref.appendChild(aHref);
         tdId.innerHTML = proyecto.id;
         tdNombre.innerHTML = proyecto.titulo;
