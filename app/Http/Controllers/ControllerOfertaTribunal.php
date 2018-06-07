@@ -80,7 +80,7 @@ class ControllerOfertaTribunal extends Controller
 
       $oferta2 =$this->exceptuarTutores($nombreProy->titulo)
                 ->select('*')
-                ->orderBy('apellido_paterno')->get();
+                ->orderBy('apellido_paterno')->paginate(10);
       return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante'));
 
     }
