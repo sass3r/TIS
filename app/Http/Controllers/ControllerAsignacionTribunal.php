@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+//use Illuminate\Support\Facades\Response;
 
 use App\Http\Requests;
 
@@ -123,10 +124,10 @@ class ControllerAsignacionTribunal extends Controller
         $nombreProfesional = $this->normaliza($nombreProfesional);
         $profesional = Profesional::where('indice',$nombreProfesional)->get()->last();
         if($profesional != null){
-          dd($profesional->id);
+          // dd($profesional->id);
           $idProfesional = $profesional->id;
           $proyectosProfesional = $this->cargaHoraria($idProfesional);
-          dd($proyectosProfesional);
+          // dd($proyectosProfesional);
           $proyectos = $proyectosProfesional;
         }
         return Response::json($proyectos,200);//->paginate(10);

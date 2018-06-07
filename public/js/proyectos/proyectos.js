@@ -16,7 +16,7 @@ $(document).ready(function(){
 
 
 function buscar(cadena){
-    let url = "http://localhost:8000/cargahoraria/profesional/" + cadena;
+    let url = "http://localhost:8000/carga/profesional/" + cadena;
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
         if(data.target.response != undefined){
