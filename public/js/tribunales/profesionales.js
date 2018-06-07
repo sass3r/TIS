@@ -46,19 +46,33 @@ function registrarTribunal(profId,proyId,profNombre){
     //submitForm();
 }
 function aderirTrubunal(profNombre,profId){
+    console.log("aderir profesional");
     let profTag = document.createElement("p");
-    let atr = document.createAttribute('id');
-    let profClick = document.createAttribute('onClick');
+    let atr = document.createAttribute("id");
+    let iconoEliminar = document.createElement("i");
+    let iconoClass = document.createAttribute("class");
+    let iconoIdAttr = document.createAttribute("id");
+    let cont = document.getElementById("tribunal");
+    let iconoId = "eliminar"+profId;
+    iconoClass.value = "material-icons minus-circle";
+    iconoIdAttr.value = iconoId;
+    iconoEliminar.innerHTML = "do_not_disturb_on";
+    iconoEliminar.setAttributeNode(iconoClass);
+    iconoEliminar.setAttributeNode(iconoIdAttr);
+    console.log(profId);
     atr.value=profId;
-    profClick.value='eliminarProf(id)';
     profTag.setAttributeNode(atr);
-    profTag.setAttributeNode(profClick);
     profTag.innerText=profNombre;
-    let cont = document.getElementById("tribunal")
     cont.appendChild(profTag);
+    cont.appendChild(iconoEliminar);
+	$(iconoEliminar).click(function(){
+		console.log("eliminar prof id " + profId);
+		eliminarProf(profId,iconoId);
+	});
 }
-function eliminarProf(id){
+function eliminarProf(id,iconoId){
     $('#'+id).remove();
+    $('#'+iconoId).remove();
     idTribunales.splice(idTribunales.indexOf(id),1);
     tribunalMax = tribunalMax - 1;
     console.log(idTribunales);

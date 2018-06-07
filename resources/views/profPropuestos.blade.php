@@ -1,4 +1,7 @@
 @extends('app1')
+@section('head')
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+@stop
 @section('content')
   <div id="modal" class="modal">
     <div class="modal-content">
