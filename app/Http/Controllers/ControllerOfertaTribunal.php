@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Http\Controllers\ControllerAsignacionTribunal;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -111,9 +112,20 @@ class ControllerOfertaTribunal extends Controller
       return $profesional;
     }
 
-    public function exceptuarRenunciante($tituloProyecto){
-        $idProyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
-        $idAsignaTribunales = AsignaTribunal::whereIn('proyecto_id',$idProyecto)->get(['id'])->toArray();
+    public function verificarRenunciante($indiceProf,$idProy){
+        $response = Array();
+        $idProfesional = Profesional::where('indice',$indiceProf)->get(['id'])->toArray();
+        $renuncia = AsignaTribunal::whereIn('profesional_id',$idProfesional)->where('proyecto_id',$idProy)->get(['renuncia'])->toArray();
+        //dd($renuncia[0]["renuncia"]);
+        //dd($renuncia);
+        if($renuncia != []){
+            if($renuncia[0]["renuncia"]== true){
+                $response = array("renunciante"=>"true");
+            }else{ 
+                $response = array("renunciante"=>"false");
+            }
+        }
+        return Response::json($response,200);
     }
 
 

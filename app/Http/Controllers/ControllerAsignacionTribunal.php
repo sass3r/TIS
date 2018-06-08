@@ -157,4 +157,16 @@ class ControllerAsignacionTribunal extends Controller
         $cadena = strtolower($cadena);
         return utf8_encode($cadena);
     }
+
+    public function verificarProyectoCulminado($indiceProy){
+        $response = Array();
+        $tituloProy = PerfilProyecto::where('titulo',$indiceProy)->where('terminado',true)->get(['titulo'])->toArray();
+        //dd($tituloProy);
+        if($tituloProy != []){
+            $response = array("culminado"=>"true");
+        }else{
+            $response = array("culminado"=>"false");
+        }
+        return Response::json($response,200);
+    }
   }

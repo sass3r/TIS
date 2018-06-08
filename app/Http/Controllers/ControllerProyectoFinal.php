@@ -579,8 +579,8 @@ class ControllerProyectoFinal extends Controller
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;
         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-        //$proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
-        $proyectosEncontrados =PerfilProyecto::where(function($consulta) use ($terminosClave) {
+        $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
+        ->where(function($consulta) use ($terminosClave) {
             foreach($terminosClave as $terminoClave)
             {
                 $consulta->orWhere('indice','like',$terminoClave);

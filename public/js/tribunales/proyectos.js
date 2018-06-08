@@ -6,9 +6,33 @@ $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     let entradaTexto = $('#idProy');
     botonBuscar.click(function(){
-        buscar(entradaTexto.val());
+        //buscar(entradaTexto.val());
+        verificarProyectoTerminado(entradaTexto.val());
     });
 });
+
+function verificarProyectoTerminado(cadena){
+    let url = "http://localhost:8000/verificar/culminado/" + cadena;
+    console.log(url);
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                let json = JSON.parse(response);
+                console.log(json);
+                if(json.culminado == "true"){
+				    mensaje("Advertencia","El proyecto: " + cadena + " ha culminado");
+                }else{
+                    buscar(cadena);
+                }
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+}
 
 function buscar(cadena){
     let url = "http://localhost:8000/proyectos/search/" + cadena;
@@ -48,31 +72,25 @@ function mostrarResultados(){
     let proyectos = modelProyectos.data;
     console.log(proyectos);
     for(let proyecto of proyectos){
-        if(proyecto.terminado != true){
-            let tr = document.createElement('tr');
-            let tdId  = document.createElement('td');
-            let tdNombre = document.createElement('td');
-            let tdHref = document.createElement('td');
-            let aHref = document.createElement('a');
-            let attrHref = document.createAttribute('href');
-            let aClass = document.createAttribute('class');
-            aClass.value = "btn";
-            attrHref.value = "oferta/"+proyecto.id;
-            aHref.setAttributeNode(attrHref);
-            aHref.setAttributeNode(aClass);
-            tdHref.appendChild(aHref);
-            tdId.innerHTML = proyecto.id;
-            tdNombre.innerHTML = proyecto.titulo;
-            aHref.innerHTML = "Asignar";
-            tr.appendChild(tdId);
-            tr.appendChild(tdNombre);
-            tr.appendChild(tdHref);
-            tablaProyectos.appendChild(tr);
-        }else{
-			if(proyectos.length == 1){
-				mensaje("Error","El proyecto: " + proyecto.titulo + " ha culminado");
-			}
-        }
+        let tr = document.createElement('tr');
+        let tdId  = document.createElement('td');
+        let tdNombre = document.createElement('td');
+        let tdHref = document.createElement('td');
+        let aHref = document.createElement('a');
+        let attrHref = document.createAttribute('href');
+        let aClass = document.createAttribute('class');
+        aClass.value = "btn";
+        attrHref.value = "oferta/"+proyecto.id;
+        aHref.setAttributeNode(attrHref);
+        aHref.setAttributeNode(aClass);
+        tdHref.appendChild(aHref);
+        tdId.innerHTML = proyecto.id;
+        tdNombre.innerHTML = proyecto.titulo;
+        aHref.innerHTML = "Asignar";
+        tr.appendChild(tdId);
+        tr.appendChild(tdNombre);
+        tr.appendChild(tdHref);
+        tablaProyectos.appendChild(tr);
     }
 }
 

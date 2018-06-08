@@ -7,7 +7,8 @@ $(document).ready(function(){
     let entradaTexto = $('#idProf');
     let asignaBotones = $('.asigna.btn');
     botonBuscar.click(function(){
-        buscar(entradaTexto.val());
+        //buscar(entradaTexto.val());
+        verificarProfesionalRenunciante(entradaTexto.val());
     });
     for(let i=0;i<asignaBotones.length;i++){
         let boton = asignaBotones[i];
@@ -170,6 +171,32 @@ function submitForm(){
         }
     });
     xhttp.send(formData);
+}
+
+function verificarProfesionalRenunciante(cadena){
+    let path = location.pathname
+    let division = path.split('/');
+    let proyId = division[2];
+    let url = "http://localhost:8000/verificar/renuncia/" + cadena + "/" + proyId;
+    console.log(url);
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                let json = JSON.parse(response);
+                console.log(json);
+                if(json.renunciante){
+				    mensaje("Advertencia","El profesional: " + cadena + " renuncio al proyecto no esta habilitado para la asignacion");
+                }else{
+                    buscar(cadena);
+                }
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
 }
 
 function buscar(cadena){

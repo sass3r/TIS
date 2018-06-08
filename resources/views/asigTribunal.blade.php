@@ -11,7 +11,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="/profesionales/asignar-area" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+      <a href="#" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -22,7 +22,7 @@
 
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
-            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100" required="Inserte el nombre del proyecto"/>
+            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="200" required="Inserte el nombre del proyecto"/>
             <label for="idProy">Inserte el nombre del proyecto a buscar</label>
             <!--o nombre del estudiante a buscar-->
           </div>
