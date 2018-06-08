@@ -2,6 +2,7 @@ var modelProyectoR = [];
 var tribunalMax=0;
 var idTribunales=[];
 var idProyectoFinal;
+var proyectosRenunciados = 0;
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     botonBuscar.click(function(){
@@ -42,6 +43,7 @@ function mostrarResultados(){
     tablaProyectos.innerHTML = "";
     let proyectos = modelProyectoR;
     console.log(proyectos);
+    proyectosRenunciados = 0;
     for(let proyecto of proyectos){
         let tr = document.createElement('tr');
         let tdId  = document.createElement('td');
@@ -51,5 +53,13 @@ function mostrarResultados(){
         tr.appendChild(tdId);
         tr.appendChild(tdNombre);
         tablaProyectos.appendChild(tr);
+        proyectosRenunciados = proyectosRenunciados + 1;
     }
+    agregarNumero()
+  }
+function agregarNumero() {
+    let asignar = document.getElementById('numero');
+    let num = document.createElement('p');
+    num.innerText = "Numero de proyectos: "+ proyectosRenunciados;
+    asignar.appendChild(num);
 }

@@ -57,6 +57,7 @@
                       </div>
 
                       <div class="col l3 s12 m12">
+                        <div id="numero">
                         <div class="row">
                           <a href="#" data-activates="slide-out-r">
                             <h2>Ver detalles <i class="material-icons">chevron_right</i></h2>
