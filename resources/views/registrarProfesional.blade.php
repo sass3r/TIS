@@ -19,7 +19,7 @@
          <div class="card-content">
            <div class="container">
              <br>
-             <h5>Registrar profesional</h5>
+             <h2>Registrar profesional</h2>
              <!--p>* Campos requeridos</p-->
                <div class="row">
                  <form class="col m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('profesionales/registrar') }}">
@@ -31,8 +31,8 @@
                     <div class="input-field col s11">
                       <input id="firstName" name="nomProf" method="post" type="text"  pattern="[a-zA-Z]*" class="validate"  data-length="50" maxlength="50" spellcheck="true" onchange="ValidaNombre()" >
                       <label for="firstName">Nombre(s) *</label>
-                      <p class="mensaje" id="msjVacio">Este campo es obligatorio</p>
-                      <p class="mensaje" id="mensaje-nombre">Sólo se admiten caracteres alfabéticos</p>
+                      <p class="mensaje" id="mensaje-nombre">Este campo es obligatorio</p>
+                      <p class="mensaje" id="s">Sólo se admiten caracteres alfabéticos</p>
                     </div>
                     <div class="col s1">
                       <i class="material-icons cancel" id="verificar-nombre">cancel</i>
@@ -99,14 +99,14 @@
                   <!-- selector de titulo profesional -->
                   <div class="row">
                     <div class="input-field col s11" >
-                      <select multiple method="post" id="titulo" name="grado_academico">
+                      <select method="post" id="titulo" name="grado_academico">
                         <option value="" disabled selected>T&iacute;tulos acad&eacute;micos (Elecci&oacute;n m&uacute;ltiple)</option>
                         <option value="lic" id="lic">Licenciatura e ingenier&iacute;a/Lic.</option>
                         <option value="msc" id="msc">Masterado/MSc.</option>
                         <option value="phd" id="phd">Doctorado/PhD.</option>
                         <label for="titulo">T&iacute;tulos acad&eacute;micos*</label>
                       </select>
-                      <p class="mensaje" id="mensaje-archivo">Seleccione al menos un t&iacute;tulo</p>
+                      <p class="mensaje" id="mensaje-archivo">Seleccione el t&iacute;tulo de mayor grado</p>
                     </div>
                   </div>
 
