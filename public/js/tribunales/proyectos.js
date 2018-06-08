@@ -48,25 +48,31 @@ function mostrarResultados(){
     let proyectos = modelProyectos.data;
     console.log(proyectos);
     for(let proyecto of proyectos){
-        let tr = document.createElement('tr');
-        let tdId  = document.createElement('td');
-        let tdNombre = document.createElement('td');
-        let tdHref = document.createElement('td');
-        let aHref = document.createElement('a');
-        let attrHref = document.createAttribute('href');
-        let aClass = document.createAttribute('class');
-		aClass.value = "btn";
-        attrHref.value = "oferta/"+proyecto.id;
-        aHref.setAttributeNode(attrHref);
-        aHref.setAttributeNode(aClass);
-        tdHref.appendChild(aHref);
-        tdId.innerHTML = proyecto.id;
-        tdNombre.innerHTML = proyecto.titulo;
-        aHref.innerHTML = "Asignar";
-        tr.appendChild(tdId);
-        tr.appendChild(tdNombre);
-        tr.appendChild(tdHref);
-        tablaProyectos.appendChild(tr);
+        if(proyecto.terminado != true){
+            let tr = document.createElement('tr');
+            let tdId  = document.createElement('td');
+            let tdNombre = document.createElement('td');
+            let tdHref = document.createElement('td');
+            let aHref = document.createElement('a');
+            let attrHref = document.createAttribute('href');
+            let aClass = document.createAttribute('class');
+            aClass.value = "btn";
+            attrHref.value = "oferta/"+proyecto.id;
+            aHref.setAttributeNode(attrHref);
+            aHref.setAttributeNode(aClass);
+            tdHref.appendChild(aHref);
+            tdId.innerHTML = proyecto.id;
+            tdNombre.innerHTML = proyecto.titulo;
+            aHref.innerHTML = "Asignar";
+            tr.appendChild(tdId);
+            tr.appendChild(tdNombre);
+            tr.appendChild(tdHref);
+            tablaProyectos.appendChild(tr);
+        }else{
+			if(proyectos.length == 1){
+				mensaje("Error","El proyecto: " + proyecto.titulo + " ha culminado");
+			}
+        }
     }
 }
 
@@ -136,3 +142,14 @@ function limpiarPaginador(){
     let paginador = $('.pagination')[0];
     paginador.innerHTML = "";
 }
+
+function mensaje(titulo,contenido){
+	let modal = $('#modal');
+	let modal_titulo = $('#titulo')[0];
+	let modal_mensaje = $('#mensaje')[0];
+    modal.modal();
+    modal.modal('open');
+    modal_titulo.innerHTML = titulo;
+    modal_mensaje.innerHTML = contenido;
+}
+
