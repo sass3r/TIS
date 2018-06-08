@@ -74,11 +74,11 @@ class ControllerOfertaTribunal extends Controller
                 ->whereIn('area_id',$tres->select('id'));
       //obtenemos los profecionales
     //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
-      $oferta = $this->exceptuarTutores($nombreProy->titulo)
+      $oferta = $this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
 
-      $oferta2 =$this->exceptuarTutores($nombreProy->titulo)
+      $oferta2 =$this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
                 ->select('*')
                 ->orderBy('apellido_paterno')->paginate(10);
         try {
@@ -111,5 +111,30 @@ class ControllerOfertaTribunal extends Controller
       return $profesional;
     }
 
+    public function exceptuarRenunciante($tituloProyecto){
+        $idProyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+        $idAsignaTribunales = AsignaTribunal::whereIn('proyecto_id',$idProyecto)->get(['id'])->toArray();
+    }
 
+
+    public function exceptuarRenunciaTribunalTutor($tituloProyecto){
+      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
+      $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
+      $idProfesionalRenuncia = AsignaTribunal::where('proyecto_id',$idproyecto)->where('renuncia',true)->get(['profesional_id'])->toArray();
+      $profesional = Profesional::select('*');
+      if($idExceptionTutor != [] && count($idExceptionTutor)==1){
+          $profesional = Profesional::where('id','<>',$idExceptionTutor);
+      }
+      if($idProfesionalRenuncia !=[] && count($idProfesionalRenuncia)==1){  
+        if($idExceptionTutor != [] && count($idExceptionTutor)==1){
+            $profesional->where('id','<>',$idProfesionalRenuncia)->get()->toArray();
+        }else{
+            if($idExceptionTutor != [] && count($idExceptionTutor)==1){
+                $profesional = Profesional::where('id','<>',$idProfesionalRenuncia)->get()->toArray();
+            }
+        }
+      }
+      return $profesional;
+    }
 }
