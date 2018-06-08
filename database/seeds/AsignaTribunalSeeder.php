@@ -229,6 +229,13 @@ class AsignaTribunalSeeder extends Seeder
         'renuncia'=> true,
         'created_at'=>'2018-05-15 23:35:16',
         'updated_at'=>'2018-05-15 23:35:16'
+    ]);
+      DB::table('asigna_tribunales')->insert([
+        'profesional_id' => 3,
+        'proyecto_id' => 320,
+        'renuncia'=> true,
+        'created_at'=>'2018-05-15 23:35:16',
+        'updated_at'=>'2018-05-15 23:35:16'
       ]);
     }
 }

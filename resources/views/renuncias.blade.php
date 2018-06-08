@@ -1,6 +1,7 @@
 @extends('app')
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
 
@@ -34,7 +35,22 @@
 
         <h1>Profesionales renunciantes</h1>
 
-  	    <div class="row">
+          <div class="row">
+            <div class="input-field col s11">
+              <i class="material-icons prefix">search</i>
+              <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="setProfesional()" class="autocomplete" autocomplete="off">
+              <label for="autocomplete-profesional">Buscar profesional</label>
+               <!--<i class="material-icons">add</i>-->
+              <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
+              <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
+            </div>
+            
+            <div class="col s1">
+              <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
+            </div>
+
+          </div>
+  	    <!--<div class="row">
   	      <div class="input-field col l9 s10 m10">
   	        <i class="material-icons prefix">search</i>
   	        <input type="text" name="profesional" id="idProf" class="autocomplete" autocomplete="off">
@@ -44,7 +60,7 @@
   	      <div class="col s2 m2">
   	        <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
   	      </div>
-  	    </div>
+  	    </div-->
 
             <div class="card horizontal grey lighten-5">
               <div class="card-stacked">
