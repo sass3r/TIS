@@ -1,6 +1,7 @@
 var txtVal;
 var proyect;
 var formProyecto;
+var buscarProyecto;
 var modal;
 var modal_titulo;
 var modal_mensaje;
@@ -11,10 +12,11 @@ $(function() {
   $( "#datepicker" ).datepicker();
   console.log(modal);
     $('#enviar-culminacion').bind('click', function(){
-        formProyecto = $('#culminacionP');
+        formProyecto = $('#autocomplete-profesional');
+        buscarproyecto = $('#autocomplete-area');
         txtVal =  $('#datepicker').val();
         proyecto = $('#idProy');
-        
+
         if(isDate(txtVal)){
             submitForm();// una vz validado recien se entra a esta funcion
         }
@@ -54,39 +56,70 @@ $(function() {
     }
 });
 
+function buscar(cadena){
+    let url = "http://localhost:8000/proyectos/search/" + cadena;
+    busquedaUrl = url;
+    let urlPagina = url + '/1';
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            console.log("funcion asincrona");
+            console.log(data);
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelProyectos = json;
+                    console.log(json);
+                }
+            }
+        }
+    };
+    xhttp.open("GET",urlPagina,true);
+    xhttp.send();
+    setTimeout(function(){
+        paginaActual = 1;
+        mostrarResultados();
+        limpiarPaginador();
+        generarPaginador();
+        resaltarNumeroPagina(paginaActual,true);
+    },90);
+}
 
-// $(document).ready(function(){
-//     proyecto = $('#idProy');
-//     buscar =$('#botonBuscar');
-//     buscar.click(function(){
-//       let proyectoVal = proyecto.val();
-//       let valida = validarProyecto(proyectoVal);
-//       if(valida){
-//         alert("esta funcionando");
-//       }
-//       else{
-//         aler("ingrese un proyecto valido");
-//       }
-//     });
-// });
-// function validarProyecto(proyectoVal){
-//     let valida = false;
-//     let expresion = new RegExp('[a-zA-Z]*');
-//     let resultado = expresion.test(proyectoVal);
-//     if(resultado){
-//       valida = true;
-//     }
-//     return valida;
-// }
+function mostrarResultados(){
+    console.log("mostrando resultados");
+    let tablaProyectos = $('#tBody')[0];
+    tablaProyectos.innerHTML = "";
+    let proyectos = modelProyectos.data;
+    console.log(proyectos);
+    for(let proyecto of proyectos){
+        let tr = document.createElement('tr');
+        let tdId  = document.createElement('td');
+        let tdNombre = document.createElement('td');
+        let tdHref = document.createElement('td');
+        let aHref = document.createElement('a');
+        let attrHref = document.createAttribute('href');
+        let aClass = document.createAttribute('class');
+		aClass.value = "btn";
+        attrHref.value = "oferta/"+proyecto.id;
+        aHref.setAttributeNode(attrHref);
+        aHref.setAttributeNode(aClass);
+        tdHref.appendChild(aHref);
+        tdId.innerHTML = proyecto.id;
+        tdNombre.innerHTML = proyecto.titulo;
+        aHref.innerHTML = "Asignar";
+        tr.appendChild(tdId);
+        tr.appendChild(tdNombre);
+        tr.appendChild(tdHref);
+        tablaProyectos.appendChild(tr);
+    }
+}
 
 function submitForm(){
     let proyectoVal = proyecto.val();
-    // alert(proyectoVal);
-    // alert(txtVal);
-
-    //let action = $('.form-usr').attr('action');
     var xmlHttpReq = new XMLHttpRequest();
-    var formData = new FormData(document.forms.namedItem("culminacionP"));
+    var formData = new FormData(document.forms.namedItem("autocomplete-profesional"));
     var action = "http://localhost:8000/proyecto/terminado";
     xmlHttpReq.open("POST",action,true);
     xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
@@ -94,7 +127,6 @@ function submitForm(){
         if(xmlHttpReq.readyState == 4 && xmlHttpReq.status == 200){
             if(respuesta.target.response != undefined && respuesta.target.response != "" ){
                 let mensaje = JSON.parse(respuesta.target.response);
-                // $.unblockUI();
                 console.log('exito');
                 console.log(modal);
                 modal.modal();
@@ -106,13 +138,5 @@ function submitForm(){
             }
         }
     }
-    // $.blockUI({
-    //     message: $('#block-div'),
-    //     css: {
-    //         border: 'none',
-    //         backgroundColor: 'transparent',
-    //         color: '#fff'
-    //     }
-    // });
     xmlHttpReq.send(formData);
 }

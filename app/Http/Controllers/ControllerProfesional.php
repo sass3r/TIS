@@ -27,7 +27,74 @@ class ControllerProfesional extends Controller
         return Response::json($profesionales,200);
     }
 
-    public function crear(Request $request)
+/******************************************************************/
+    public function registrar(Request $requiere){
+        $mensaje = Array();
+        $nombre = $requiere->nomProf." ".$requiere->apellido_paterno." ".$requiere->apellido_materno;
+        $normalice = $this->normaliza($nombre);
+        $profesional = Profesional::where('indice',$normalice)->get()->toArray();
+        // dd($profesional);
+        if($profesional == []){
+            //$mensaje = array("titulo"=>"mensaje","mensaje"=>"El profesional no esta registrado");
+            $mensaje = $this->registracion($requiere);
+        }
+        else{
+          $mensaje = array("titulo"=>"mensaje","mensaje"=>"El profesional ya esta registrado");
+        }
+        return Response::json($mensaje,200);
+    }
+/*******************************************************************/
+public function registracion(Request $request)
+{
+    // dd($request->titulo);
+    //$codigo_sis = $request->nomProf;
+    //problema al resivir este campo titulo llega null
+    $titulo = $this->gradoAcademico($request);
+    $profesioal->titulo_id = $titulo;
+
+    $profesional= new Profesional;
+    $nombre = $request->nomProf;
+    $apellido_paterno = $request->apellido_paterno;
+    $apellido_materno = $request->apellido_materno;
+    $ci = $request->ci;
+    $telefono = $request->phone;
+    $index = $nombre . " " . $apellido_paterno . " " . $apellido_materno;
+    $index = $this->normaliza($index);
+    $carga_horaria = 0;
+    $nombre_cuenta = $request->nombre_cuenta;
+    $direccion = $request->direccion;
+    $email = $request->email;
+    $fotografia = $request->fotografia;
+    $docente = $request->docente;
+    $estado = true ;
+    $profesional->ci = $ci;
+    $profesional->nombre = $this->normaliza($nombre);
+    $profesional->apellido_paterno =$this->normaliza($apellido_paterno);
+    $profesional->apellido_materno = $this->normaliza($apellido_materno);
+    $index = $profesional->nombre ." ". $profesional->apellido_paterno ." ".$profesional->apellido_materno;
+    $profesional->indice = $index;
+    $profesional->telefono = $telefono;
+    $profesional->direccion = $direccion;
+    $profesional->email = $email;
+    $profesional->fotografia = $fotografia;
+    $profesional->estado = $estado;
+
+    $profesional->save();
+    //$titulo->profesional_id = $profesional->id;
+    //$titulo->grado_academico = $grado_academico;
+    //$titulo->save();
+    return array("titulo"=>"Exito","mensaje"=>"Profesional registrado satisfactoriamente");
+}
+
+private function gradoAcademico(Request $request){
+   $gradoAcademico = Titulo::where('titulo',$request->titulo)->get(['id']);
+   return $gradoAcademico;
+}
+
+
+
+/******************************************************************/
+    public function crear($request)
     {
         $codigo_sis = $request->codigo_sis;
         $ci = $request->ci;
@@ -64,9 +131,10 @@ class ControllerProfesional extends Controller
         //$titulo->profesional_id = $profesional->id;
         //$titulo->grado_academico = $grado_academico;
         //$titulo->save();
-        return "Profesional registrado satisfactoriamente";
+        return array("titulo"=>"mensjae","mensaje"=>"Profesional registrado satisfactoriamente");
     }
 
+    /******************************************************************/
     public function buscar($terminoBusqueda)
     {
         $terminoBusqueda = $this->normaliza($terminoBusqueda);
@@ -83,7 +151,7 @@ class ControllerProfesional extends Controller
         $profesionalesPaginados = $profesionalesEncontrados->paginate(10);
         return Response::json($profesionalesPaginados,200);
     }
-
+/******************************************************************/
     public function importarExcel(Request $solicitud)
     {
 		$mensaje = Array();

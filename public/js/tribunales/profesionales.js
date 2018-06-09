@@ -217,7 +217,6 @@ function buscar(cadena){
     xhttp.send();
     setTimeout(function(){
         mostrarResultados();
-
     },1000);
 }
 
