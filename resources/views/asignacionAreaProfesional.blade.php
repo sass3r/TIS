@@ -2,6 +2,7 @@
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/autocompletado.css') }}" rel="stylesheet">
 @stop
 @section('content')
   <div id="modal" class="modal">
