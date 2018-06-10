@@ -111,9 +111,15 @@
                     <div class="input-field col s11" >
                       <select method="post" id="titulo" name="grado_academico">
                         <option value="" disabled selected>T&iacute;tulos acad&eacute;micos (Elecci&oacute;n m&uacute;ltiple)</option>
-                        <option value="lic" id="lic">Licenciatura e ingenier&iacute;a/Lic.</option>
-                        <option value="msc" id="msc">Masterado/MSc.</option>
-                        <option value="phd" id="phd">Doctorado/PhD.</option>
+                        <option value="Lic." >Licenciatura e ingenier&iacute;a/Lic.</option>
+                        <option value="Msc." >Masterado/MSc.</option>
+
+                        <option value="Dr." >Doctorado/PhD.</option>
+                        <option value="Ing.">Ingenieria/Ing.</option>
+                        <option value="Msc. Lic." >Masterado-Licenciatura /Msc.Lic.</option>
+                        <option value="Msc. Ing." >Masterado-Ingeniero/Msc.Ing.</option>
+                        <option value="Sr.">Señor/Sr.</option>
+
                         <label for="titulo">T&iacute;tulos acad&eacute;micos*</label>
                       </select>
                       <p class="mensaje" id="mensaje-archivo">Seleccione el t&iacute;tulo de mayor grado</p>

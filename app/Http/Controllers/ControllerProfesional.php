@@ -46,13 +46,13 @@ class ControllerProfesional extends Controller
 /*******************************************************************/
 public function registracion(Request $request)
 {
-    // dd($request->titulo);
+    // dd($request->grado_academico);
     //$codigo_sis = $request->nomProf;
     //problema al resivir este campo titulo llega null
-    $titulo = $this->gradoAcademico($request);
-    $profesioal->titulo_id = $titulo;
 
+    $titulo = $this->gradoAcademico($request);
     $profesional= new Profesional;
+
     $nombre = $request->nomProf;
     $apellido_paterno = $request->apellido_paterno;
     $apellido_materno = $request->apellido_materno;
@@ -68,6 +68,7 @@ public function registracion(Request $request)
     $docente = $request->docente;
     $estado = true ;
     $profesional->ci = $ci;
+    $profesional->titulo_id = $titulo;
     $profesional->nombre = $this->normaliza($nombre);
     $profesional->apellido_paterno =$this->normaliza($apellido_paterno);
     $profesional->apellido_materno = $this->normaliza($apellido_materno);
@@ -87,8 +88,8 @@ public function registracion(Request $request)
 }
 
 private function gradoAcademico(Request $request){
-   $gradoAcademico = Titulo::where('titulo',$request->titulo)->get(['id']);
-   return $gradoAcademico;
+   $gradoAcademico = Titulo::where('nombre',$request->grado_academico)->get(['id'])->last();
+   return $gradoAcademico->id;
 }
 
 /******************************************************************/
