@@ -6,6 +6,7 @@ use App\User;
 use Validator;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesAndRegistersUsers;
+use Illuminate\Support\Facades\Response;
 use Log;
 use Illuminate\Http\Request;
 use Silber\Bouncer\BouncerFacade;
@@ -75,6 +76,7 @@ class AuthController extends Controller
 
     public function postRegister(Request $request)
     {
+		$mensaje = Array();
         $validator = $this->validator($request->all());
 
         if ($validator->fails()) {
@@ -84,7 +86,9 @@ class AuthController extends Controller
         }
 
         $user = $this->create($request->all());
+        $mensaje = array("titulo"=>"Correcto","mensaje" => "Usuario registrado satisfactoriamente");
 
-        return redirect($this->redirectPath());
+        //return redirect($this->redirectPath());
+        return Response::json($mensaje);
     }
 }

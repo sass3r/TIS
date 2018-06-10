@@ -4,13 +4,13 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
-   <!--<div id="modal" class="modal">
+   <div id="modal" class="modal">
       <div class="modal-content">
         <h4 id="titulo">Titulo</h4>
         <p id="mensaje">Mensaje</p>
       </div>
       <div class="modal-footer">
-        <a href="/areas/registrar" class="modal-action modal-close waves-effect btn">Aceptar</a>
+        <a href="#" class="modal-action modal-close waves-effect btn">Aceptar</a>
       </div>
     </div>
 
@@ -21,7 +21,7 @@
       <div>
         <strong>Cargando...</strong> 
       </div>
-  </div>-->
+  </div>
   
   <div class="row"> 
     <div class="col l4"></div>
@@ -32,12 +32,12 @@
             
             <!--p>* Campos requeridos</p-->
             <div class="row">
-              <form class="col l12 m12 s12" name="form-usr" id="form-usr" method="post" autocomplete="on" action="{{ url('usuarios/registrar') }}">
+              <form class="col l12 m12 s12" name="form-usr" id="form-usr">
                 {{csrf_field()}}
                 <h2>Registrar usuario</h2>
                 <div class="row">
                   <div class="input-field col l11 m11 s11">
-                    <input id="usrName" name="name" method="post" type="text" class="validate" minlength="6" required>
+                    <input id="usrName" name="name" method="post" type="text" class="validate">
                     <label for="usrName">Nombre de usuario</label>
                     <p class="mensaje" id="mensaje-nombre">Este campo es obligatorio</p>
                   </div>
@@ -48,7 +48,7 @@
                 
                 <div class="row">
                   <div class="input-field col l11 m11 s11">
-                    <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" required>
+                    <input id="email"  method="post" type="email" name="email" class="validate">
                     <label for="email" data-error="wrong">Correo electr&oacute;nico *</label>
                     <p class="mensaje" id="mensaje-correo">Este campo es obligatorio</p>
                   </div>
@@ -60,7 +60,7 @@
 
               <div class="row">
                 <div class="input-field col l11 m11 s11">
-                  <select id="option" name="rol" required>
+                  <select id="option" name="rol">
                     <option value="" disabled selected><a>Seleccionar rol</a></option>
                     <option value="usuario"><a>Usuario</a></option>
                     <option value="administrador"><a>Administrador</a></option>
@@ -74,7 +74,7 @@
                   
                 <div class="row">
                   <div class="input-field col l11 m11 s11">
-                    <input id="password" name="password"  method="post" type="password" class="validate" minlength="6" required>
+                    <input id="password" name="password"  method="post" type="password" class="validate">
                     <label for="password">Contrase&ntilde;a *</label>
                     <p class="mensaje" id="mensaje-password">Este campo es obligatorio</p>
                   </div>
@@ -85,7 +85,7 @@
                 
                 <div class="row"> 
                   <div class="input-field col l11 m11 s11">
-                    <input id="confPasswd" name="password_confirmation"  method="post" type="password" class="validate" minlength="6" required>
+                    <input id="confPasswd" name="password_confirmation"  method="post" type="password" class="validate">
                     <label for="confPasswd">Confirmar contrase&ntilde;a *</label>
                     <p class="mensaje" id="mensaje-conf-pass">Este campo es obligatorio</p>
                   </div>
@@ -101,7 +101,7 @@
                   
                   <div class="col l6 m6 s6">
                     <center>
-                      <button class="waves-effect waves-blue btn" type="submit" id="submit-usuario">Registrar</button>
+                      <button class="waves-effect waves-blue btn" id="submit-usuario">Registrar</button>
                     </center>
                   </div>
                   

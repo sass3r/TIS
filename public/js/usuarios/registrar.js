@@ -2,6 +2,9 @@ $(document).ready(function(){
     let submit_button = $('#submit-usuario');
 
     $('select').material_select();
+    $('#form-usr').submit(function(event){
+        event.preventDefault(); 
+    });
 
     submit_button.click(function(){
         enviarFormulario();
@@ -12,9 +15,10 @@ function enviarFormulario(){
     let modal = $('#modal');
     let modal_titulo = $('#titulo')[0];
     let modal_mensaje = $('#mensaje')[0];
-    if(validarFormulario()){
+    if(validarFormulario() == true){
         console.log('submit');
-        let action = $('.form-usr').attr('action');
+        //let action = $('.form-usr').attr('action');
+        let action = "http://localhost:8000/usuarios/registrar";
         console.log(action);
         let xmlHttpReq = new XMLHttpRequest();
         let formData = new FormData(document.forms.namedItem("form-usr"));
@@ -22,14 +26,34 @@ function enviarFormulario(){
         xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
         xmlHttpReq.onreadystatechange = function(respuesta) {
             if (xmlHttpReq.readyState == 4) {
-                let mensaje = respuesta.target.response;
-                $.unblockUI();
-                console.log('exito');
-                modal.modal();
-                modal.modal('open');
-                console.log(mensaje);
-                /*modal_titulo.innerHTML = "Error";
-                modal_mensaje.innerHTML = "Credenciales Invalidos";*/
+                if(xmlHttpReq.status == 200){
+                    let mensaje = respuesta.target.response;
+                    if(mensaje !== undefined && mensaje != ""){
+                        $.unblockUI();
+                        console.log('exito');
+                        modal.modal();
+                        modal.modal('open');
+                        mensaje = JSON.parse(mensaje);
+                        console.log(mensaje);
+                        modal_titulo.innerHTML = mensaje.titulo;
+                        modal_mensaje.innerHTML = mensaje.mensaje;
+                    }
+                }else{
+                    let mensaje = respuesta.target.response;
+                    console.log(xmlHttpReq.readyState);
+                    console.log(xmlHttpReq.status);
+                    if(mensaje !== undefined && mensaje != ""){
+                        mensaje = JSON.parse(mensaje);
+                        if(mensaje.email != undefined){ 
+                            $.unblockUI();
+                            modal.modal();
+                            modal.modal('open');
+                            console.log("Error email ya registrado");
+                            modal_titulo.innerHTML = "Error";
+                            modal_mensaje.innerHTML = "El email proporcionado ya existe en la base de datos";
+                        }
+                    }
+                }
             }
         }
         $.blockUI({
@@ -41,6 +65,8 @@ function enviarFormulario(){
             }
         });
         xmlHttpReq.send(formData);
+    }else{
+        console.log("formulario invalido");
     }
 }
 
