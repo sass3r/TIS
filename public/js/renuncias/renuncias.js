@@ -6,10 +6,11 @@ var idTribunales=[];
 var idProyectoFinal;
 var proyectosRenunciados = 0;
 var formRenuncia;
-var count =false;
+var mensajeMostrado=false;
 var modal;
 var modal_titulo;
 var modal_mensaje;
+
 $(document).ready(function(){
     profesionalAutocomplete = $('#autocomplete-profesional');
     modal = $('#modal');
@@ -27,18 +28,19 @@ $(document).ready(function(){
     //formRenuncia = $("#form-renuncia");
 });
 
-
-function buscar(cadena){
+function buscarRenuncias(cadena){
     let url = "http://localhost:8000/renuncia/proyecto/" + cadena;
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                console.log(json);
-                modelProyectoR = json;
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    console.log(json);
+                    modelProyectoR = json;
+                }
             }
         }
     };
@@ -46,9 +48,9 @@ function buscar(cadena){
     xhttp.send();
     setTimeout(function(){
         mostrarResultados();
-
     },1000);
 }
+
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProyectos = $('#tBody')[0];
@@ -67,29 +69,35 @@ function mostrarResultados(){
         tablaProyectos.appendChild(tr);
         proyectosRenunciados = proyectosRenunciados + 1;
     }
-    if(!count)
-        agregarNumero();
+    agregarNumero();
     if(modelProyectoR.length == 0){
-        modal.modal();
-        modal.modal('open');
-        modal_titulo.innerHTML = "Aviso";
-        modal_mensaje.innerHTML = "No existen registros de renuncias del profesional";
+        proyectosRenunciados = 0;
+        agregarNumero();
+        if(!mensajeMostrado){
+            console.log("mostrando mensaje");
+            modal.modal();
+            modal.modal('open');
+            modal_titulo.innerHTML = "Aviso";
+            modal_mensaje.innerHTML = "No existen registros de renuncias del profesional"; 
+            mensajeMostrado=true;
+        }
     }
-  }
+}
+
 function agregarNumero() {
-    count = true;
     let asignar = document.getElementById('numero');
     let num = document.createElement('p');
+    asignar.innerHTML = "";
     num.innerText = "Numero de proyectos: "+ proyectosRenunciados;
     asignar.appendChild(num);
 }
 
 function queryProfesional(){
     termino = profesionalAutocomplete.val();
-    search(termino,"profesionales");
+    autoCompletarProf(termino);
 }
 
-function search(termino){
+function autoCompletarProf(termino){
     let url = "http://localhost:8000/";
     let xhttp = new XMLHttpRequest();
     url += "profesionales/search/";
@@ -126,6 +134,8 @@ function procesarProfesionales(profesionales){
         modelProfesionales[nombre] = id;
     });
 }
+
 function setProfesional(){
-    buscar(profesionalAutocomplete.val());
+    mensajeMostrado = false;
+    buscarRenuncias(profesionalAutocomplete.val());
 }
