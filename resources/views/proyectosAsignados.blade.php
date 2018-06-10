@@ -33,7 +33,7 @@
   	    <div class="row">
   	      <div class="input-field col l9 s10 m10">
   	        <i class="material-icons prefix">search</i>
-  	        <input type="text" name="profesional" id="idProf" class="autocomplete" autocomplete="off">
+  	        <input type="text" name="profesional" id="idProf" class="autocomplete" onkeydown="queryProfesional()" onchange="correccionProfesional()" autocomplete="off">
   	        <label for="autocomplete-profesional">Buscar profesional</label>
   	        <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
   	      </div>

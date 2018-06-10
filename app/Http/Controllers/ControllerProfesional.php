@@ -91,51 +91,8 @@ private function gradoAcademico(Request $request){
    return $gradoAcademico;
 }
 
-
-
 /******************************************************************/
-    public function crear($request)
-    {
-        $codigo_sis = $request->codigo_sis;
-        $ci = $request->ci;
-        $nombre = $request->nombre;
-        $apellido_paterno = $request->apellido_paterno;
-        $apellido_materno = $request->apellido_materno;
-        $index = $nombre . " " . $apellido_paterno . " " . $apellido_materno;
-        $index = $this->normaliza($index);
-        $carga_horaria = $request->carga_horaria;
-        $nombre_cuenta = $request->nombre_cuenta;
-        $telefono = $request->telefono;
-        $direccion = $request->direccion;
-        $email = $request->email;
-        $fotografia = $request->fotografia;
-        $docente = $request->docente;
-        $estado = 'Habilitado';
-        $titulo = new Titulo;
-        $profesional = new Profesional;
-        $profesional->codigo_sis = $codigo_sis;
-        $profesional->ci = $ci;
-        $profesional->nombre = $nombre;
-        $profesional->apellido_paterno = $apellido_paterno;
-        $profesional->apellido_materno = $apellido_materno;
-        $profesional->index = $index;
-        $profesional->carga_horaria = $carga_horaria;
-        $profesional->nombre_cuenta = $nombre_cuenta;
-        $profesional->telefono = $telefono;
-        $profesional->direccion = $direccion;
-        $profesional->email = $email;
-        $profesional->fotografia = $fotografia;
-        $profesional->docente = $docente;
-        $profesional->estado = $estado;
-        $profesional->save();
-        //$titulo->profesional_id = $profesional->id;
-        //$titulo->grado_academico = $grado_academico;
-        //$titulo->save();
-        return array("titulo"=>"mensjae","mensaje"=>"Profesional registrado satisfactoriamente");
-    }
-
-    /******************************************************************/
-    public function buscar($terminoBusqueda)
+public function buscar($terminoBusqueda)
     {
         $terminoBusqueda = $this->normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
