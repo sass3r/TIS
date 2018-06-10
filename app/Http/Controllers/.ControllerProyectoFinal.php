@@ -265,7 +265,8 @@ class ControllerProyectoFinal extends Controller
         return json_encode($valida);
       }
 
-    public function normaliza($cadena){
+    public function normaliza($cadena)
+    {
         $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
         $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
         $cadena = utf8_decode($cadena);
@@ -273,6 +274,7 @@ class ControllerProyectoFinal extends Controller
         $cadena = strtolower($cadena);
         return utf8_encode($cadena);
     }
+
     public function mensaje($fecha)
     {
         $rangoInicial ='';

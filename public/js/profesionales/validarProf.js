@@ -2,7 +2,7 @@
 	Validate professional's form
 */
 	var profName = document.getElementById("firstName");
-	
+
 	var patLastname = document.querySelector("#patLastname").value;
 
 	var profMatLastname = document.querySelector("#matLastname").value;
@@ -25,26 +25,26 @@
 
 	var profile = document.querySelector("#textarea1").value;
 
-	//the var isTeacher is true if checkbox is picked 
+	//the var isTeacher is true if checkbox is picked
 
 	var isTeacher = document.querySelector("#filled-in-box").checked;
 
 	var codSis = document.querySelector("#codSis").value;
 
-	
+
 	var isAssigned = document.querySelector("#esAsignado").checked;
 
 	var expresionAlf = /^[a-zA-Z]*$/;
 
 	var expresionAlfnum1 = /^[a-zA-Z]*$/;
 
-function validateProf(){		
+function validateProf(){
 	/*validate professional's name*/
 	if(profName == ""){
 		alert("Nombre es un campo requerido");
 		return false;
-		
-	} 
+
+	}
 	else
 	{
 		var nameLength = profName.length;
@@ -95,35 +95,35 @@ function validateProf(){
 		return false;
 	}else{
 		var ciLength = ci.length;
-		if (ciLength < 7) 
+		if (ciLength < 7)
 		{
 			document.querySelector("label[for = ci]").innerHTML += "<br>Se requiere 7 n&uacute;meros como m&iacute;nimo";
 			return false;
 		}
-		else if (ciLength > 15) 
+		else if (ciLength > 15)
 		{
-			document.querySelector("label[for = 'ci']").innerHTML += "<br>S&oacutelo se admiten 15 n&uacute;meros como m&acute;ximo";	
-			return false; 
+			document.querySelector("label[for = 'ci']").innerHTML += "<br>S&oacutelo se admiten 15 n&uacute;meros como m&acute;ximo";
+			return false;
 		}
 	}
 
 	validateCargaHoraria();
 
 
-	if (profPhone != "") 
+	if (profPhone != "")
 	{
 		var phoneLength= profPhone.length;
-		if (phoneLength < 7) 
+		if (phoneLength < 7)
 		{
 			document.querySelector("label[for = 'profPhone']").innerHTML += "<br>Se requiere 7 n&uacute;meros como m&iacute;nimo";
 			return false;
 		}
-		else if (phoneLength > 8) 
+		else if (phoneLength > 8)
 		{
-			document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten 8 n&uacute;meros como m&acute;ximo";	
-			return false; 
+			document.querySelector("label[for = 'profPhone']").innerHTML += "<br>S&oacute;lo se admiten 8 n&uacute;meros como m&acute;ximo";
+			return false;
 		}
-		
+
 	}
 
 	validatetitulo();
@@ -146,7 +146,7 @@ function validateProf(){
 			document.querySelector("label[for = 'pUsrName']").innerHTML += "<br>Se requiere 6 caracteres como m&iacute;nimo";
 			return false;
 		}
-		
+
 		if (!expresionAlf.test(pUsrName)) {
 			document.querySelector("label[for = 'pUserName']").innerHTML += "<br>Solo se admiten caracteres alfabeticos.");
 			return false;
@@ -154,10 +154,10 @@ function validateProf(){
 	}
 
 	if (passwd == "") {
-		
+
 		alert("contraseña es un campo requerido");
 		return false;
-		
+
 	}else{
 		if (passwd.length < 6) {
 			document.querySelector("label[for = 'passwd']").innerHTML += "<br>Se requiere 6 caracteres como m&iacute;nimo";
@@ -179,9 +179,9 @@ function validateProf(){
 	matchPasswds();
 
 	if(isTeacher){
-		
+
 		var arrayCh = getCargaHoraria();
-		
+
 		if (codSis = "" || validateCargaHoraria() == false ) {
 			document.querySelector("label[for = 'filled-in-box']").innerHTML += "<br>Por favor llene los campos: codigo SIS y carga horaria";
 			return false;
@@ -194,14 +194,14 @@ function validateProf(){
 		alert("Codigo SIS es un campo requerido");
 		return false;
 	}
-	
+
 	else{
-		
+
 		if (codSis.length > 9) {
 			document.querySelector("label[for = 'codSis]").innerHTML += "<br>Se requiere  caracteres como m&acute;ximo";
 			return false;
 		}
-		
+
 	}
 
 	return true;
@@ -213,19 +213,19 @@ function validatetitulo(){
     var t1 = document.getElementById('lic').checked;
     var t2 = document.getElementById('msc').checked;
     var t3 = document.getElementById('phd').checked;
-               
+
     if (t1 == false && t2 == false && t3 == false) {
         alert("Seleccione un tipo de carga horaria");
         return false;
     }
-                
+
 }
 
 function validateCargaHoraria(){
-	
+
  	var ch1 = document.getElementById('tc').checked;
  	var ch2 = document.getElementById('tp').checked;
- 	
+
  	if (ch1 == false && ch2 == false) {
  		alert("Seleccione un tipo de carga horaria");
  		return false;
@@ -235,7 +235,7 @@ function validateCargaHoraria(){
  		alert("Seleccione solo un tipo de carga horaria");
  		return false;
  	}
- 	
+
 }
 
 
@@ -259,7 +259,7 @@ function matchPasswds(){
 
 	if (passwd !== confPasswd) {
 		document.querySelector("label[for = 'passwd']").innerHTML += "<br>Las contraseñas no coinciden";
-		return false;	
+		return false;
 	}
 
 }

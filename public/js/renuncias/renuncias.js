@@ -17,14 +17,14 @@ $(document).ready(function(){
     modal_mensaje = $('#mensaje')[0];
     let botonBuscar = $('#botonBuscar');
     botonBuscar.click(function(){
-      let entradaTexto = $('#idProf');
+      // let entradaTexto = $('#idProf');
       let entradaTextoVal = entradaTexto.val();
       let valida = entradaTextoVal.length > 6;
       if(valida){
         buscar(entradaTextoVal);
       }
     });
-    formRenuncia = $("#form-renuncia");
+    //formRenuncia = $("#form-renuncia");
 });
 
 
@@ -73,7 +73,7 @@ function mostrarResultados(){
         modal.modal();
         modal.modal('open');
         modal_titulo.innerHTML = "Aviso";
-        modal_mensaje.innerHTML = "No existen registros de renuncias del profesional"; 
+        modal_mensaje.innerHTML = "No existen registros de renuncias del profesional";
     }
   }
 function agregarNumero() {
@@ -126,7 +126,6 @@ function procesarProfesionales(profesionales){
         modelProfesionales[nombre] = id;
     });
 }
-
 function setProfesional(){
     buscar(profesionalAutocomplete.val());
 }

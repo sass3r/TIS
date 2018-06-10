@@ -2,18 +2,20 @@ var modelCargaHoraria = [];
 var tribunalMax=0;
 var idTribunales=[];
 var idProyectoFinal;
+var entradaTexto;
+var termino;
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
+    entradaTexto = $('#idProf');
     botonBuscar.click(function(){
-      let entradaTexto = $('#idProf');
       let entradaTextoVal = entradaTexto.val();
+      console.log(entradaTextoVal);
       let valida = entradaTextoVal.length > 6;
       if(valida){
         buscar(entradaTextoVal);
       }
     });
 });
-
 
 function buscar(cadena){
     let url = "http://localhost:8000/carga/profesional/" + cadena;
@@ -36,6 +38,7 @@ function buscar(cadena){
 
     },90);
 }
+
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProyectos = $('#tBody')[0];
@@ -52,4 +55,46 @@ function mostrarResultados(){
         tr.appendChild(tdNombre);
         tablaProyectos.appendChild(tr);
     }
+}
+function queryProfesional(){
+    termino = entradaTexto.val();
+    search(termino,"profesionales");
+}
+function search(termino){
+    let url = "http://localhost:8000/";
+    let xhttp = new XMLHttpRequest();
+    url += "profesionales/search/";
+    url += termino;
+    console.log(url);
+    xhttp.onreadystatechange = function(data) {
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                response = JSON.parse(data.target.response);
+                dataArray = response.data;
+                console.log(dataArray);
+                procesarProfesionales(dataArray);
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+    setTimeoutProfesionales();
+}
+function procesarProfesionales(profesionales){
+    modelProfesionales = {};
+    profesionales.forEach(function(profesional){
+        nombre = profesional.nombre + " " + profesional.apellido_paterno + " " + profesional.apellido_materno;
+        id = profesional.id;
+        modelProfesionales[nombre] = id;
+    });
+}
+function setTimeoutProfesionales(){
+    setTimeout(function(){
+        entradaTexto.autocomplete({
+            data: modelProfesionales,
+        });
+    },50);
+}
+function setProfesional(){
+  buscar(entradaTexto.val());
 }

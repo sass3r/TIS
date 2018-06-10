@@ -6,29 +6,27 @@ var checked;
 var modal_titulo;
 var modal_mensaje;
 var errorForm;
-
+var modal_titulo;
+var modal_titulo;
 $(document).ready(function(){
     form_profesional = $("#form-prof");
+    modal_titulo = $('#titulo')[0];
+    modal_mensaje = $('#mensaje')[0];
     submit = $('#submit-profesional');
     errorForm = false;
     submit.click(function(){
-	   //form_profesional.submit();
-//     let formulario = validarFormularioProfesional();
-
      if(validarFormularioProfesional()){
-       alert("accedio al formulario ");
-       // si todo esta bien lo que se hace es registrar
-       submitForm();
+        submitForm();
      }
      else{
        errorForm = true;
-       
+
      }
     });
 });
 
 function validarFormularioProfesional(){
-  let res = false;
+  let res = true;
   let nombreProfesional = $('#firstName');
   let apellidoPaternoProfesional = $('#patLastname');
   let apellidoMaternoProfesional = $('#matLastname');
@@ -97,6 +95,7 @@ function validarFormularioProfesional(){
   }
   // validacion de apellido materno
   validacion = validaApellidoMaterno(apellidoMaternoProfesionalVal);
+  console.log("validacion apMat " + validacion);
    if(validacion){
       res = res && true;
       iconoApellidoMaternoProfesional.className = "material-icons prefix check";
@@ -106,9 +105,9 @@ function validarFormularioProfesional(){
       mensajeApellidoMaternoProfesional.className = "text-ok";
   }else{
     res = res && false;
-    iconoApellidoPaternoProfesional.className = "material-icons sufix cancel";
-    iconoApellidoPaternoProfesional.innerHTML = "cancel";
-    iconoApellidoPaternoProfesional.style.display = "block";
+    iconoApellidoMaternoProfesional.className = "material-icons sufix cancel";
+    iconoApellidoMaternoProfesional.innerHTML = "cancel";
+    iconoApellidoMaternoProfesional.style.display = "block";
     apellidoMaternoProfesional[0].className = "validate invalid";
     mensajeApellidoMaternoProfesional.className = "text-error";
   }
@@ -121,7 +120,7 @@ function validarFormularioProfesional(){
       iconoCi.innerHTML = "check";
       iconoCi.style.display = "block";
       ci[0].className = "validate valid";
-      mensajeNombre.className = "text-ok";
+      mensajeCi.className = "text-ok";
   }else{
       res = res && false;
       iconoCi.className = "material-icons sufix cancel";
@@ -133,6 +132,7 @@ function validarFormularioProfesional(){
   // validacion de telefono
   let validaTelefono = validarTelefono(telefonoVal);
   if(validaTelefono){
+    console.log("validacion telefono " + validaTelefono);
     res = res && true;
     iconoTelefono.className = "material-icons prefix check";
     iconoTelefono.innerHTML = "check";
@@ -167,23 +167,23 @@ function validarFormularioProfesional(){
  }
 
   //validacion de selector para titulos academicos
-  if(select.val() != null){
-      res = res && true;
-      iconoSelect.className = "material-icons check";
-      iconoSelect.innerHTML = "check";
-      iconoSelect.style.display = "block";
-      selectInput.className = "select-dropdown valid";
-      mensajeSelect.className = "text-ok";
-  }else{
-      res = res && false;
-      iconoSelect.className = "material-icons cancel";
-      iconoSelect.innerHTML = "cancel";
-      iconoSelect.style.display = "block";
-      selectInput.className = "select-dropdown invalid";
-      mensajeSelect.className = "text-error";
-  }
+  // if(select.val() != null){
+  //     res = res && true;
+  //     iconoSelect.className = "material-icons check";
+  //     iconoSelect.innerHTML = "check";
+  //     iconoSelect.style.display = "block";
+  //     selectInput.className = "select-dropdown valid";
+  //     mensajeSelect.className = "text-ok";
+  // }else{
+  //     res = res && false;
+  //     iconoSelect.className = "material-icons cancel";
+  //     iconoSelect.innerHTML = "cancel";
+  //     iconoSelect.style.display = "block";
+  //     selectInput.className = "select-dropdown invalid";
+  //     mensajeSelect.className = "text-error";
+  // }
 
-  return false;
+  return res;
 }
 function validaApellidoMaterno(apellidoMaterno){
   let valida = false;
@@ -194,7 +194,7 @@ function validaApellidoMaterno(apellidoMaterno){
       valida = true;
     }
   }else{
-    valida = true;
+     valida = true;
   }
   return valida;
 }
@@ -225,9 +225,11 @@ function validarTelefono(telefono){
     return valida;
 }
 function submitForm(){
+    console.log("enviando");
     var modal = $('#modal');
     var xmlHttpReq = new XMLHttpRequest();
     var formData = new FormData(document.forms.namedItem("form-prof"));
+    console.log("formData : "+ formData);
     var action = "http://localhost:8000/profesionales/registrar";
     xmlHttpReq.open("POST",action,true);
     xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
@@ -327,7 +329,7 @@ function validarDireccion(){
 }
 function validaCorreo(){
   let correo = $('#email');
-  let mensajeCorreo = $('#msjVacio');
+  let mensajeCorreo = $('#Mensaje-correo');
   let iconoCorreo = $('#verificar-correo');
   if(errorForm){
     iconoCorreo.className = "material-icons prefix check";

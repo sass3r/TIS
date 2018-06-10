@@ -3,6 +3,16 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h4 id="titulo">Titulo</h4>
+    <p id="mensaje">Mensaje</p>
+  </div>
+  <div class="modal-footer">
+    <a href="/profesionales/asignar-area" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
+  </div>
+</div>
+
 
   <div id="block-div" style="height: 50px; display: none;">
       <div>
@@ -83,7 +93,7 @@
                         <i class="material-icons cancel" id="iconoMensaje">cancel</i>
                     </div>
                   </div>
-                  
+
                   <!-- formulario direccion -->
                   <div class="row">
                     <div class="input-field col m11 s11">
@@ -115,7 +125,7 @@
                     <div class="file-field input-field col s11">
                       <div class="waves-effect waves-blue btn">
                         <span>Cargar fotograf&iacute;a</span>
-                          <input id="photoFile" onclick="checkFile();" method="post" type="file" name="fotografia" autocomplete="on">
+                          <input id="photoFile" method="post" type="file" name="fotografia" autocomplete="on">
                       </div>
 
                       <div class="file-path-wrapper">
@@ -206,7 +216,7 @@
       </div>
   </div>
   <script src="{{ asset('js/profesionales/registrar.js') }}"></script>
-  <script>  
+  <script>
     /*$(document).ready(function(){
       $('select').formSelect();
     });*/

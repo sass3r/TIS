@@ -7,7 +7,7 @@
   <div id="modal" class="modal">
     <div class="modal-content">
       <h4 id="titulo">Titulo</h4>
-      <p id="mensaje">Mensaje</p>
+      <p id="mensaje">Mensaje</p>  
     </div>
     <div class="modal-footer">
       <a href="#" class="modal-action modal-close waves-effect waves-green btn-flat">Aceptar</a>
@@ -28,12 +28,12 @@
       <br><br>
       <div class="card">
         <div class="card-content grey lighten-5">
-          <div class="container"><br>          
+          <div class="container"><br>
             <h2>Asignar &aacute;rea a profesional</h2>
             <form class="form" id="form-asignar" name="form-asignacion"  method="post" action="{{ url('profesionales/asignar-area') }}" enctype="multipart/form-data">
 
               {{csrf_field()}}
-		          
+
               <div class="row">
 			          <div class="col s12">
                   <div class="row">
@@ -45,9 +45,9 @@
                       <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
                       <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
                     </div>
-                    
+
                     <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
+                      <i class="material-icons cancel" id="verificar-profesional">cancel</i>
                     </div>
 
                   </div>
@@ -64,15 +64,15 @@
                       <p class="mensaje" id="mensaje-area">Ingrese un nombre de area valida</p>
   			              <input id="id_area" type="number" name="area_id" style="display: none;"/>
   			            </div>
-                    
+
                     <div class="col s1">
-                      <i class="material-icons cancel" id="verificar-area">cancel</i> 
+                      <i class="material-icons cancel" id="verificar-area">cancel</i>
                     </div>
   			          </div>
 
             		</div>
   		        </div>
-              
+
               <div class="row">
                 <div class="card-content">
                   <div class="col l6 m6 s6">
@@ -80,7 +80,7 @@
                       <a class="waves-effect waves-blue btn" type="submit" id="submit"  method="post">Asignar</a>
                     </center>
                   </div>
-                  
+
                   <div class="col l6 m6 s6">
                     <center>
                       <a class="waves-effect waves-blue btn col2" href="/gestorDatos">Cancelar</a>
@@ -88,7 +88,7 @@
                   </div><br><br>
                 </div>
 
-              </div> 
+              </div>
             </form>
           </div>
         </div>

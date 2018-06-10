@@ -19,19 +19,19 @@
       <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
       </div>
       <div>
-      <strong>Por favor espere...</strong> 
+      <strong>Por favor espere...</strong>
       </div>
   </div>
     <br>
-    <div class="row"> 
+    <div class="row">
       <div class="col l6 offset-l3 m12 s12">
         <div class="card">
           <div class="card-content grey lighten-5">
-            <div class="container"> 
+            <div class="container">
               <br>
               <h2>Registrar &aacute;rea</h2>
-              
-              <form class="col m12 s12" name="form-areas" id="form-areas" method="post" action="{{ url('areas/registrar') }}" >
+
+              <form class="col m12 s12" name="formulario-areas" id="formulario-areas" method="post" action="{{ url('areas/registrar') }}" >
               {{csrf_field()}}
                 <div class="row">
                   <div class="input-field col s11">
@@ -40,7 +40,7 @@
                     <p class="mensaje" id="mensaje-nombre">Ingrese un nombre v&aacute;lido</p>
                   </div>
                   <div class="col s1">
-                    <i class="material-icons cancel" id="verificar-nombre">cancel</i> 
+                    <i class="material-icons cancel" id="verificar-nombre">cancel</i>
                   </div>
                 </div>
 
@@ -51,23 +51,23 @@
                     <p class="mensaje" id="mensaje-descripcion">Ingrese una descripci&oacute;n v&aacute;lida</p>
                   </div>
                   <div class="col s1">
-                    <i class="material-icons cancel" id="verificar-descripcion">cancel</i> 
+                    <i class="material-icons cancel" id="verificar-descripcion">cancel</i>
                   </div>
                 </div>
 
                 <div class="row">
                   <div class="card col s12">
                     <div class="card-content white-text">
-                        <input type="checkbox"  method="post" class="filled-in" id="filled-in-box" name="esSubarea"/>
-                        <label for="filled-in-box">&Eacute;sta es una sub&aacute;rea</label>
+                        <input type="checkbox"  method="post" class="filled-in" id="verificacionSubarea" name="esSubarea"/>
+                        <label for="verificacionSubarea">&Eacute;sta es una sub&aacute;rea</label>
                     </div>
                     <div class="card-action" id="subarea" style="display:none;">
                        <div class="chips chips-autocomplete"></div>
 
                        <input id="id_area" type="number" method="post" name="area_id" style="display: none;"/>
                        <!--<input id="areaOrigin"  method="post" type="text"  name="originArea" class="validate">-->
-                       <label for="areaOrigin">&Aacute;rea de origen</label>   
-                       <i class="material-icons cancel" id="verificar-subarea">cancel</i> 
+                       <label for="areaOrigin">&Aacute;rea de origen</label>
+                       <i class="material-icons cancel" id="verificar-subarea">cancel</i>
                        <p class="mensaje" id="mensaje-subarea">Ingrese un &aacute;rea v&aacute;lida</p>
                     </div>
                   </div>
@@ -76,21 +76,21 @@
               <center>
                 <div class="row">
                   <div class="col l6 m6 s6">
-                    <a id="submit-area" class="waves-effect waves-blue btn">Registrar</a>
-                    <!--<a class="waves-effect waves-blue btn" type="submit" id="submit-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>-->
+                    <a id="enviar-area" class="waves-effect waves-blue btn">Registrar</a>
+                    <!--<a class="waves-effect waves-blue btn" type="submit" id="enviar-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>-->
                   </div>
                   <div class="col l6 m6 s6">
                     <a class="waves-effect waves-blue btn" href="/">Cancelar</a>
                   </div>
-                </div>  
-              </center>  
+                </div>
+              </center>
               </form>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div> 
+  </div>
 
   <script type="text/javascript" src="{{ asset('js/areas/registrar.js') }}"></script>
 @stop

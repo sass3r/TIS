@@ -230,19 +230,21 @@ Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
 Route::get('proyectos/search/{param}/{param1}','ControllerProyectoFinal@buscar');
 //****************************************************************************************
-Route::post('profesionales/registrar','ControllerProfesional@crear');
+Route::post('profesionales/registrar','ControllerProfesional@registrar');
 Route::post('areas/registrar','ControllerArea@crear');
 Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarExcel');
 Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 //*****************************************************************************
-Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminado');
+//Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminado');
+Route::get('proyecto/terminado/{id}','ControllerCulminacionproyecto@proyectoTerminado');
 
 //*****************************************************************************
 //Migracion de Proyectos
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
 Route::post('proyecto-sistemas', 'ControllerProyectoFinal@importarExcelCarrera');
 Route::post('asignarTribunal','ControllerAsignacionTribunal@crear');
+//Route::post('');
 
 //oferta profesionales
 Route::get('/oferta/{param}','ControllerOfertaTribunal@index')->name(10)->middleware('auth');
