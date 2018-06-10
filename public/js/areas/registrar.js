@@ -17,6 +17,7 @@ $(document).ready(function(){
     modalMensaje = $('#mensaje')[0];
     comprobado = false;
     errorFormulario = false;
+    caja[0].checked = false;
 
     formularioAreas.keypress(function(e) {
         if (e.which == 13) {
