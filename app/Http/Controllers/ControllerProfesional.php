@@ -133,7 +133,7 @@ public function buscar($terminoBusqueda)
                             $hojaTitulo = $excel['0'];
                             $hojaDocente = $excel['1'];
                             $hojaTutor = $excel['2'];
-                              $controllerTitulo = new ControllerTitulo;
+                            $controllerTitulo = new ControllerTitulo;
                             $controllerTutor = new ControllerTutor;
                             $controllerTitulo->procesarDatosExcel($hojaTitulo,$mensaje);
                             $controllerTutor->procesarDatosExcel($hojaTutor,$mensaje);
@@ -252,7 +252,10 @@ public function buscar($terminoBusqueda)
             if(!$this->existeIdProfesional($codigo))
             {
                 $profesional = new Profesional;
-                $profesional->id = $codigo;
+                $idActual = $profesional->idActual();
+                if($idActual != $codigo)
+                    $idActual = $profesional->modificarId($codigo);
+                $profesional->id = $idActual;
                 $profesional->nombre = $nombre;
                 $profesional->indice = $indice;
                 $profesional->apellido_paterno = $apellidoPaterno;
