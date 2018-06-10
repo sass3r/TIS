@@ -11,7 +11,7 @@
         <p id="mensaje">Mensaje</p>
       </div>
       <div class="modal-footer">
-        <a href="#" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
+        <a href="/renuncias" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
       </div>
   </div>
 
@@ -44,9 +44,9 @@
               <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
               <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
             </div>
-            
+
             <div class="col s1">
-              <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
+              <i class="material-icons cancel" id="verificar-profesional">cancel</i>
             </div>
 
           </div>

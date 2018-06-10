@@ -187,7 +187,7 @@
                   <h6>Tribunal Asignado</h6>
 				  <div class=".tribunales">
                   @foreach ($nombresTribunal as $nobTribunal)
-                    <p id={{$nobTribunal->id}} class="tribunalMember"> {{$nobTribunal->nombre}}</p>
+                      <p id={{$nobTribunal->id}} class="tribunalMember"> {{$nobTribunal->nombre}}</p>
                   @endforeach
 				  </div>
               </div>

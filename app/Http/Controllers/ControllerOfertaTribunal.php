@@ -83,11 +83,11 @@ class ControllerOfertaTribunal extends Controller
                 ->select('*')
                 ->orderBy('apellido_paterno')->paginate(10);
         try {
-        $arrayProy[] = $idProy;   
+        $arrayProy[] = $idProy;
         $tribunal =\DB::table('asigna_tribunales')
                   ->select('profesional_id')
-                  ->whereIn('proyecto_id',$arrayProy)->get();
-        $idTribunales = json_decode(json_encode($tribunal), true); 
+                  ->whereIn('proyecto_id',$arrayProy)->where('renuncia',false)->get();
+        $idTribunales = json_decode(json_encode($tribunal), true);
         /*$nombresTribunal = $this->exceptuarTutores($nombreProy->titulo)
                     ->select('*')
                     ->whereIn('id',$tribunal);*/
@@ -121,7 +121,7 @@ class ControllerOfertaTribunal extends Controller
         if($renuncia != []){
             if($renuncia[0]["renuncia"]== true){
                 $response = array("renunciante"=>"true");
-            }else{ 
+            }else{
                 $response = array("renunciante"=>"false");
             }
         }
@@ -138,7 +138,7 @@ class ControllerOfertaTribunal extends Controller
       if($idExceptionTutor != [] && count($idExceptionTutor)==1){
           $profesional = Profesional::where('id','<>',$idExceptionTutor);
       }
-      if($idProfesionalRenuncia !=[] && count($idProfesionalRenuncia)==1){  
+      if($idProfesionalRenuncia !=[] && count($idProfesionalRenuncia)==1){
         if($idExceptionTutor != [] && count($idExceptionTutor)==1){
             $profesional->where('id','<>',$idProfesionalRenuncia)->get()->toArray();
         }else{
