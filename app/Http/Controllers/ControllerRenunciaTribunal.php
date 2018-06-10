@@ -40,8 +40,9 @@ class ControllerRenunciaTribunal extends Controller
   //Ordenados por fehca de creacion de forma descendente
     public function buscarProfesional($nombreProfesional){
         $proyectos = Array();
+        $proyecto = array("titulo"=>"profesinal","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda")
         $nombreProfesional = $this->normaliza($nombreProfesional);
-        $profesional = Profesional::where('indice',$nombreProfesional)->get()->last();
+        $profesional = Profesional::where('indice',$nombreProfesional,'estado',true)->get()->last();
         if($profesional != null){
           $idProfesional = $profesional->id;
           $proyectosProfesional = $this->renunciaProyectoProfesional($idProfesional);
@@ -49,7 +50,7 @@ class ControllerRenunciaTribunal extends Controller
         }
         return Response::json($proyectos,200);//->paginate(10);
     }
-    
+
     public function renunciaProyectoProfesional($profesionalId){//resive el id del tribunal o del profesional
         $proyectoId = AsignaTribunal::where('profesional_id',$profesionalId)
                                       ->where('renuncia',true)->get(['proyecto_id'])->toArray();
@@ -58,6 +59,19 @@ class ControllerRenunciaTribunal extends Controller
         return $proyectos;
         //return view('profesional_renuncia',compact($proyectos,$numeroRenuncias));
     }
+    public function renuncia($Request $peticion){
+      $mensaje = Array();
+      $mensaje = array("titulo"->"Renuncia profesional a proyecto", "mensaje" =>"Ningun profesional habilitado coinside con esta busqueda");
+      $idProfesional = $peticion->idProf;
+      $idProyecto = $peticion->idProyecto;
+      $existe = AsignaTribunal::where('proyecto_id',$idProyecto)
+                                ->where('profesional_id',$idProfesional)->get()->last();
+        if($existe != null){
+            
+        }
+      return $mensaje;
+    }
+    public function verificaProyecto()
 
     /**
     * Registra la renuncia de un proyecto recibe como parametro el id del profesional y del proyecto

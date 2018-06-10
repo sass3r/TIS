@@ -39,7 +39,7 @@ class ControllerProfesional extends Controller
             $mensaje = $this->registracion($requiere);
         }
         else{
-          $mensaje = array("titulo"=>"mensaje","mensaje"=>"El profesional ya esta registrado");
+          $mensaje = array("titulo"=>"mensaje","mensaje"=>"El profesional ya esta registrado en el sistema");
         }
         return Response::json($mensaje,200);
     }
@@ -84,7 +84,7 @@ public function registracion(Request $request)
     //$titulo->profesional_id = $profesional->id;
     //$titulo->grado_academico = $grado_academico;
     //$titulo->save();
-    return array("titulo"=>"Exito","mensaje"=>"Profesional registrado satisfactoriamente");
+    return array("titulo"=>"Exito","mensaje"=>"Profesional registrado ");
 }
 
 private function gradoAcademico(Request $request){

@@ -55,6 +55,7 @@ function mostrarResultados(){
         tr.appendChild(tdNombre);
         tablaProyectos.appendChild(tr);
     }
+
 }
 function queryProfesional(){
     termino = entradaTexto.val();
