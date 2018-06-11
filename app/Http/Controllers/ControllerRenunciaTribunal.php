@@ -14,6 +14,10 @@ use App\AsignaTribunal;
 use App\RenunciaTribunal;
 use App\PerfilProyecto;
 use App\Profesional;
+use App\ProyectoEstudiante;
+use App\Estudiante;
+use App\ProyectoTutor;
+use App\Tutor;
 use DB;
 
 class ControllerRenunciaTribunal extends Controller
@@ -40,7 +44,7 @@ class ControllerRenunciaTribunal extends Controller
   //Ordenados por fehca de creacion de forma descendente
     public function buscarProfesional($nombreProfesional){
         $proyectos = Array();
-        $proyecto = array("titulo"=>"profesinal","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda")
+        $proyecto = array("titulo"=>"profesinal","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda");
         $nombreProfesional = $this->normaliza($nombreProfesional);
         $profesional = Profesional::where('indice',$nombreProfesional,'estado',true)->get()->last();
         if($profesional != null){
@@ -51,7 +55,7 @@ class ControllerRenunciaTribunal extends Controller
         return Response::json($proyectos,200);//->paginate(10);
     }
 
-    public function renunciaProyectoProfesional($profesionalId){//resive el id del tribunal o del profesional
+    private function renunciaProyectoProfesional($profesionalId){//resive el id del tribunal o del profesional
         $proyectoId = AsignaTribunal::where('profesional_id',$profesionalId)
                                       ->where('renuncia',true)->get(['proyecto_id'])->toArray();
         //  dd($proyectoId);
@@ -59,19 +63,38 @@ class ControllerRenunciaTribunal extends Controller
         return $proyectos;
         //return view('profesional_renuncia',compact($proyectos,$numeroRenuncias));
     }
+
     public function renuncia($Request $peticion){
-      $mensaje = Array();
-      $mensaje = array("titulo"->"Renuncia profesional a proyecto", "mensaje" =>"Ningun profesional habilitado coinside con esta busqueda");
+      $respuesta = Array();
+      //$mensaje = array("titulo"->"Renuncia profesional a proyecto", "mensaje" =>"Ningun profesional habilitado coinside con esta busqueda");
       $idProfesional = $peticion->idProf;
       $idProyecto = $peticion->idProyecto;
-      $existe = AsignaTribunal::where('proyecto_id',$idProyecto)
-                                ->where('profesional_id',$idProfesional)->get()->last();
-        if($existe != null){
-            
-        }
-      return $mensaje;
+      $tribunal = $this->proyectoTribunal($idProyecto);
+      $estudiante = $this->proyectoEstudiante($idProyecto);
+      $tutor = $this->proyectoTutor($idProyecto);
+      $proyecto = PerfilProyecto:: where('id',$idProyecto)->get()->toArray();
+      $respuesta = array('tribunal'=>$tribunal,'estudiante'=>$estudiante,'tutor'=>$tutor,'proyecto'=>$proyecto);
+      return $respuesta;
+      //return $mensaje;
     }
-    public function verificaProyecto()
+    public function proyectoTribunal($idProyecto){
+        $tribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['profesional_id'])->toArray();
+        //$tribunal1 = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['renuncia'])->toArray();
+        $tribunal = Profesional::whereIn('id',$tribunalId)->get(['indice'])->toArray();
+        return $tribunal;
+    }
+    public function proyectoEstudiante($idProyecto){
+         $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])-> toArray();
+         $estudiante = Estudiante:: whereIn('id',$estudianteId)->get()->toArray();
+         return $estudiante;
+    }
+
+    public function proyectoTutor($idProyecto){
+      $tutorId = ProyectoTutor::where('proyecto_id',$idProyecto)->get(['tutor_id'])->toArray();
+      $tutor = Tutor:: whereIn('id',$tutorId)->get()->toArray();
+      return $tutor;
+    }
+  //  public function verificaProyecto()
 
     /**
     * Registra la renuncia de un proyecto recibe como parametro el id del profesional y del proyecto
@@ -95,7 +118,7 @@ class ControllerRenunciaTribunal extends Controller
     //   return $mensaje;
     // }
 
-      public function normaliza ($cadena)
+      public function normaliza($cadena)
       {
           $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
           $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
