@@ -50,7 +50,7 @@
                 <table class="highlight responsive-table">
                   <thead>
                     <tr>
-                      <th>ID proyecto</th>
+                      <th>ID</th>
                       <th>Proyecto</th>
                       <th>Periodo</th>
                       <th>Renuncia</th>
