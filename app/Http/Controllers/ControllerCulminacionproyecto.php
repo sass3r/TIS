@@ -29,6 +29,7 @@ class ControllerCulminacionproyecto extends Controller
   {
     $mensaje = Array();
     $terminado = PerfilProyecto::find($proyectoId);
+    dd($terminado);
     if($terminado != null){
       if($terminado->terminado == false)
       {

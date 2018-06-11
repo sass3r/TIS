@@ -46,7 +46,7 @@ class ControllerRenunciaTribunal extends Controller
         $proyectos = Array();
         $proyecto = array("titulo"=>"profesinal","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda");
         $nombreProfesional = $this->normaliza($nombreProfesional);
-        $profesional = Profesional::where('indice',$nombreProfesional,'estado',true)->get()->last();
+        $profesional = Profesional::where('indice',$nombreProfesional)->where('estado',true)->get()->last();
         if($profesional != null){
           $idProfesional = $profesional->id;
           $proyectosProfesional = $this->renunciaProyectoProfesional($idProfesional);
@@ -64,9 +64,8 @@ class ControllerRenunciaTribunal extends Controller
         //return view('profesional_renuncia',compact($proyectos,$numeroRenuncias));
     }
 
-    public function renuncia($Request $peticion){
+    public function renuncia(Request $peticion){
       $respuesta = Array();
-      //$mensaje = array("titulo"->"Renuncia profesional a proyecto", "mensaje" =>"Ningun profesional habilitado coinside con esta busqueda");
       $idProfesional = $peticion->idProf;
       $idProyecto = $peticion->idProyecto;
       $tribunal = $this->proyectoTribunal($idProyecto);
@@ -75,8 +74,8 @@ class ControllerRenunciaTribunal extends Controller
       $proyecto = PerfilProyecto:: where('id',$idProyecto)->get()->toArray();
       $respuesta = array('tribunal'=>$tribunal,'estudiante'=>$estudiante,'tutor'=>$tutor,'proyecto'=>$proyecto);
       return $respuesta;
-      //return $mensaje;
     }
+
     public function proyectoTribunal($idProyecto){
         $tribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['profesional_id'])->toArray();
         //$tribunal1 = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['renuncia'])->toArray();
