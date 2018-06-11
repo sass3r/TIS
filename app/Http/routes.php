@@ -194,6 +194,23 @@ Route::get('registrarUsuario',function(){
     return $respuesta;
 });
 
+///
+Route::get('registrarResponsable',function(){
+    $respuesta;
+    if(Auth::guest()){
+        $respuesta =  Redirect::to('login');
+    }else{
+        $usuario = Auth::user();
+        $nombreUsuario = $usuario->name;
+        if(Bouncer::is($usuario)->an('administrador'))
+            $respuesta = view('registrarResponsable',compact('nombreUsuario'));
+        else
+            $respuesta = view('accesoDenegado',compact('nombreUsuario'));
+    }
+    return $respuesta;
+});
+///
+
 Route::get('renuncias',function(){
     if(Auth::guest()){
         return Redirect::to('login');
@@ -211,6 +228,16 @@ Route::get('proyectosAsignados',function(){
         $usuario = Auth::user();
         $nombreUsuario = $usuario->name;
         return view('proyectosAsignados',compact('nombreUsuario'));
+    }
+});
+
+Route::get('m404',function(){
+    if(Auth::guest()){
+        return Redirect::to('login');
+    }else{
+        $usuario = Auth::user();
+        $nombreUsuario = $usuario->name;
+        return view('m404',compact('nombreUsuario'));
     }
 });
 

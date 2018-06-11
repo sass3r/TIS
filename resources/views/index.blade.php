@@ -31,7 +31,7 @@
                               <div class="row">
                                 <div class="input-field col s12">
                                   <input id="correo" type="email" class="validate">
-                                  <label for="correo">Email</label>
+                                  <label for="correo">Correo electr&oacute;nico (o nombre de usuario)</label>
                                 </div>
                               </div>
 
@@ -62,7 +62,6 @@
                       </div>
                     </div>
                   </div>
-                  
                 </div>
               <br>
               <!--div class="col l12 m12 s12">

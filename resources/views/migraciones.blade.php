@@ -37,20 +37,19 @@
     <div class="col l6 offset-l3 s12 m12">
       <div class="card grey lighten-5">
         <div class="card-content">
-          <div class="container">
-            <br>
+          <div class="container"><br>
             <h2>Migrar registros</h2><br>
+            <p>El sistema requiere la migraci&oacute;n de archivos en el orden:</p>
+            <p> &Aacute;reas -> Profesionales -> Proyectos finales</p>
             <form class="form-excel" name="form-file" method="post" action="{{ url('proyecto-informatica') }}" enctype="multipart/form-data">
-
               {{csrf_field()}}
-
               <div class="row">
                 <div class="col input-field s11 m11">
                   <select id="option" onchange="cambio();correccionSelect()">
                     <option value="" disabled selected><a>Seleccionar Categor&iacute;a</a></option>
                     <option value="import-area"><a>&Aacute;reas</a></option>
                     <option value="import-profesional"><a>Profesionales</a></option>
-                    <option value="proyecto-sistemas"><a>Proyectos Finales</a></option>
+                    <option value="proyecto-sistemas"><a>Proyectos finales</a></option>
                   </select>
                   <p class="mensaje" id="mensaje-categoria">Seleccione una categoría de migración</p>
                 </div>

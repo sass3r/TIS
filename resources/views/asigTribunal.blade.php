@@ -4,7 +4,6 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
-  
   <div id="modal" class="modal">
     <div class="modal-content">
       <h4 id="titulo">Titulo</h4>
@@ -18,7 +17,7 @@
 	<div class="row">
     <div class="col l8 offset-l2 s12 m12">
         <div class="row">
-          <h1>Asignaci&oacute;n de tribunal</h1>
+          <h2>Asignaci&oacute;n de tribunal</h2>
 
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
@@ -34,7 +33,7 @@
             <div class="card horizontal grey lighten-5">
               <div class="card-stacked">
                 <div class="card-content s12 m12">
-                  <h2>Proyectos encontrados</h2>
+                  <h3>Proyectos encontrados</h3>
                   <table class="highlight responsive-table" id="tablaProyectos">
                     <thead>
                       <tr>
@@ -45,9 +44,7 @@
                       </tr>
                     </thead>
 
-                    <tbody id="tBody">
-
-                    </tbody>
+                    <tbody id="tBody"></tbody>
                   </table>
                 </div>
 

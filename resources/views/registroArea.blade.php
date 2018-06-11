@@ -16,12 +16,12 @@
   </div>
 
   <div id="block-div" style="height: 50px; display: none;">
-      <div>
+    <div>
       <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
-      </div>
-      <div>
+    </div>
+    <div>
       <strong>Por favor espere...</strong>
-      </div>
+    </div>
   </div>
     <br>
     <div class="row">
@@ -31,7 +31,6 @@
             <div class="container">
               <br>
               <h2>Registrar &aacute;rea</h2>
-
               <form class="col m12 s12" name="formulario-areas" id="formulario-areas" method="post" action="{{ url('areas/registrar') }}" >
               {{csrf_field()}}
                 <div class="row">
@@ -59,21 +58,22 @@
                 <div class="row">
                   <div class="card col s12">
                     <div class="card-content white-text">
-                        <input type="checkbox"  method="post" class="filled-in" id="verificacionSubarea" name="esSubarea"/>
-                        <label for="verificacionSubarea">&Eacute;sta es una sub&aacute;rea</label>
+                      <input type="checkbox"  method="post" class="filled-in" id="verificacionSubarea" name="esSubarea"/>
+                      <label for="verificacionSubarea">&Eacute;sta es una sub&aacute;rea</label>
                     </div>
                     <div class="card-action" id="subarea" style="display:none;">
-                       <div class="chips chips-autocomplete"></div>
+                      <div class="chips chips-autocomplete"></div>
 
-                       <input id="id_area" type="number" method="post" name="area_id" style="display: none;"/>
-                       <!--<input id="areaOrigin"  method="post" type="text"  name="originArea" class="validate">-->
-                       <label for="areaOrigin">&Aacute;rea de origen</label>
-                       <i class="material-icons cancel" id="verificar-subarea">cancel</i>
-                       <p class="mensaje" id="mensaje-subarea">Ingrese un &aacute;rea v&aacute;lida</p>
+                      <input id="id_area" type="number" method="post" name="area_id" style="display: none;"/>
+                      <!--<input id="areaOrigin"  method="post" type="text"  name="originArea" class="validate">-->
+                      <label for="areaOrigin">&Aacute;rea de origen</label>
+                      <i class="material-icons cancel" id="verificar-subarea">cancel</i>
+                      <p class="mensaje" id="mensaje-subarea">Ingrese un &aacute;rea v&aacute;lida</p>
                     </div>
                   </div>
                 </div>
               </form>
+              
               <center>
                 <div class="row">
                   <div class="col l6 m6 s6">

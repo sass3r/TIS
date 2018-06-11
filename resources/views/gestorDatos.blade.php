@@ -27,8 +27,8 @@
       <div id="profs" class="col s12">
         <div class="row"><br>
           <div class="col l2"></div>
-          <div class="col l8 m12 s12 ">      
-            <h2>Profesionales</h2><br>
+          <div class="col l8 m12 s12">      
+            <h2>Gestor de datos | Profesionales</h2><br>
             @can('registrar-profesional')
             <div class="col l4 m12 s12">
               <div class="row">
@@ -53,7 +53,7 @@
                     <a href="/profesionales/asignar-area">
                       <div class="card-content">
                         <center><i class="material-icons large">how_to_reg</i></center>
-                        <center>Asignar &aacute;rea a profesionales</center>
+                        <center>Asignar &aacute;rea a profesional</center>
                       </div>
                     </a>
                   </div>
@@ -198,6 +198,23 @@
                       <div class="card-content">
                         <center><i class="material-icons large">group_add</i></center>
                         <center>Registrar usuario</center>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            @endcan
+
+            @can('registrar-responsable')
+            <div class="col l4 m12 s12">
+              <div class="row">
+                <div class="col s12">
+                  <div class="card grey lighten-4">
+                    <a href="/registrarResponsable">
+                      <div class="card-content">
+                        <center><i class="material-icons large">group_add</i></center>
+                        <center>Registrar responsable de notificaciones de asignaci&oacute;n</center>
                       </div>
                     </a>
                   </div>
