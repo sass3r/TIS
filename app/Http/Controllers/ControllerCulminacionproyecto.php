@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\PerfilProyecto;
+use App\AsignaTribunal;
+use App\RenunciaTribunal;
+use App\Profesional;
+use App\ProyectoEstudiante;
+use App\Estudiante;
+use App\ProyectoTutor;
+use App\Tutor;
 use DB;
 use Log;
 
@@ -23,20 +30,21 @@ class ControllerCulminacionproyecto extends Controller
   //   $proyecto->save();
   //   $mensaje = array('titulo'=>'proyecto','mensaje'=>'registro de proyecto terminado exitoso');
   // }
+  /*****************************************************/
   // Funcion que verifica si el proyecto que quiero registrar como terminado
   //ya fue registrado antes de registrarlo
-  public function proyectoTerminado($proyectoId)
+  public function proyectoTerminado(Request $peticion)
   {
     $mensaje = Array();
+    $proyectoId = $peticion->id;
     $terminado = PerfilProyecto::find($proyectoId);
-    dd($terminado);
     if($terminado != null){
       if($terminado->terminado == false)
       {
         $mensaje = array('titulo'=>'proyecto','mensaje'=>'Desea registrar la cuminacion del proyecto');
-        // $terminado->terminado = true;
-        // $terminado->save();
-        //$this->proyectoTerminado($terminado, &$mensaje);
+        $terminado->terminado = true;
+        $terminado->save();
+        $this->terminoProyecto($peticion);
       }
       else{
         $mensaje = array('titulo'=>'proyecto','mensaje'=>'Ya se registro la cuminacion del proyecto');
@@ -48,17 +56,14 @@ class ControllerCulminacionproyecto extends Controller
     return $mensaje;
   }
   //por si ne necesita saber que proyectos ya fueron registrados como terminados
-  // public function terminoProyecto($id){
-  //   //$mensaje = Array('mensaje'=>'El proyecto aun no se registrado como terminado');
-  //   $termino = false;
-  //   $proyecto = PerfilProyecto::find($id);
-  //   if($proyecto != null){
-  //     return true;
-  //     //$mensaje = array('mensaje'=>'El proyecto ya se a registrado como terminado');
-  //     //Por si se quiere un mensaje de si se termino o no
-  //   }
-  //   return termino;
-  // }
+  public function terminoProyecto(Request $peticion){
+      $fecha = $peticion->fecha;
+      $fechaRegistro = getDate();
+      $terminado = new ProyetoTerminado;
+      $terminado->fecha_renuncia= fecha;
+      $terminado->fecha_culminacion = $fechaRegistro;
+      $terminado->save();
+  }
 
   public function buscar($terminoBusqueda,$pagina)
   {
@@ -82,6 +87,37 @@ class ControllerCulminacionproyecto extends Controller
       return Response::json($proyectosPaginados,200);
   }
 
+/* posibles funciones para los detalles del proyecto 
+  public function proyecto(Request $peticion){
+    $respuesta = Array();
+    $idProfesional = $peticion->idProf;
+    $idProyecto = $peticion->idProyecto;
+    $tribunal = $this->proyectoTribunal($idProyecto);
+    $estudiante = $this->proyectoEstudiante($idProyecto);
+    $tutor = $this->proyectoTutor($idProyecto);
+    $proyecto = PerfilProyecto:: where('id',$idProyecto)->get()->toArray();
+    $respuesta = array('tribunal'=>$tribunal,'estudiante'=>$estudiante,'tutor'=>$tutor,'proyecto'=>$proyecto);
+    return $respuesta;
+  }
+
+  public function proyectoTribunal($idProyecto){
+      $tribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['profesional_id'])->toArray();
+      //$tribunal1 = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['renuncia'])->toArray();
+      $tribunal = Profesional::whereIn('id',$tribunalId)->get(['indice'])->toArray();
+      return $tribunal;
+  }
+  public function proyectoEstudiante($idProyecto){
+       $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])-> toArray();
+       $estudiante = Estudiante:: whereIn('id',$estudianteId)->get()->toArray();
+       return $estudiante;
+  }
+
+  public function proyectoTutor($idProyecto){
+    $tutorId = ProyectoTutor::where('proyecto_id',$idProyecto)->get(['tutor_id'])->toArray();
+    $tutor = Tutor:: whereIn('id',$tutorId)->get()->toArray();
+    return $tutor;
+  }
+*/
    public function normaliza($cadena){
       $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
       $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
