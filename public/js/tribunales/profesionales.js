@@ -81,23 +81,31 @@ function mensaje(titulo,contenido){
 function aderirTrubunal(profNombre,profId){
     console.log("aderir profesional");
     let profTag = document.createElement("p");
-    let atr = document.createAttribute("id");
+    let profClass = document.createAttribute("class");
     let iconoEliminar = document.createElement("i");
     let iconoClass = document.createAttribute("class");
     let iconoIdAttr = document.createAttribute("id");
+    let div = document.createElement("div");
+    let divClass = document.createAttribute("class");
+    let divId = document.createAttribute("id");
     let cont = document.getElementsByClassName(".tribunales")[0];
     let iconoId = "eliminar"+profId;
-    iconoClass.value = "material-icons minus-circle";
+    iconoClass.value = "col s2 material-icons minus-circle";
     iconoIdAttr.value = iconoId;
     iconoEliminar.innerHTML = "do_not_disturb_on";
+    divClass.value = "row";
+    divId.value = profId;
+    div.setAttributeNode(divClass);
+    div.setAttributeNode(divId);
     iconoEliminar.setAttributeNode(iconoClass);
     iconoEliminar.setAttributeNode(iconoIdAttr);
     console.log(profId);
-    atr.value=profId;
-    profTag.setAttributeNode(atr);
+    profClass.value="col s10";
+    profTag.setAttributeNode(profClass);
     profTag.innerText=profNombre;
-    cont.appendChild(profTag);
-    cont.appendChild(iconoEliminar);
+    div.appendChild(profTag);
+    div.appendChild(iconoEliminar);
+    cont.appendChild(div);
 	$(iconoEliminar).click(function(){
 		console.log("eliminar prof id " + profId);
 		eliminarProf(profId,iconoId);
@@ -105,7 +113,7 @@ function aderirTrubunal(profNombre,profId){
 }
 function eliminarProf(id,iconoId){
     $('#'+id).remove();
-    $('#'+iconoId).remove();
+    //$('#'+iconoId).remove();
     idTribunales.splice(idTribunales.indexOf(id),1);
     tribunalMax = tribunalMax - 1;
     console.log(idTribunales);
@@ -116,7 +124,7 @@ function verificarTribunal(){
     tribunalMax = tribunales.length;
     for(let i = 0;i < tribunalMax;i++){
         let elementoTribunal = tribunales[i];
-        let idTribunal = $(elementoTribunal).attr('id');
+        let idTribunal = $(elementoTribunal).attr('idprof');
         let nombreTribunal = elementoTribunal.innerHTML;
         console.log(idTribunal);
         console.log(nombreTribunal);
