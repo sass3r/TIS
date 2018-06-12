@@ -62,8 +62,10 @@
                   </div>
                   <thead>
                     <tr>
-                        <th>ID profesional</th>
-                        <th>Nombre</th>
+                        <th>No</th>
+                        <th>Profesional</th>
+                        <th></th>
+                        <th></th>
                         <th>Asignar</th>
                     </tr>
                   </thead>

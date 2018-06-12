@@ -45,7 +45,7 @@
         <div class="card horizontal grey lighten-5">
           <div class="card-stacked">
             <div class="card-content">             
-              <div class="row"> 
+              <div class="row">
                 <h3>Proyectos asignados</h3>
                 <table class="highlight responsive-table">
                   <thead>
@@ -66,7 +66,7 @@
                 </table>
               </div> 
 
-              <form name="formAsignacion"style="display: none;">
+              <form name="formAsignacion" style="display: none;">
                 {{csrf_field()}}
                 <input id="profesional" name="profesional_id" type="number">
                 <input id="proyecto" name="proyecto_id" type="number">

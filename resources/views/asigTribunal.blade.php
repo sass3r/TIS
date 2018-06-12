@@ -16,13 +16,12 @@
 
 	<div class="row">
     <div class="col l8 offset-l2 s12 m12">
-        <div class="row">
-          <h2>Asignaci&oacute;n de tribunal</h2>
-
+        <div class="row"><br>
+          <h2>&nbsp;&nbsp;&nbsp;Asignaci&oacute;n de tribunal</h2>
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
             <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="200" required="Inserte el nombre del proyecto"/>
-            <label for="idProy">Inserte el nombre del proyecto a buscar</label>
+            <label for="idProy">Buscar proyecto</label>
             <!--o nombre del estudiante a buscar-->
           </div>
           <div class="col s2 m2">
