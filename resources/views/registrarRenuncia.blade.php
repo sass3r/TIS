@@ -1,6 +1,7 @@
 @extends('app1')
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/autocompletado.css') }}" rel="stylesheet">
 @stop
 @section('content')
 
