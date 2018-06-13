@@ -98,6 +98,48 @@ class ControllerOfertaTribunal extends Controller
       return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal'));
 
     }
+
+    public function obtenerOferta(Request $request,$idProy,$pagina){
+        $nombreProy = \DB::table('proyectos')
+            ->select('titulo')
+            ->where('id',$idProy)->first();
+      $uno = \DB::table('areas_proyectos')
+                ->select('area_id')
+                ->whereExists(function ($query) use ($idProy){
+                  $query->select(\DB::raw(1))
+                  ->from('proyectos')
+                  ->whereRaw('areas_proyectos.proyecto_id = ' . $idProy);//400 debe ser remplazado con id de la seleccion de proyecto
+                });
+      //encontramos su area(s) sub-area(s)
+      $dos = \DB::table('areas')
+                ->select('*')
+                ->whereIn('id',$uno);
+      //enlazamos todas las aras y subareas relacionadas con el proyecto
+      $tres = \DB::table('areas')
+                ->select('id')
+                ->whereIn('indice', $dos->select('indice'));
+      //encontramos los id de los profesionales
+      $cuatro =\DB::table('asigna_areas')
+                ->select('profesional_id')
+                ->whereIn('area_id',$tres->select('id'));
+      //obtenemos los profecionales
+    //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
+      $oferta = $this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
+                ->select('*')
+                ->whereIn('id',$cuatro)->limit(10)->get();
+
+      $oferta2 =$this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
+                ->select('*')
+                ->orderBy('apellido_paterno')->get();
+      $ofertaFinal = $oferta->merge($oferta2);
+      $tamResultados = count($ofertaFinal);
+      $ofertaPaginada = $ofertaFinal->forPage($pagina,10);
+      $resPorPagina = count($ofertaPaginada);
+      $resultados = array("numeroResultados"=>$resPorPagina,"totalResultados"=>$tamResultados,"propuesta"=>$ofertaPaginada);
+      return Response::json($resultados,200);
+    
+    }
+
     public function exceptuarTutores($tituloProyecto)
     {
       $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
@@ -140,10 +182,10 @@ class ControllerOfertaTribunal extends Controller
       }
       if($idProfesionalRenuncia !=[] && count($idProfesionalRenuncia)==1){
         if($idExceptionTutor != [] && count($idExceptionTutor)==1){
-            $profesional->where('id','<>',$idProfesionalRenuncia)->get()->toArray();
+            $profesional->where('id','<>',$idProfesionalRenuncia);
         }else{
             if($idExceptionTutor != [] && count($idExceptionTutor)==1){
-                $profesional = Profesional::where('id','<>',$idProfesionalRenuncia)->get()->toArray();
+                $profesional = Profesional::where('id','<>',$idProfesionalRenuncia);
             }
         }
       }

@@ -24,8 +24,8 @@
 
 <div class="main">
 	<div class="row">
-    <div class="col l2"></div>
-    <div class="col l7 s12 m12">
+    <div class="col l3"></div>
+    <div class="col l8 s8 m8">
       <br>
       {{csrf_field()}}
       <h1>Profesionales propuestos</h1>
@@ -62,16 +62,15 @@
                   </div>
                   <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Profesional</th>
-                        <th></th>
-                        <th></th>
+                        <th>ID profesional</th>
+                        <th>Nombre</th>
                         <th>Asignar</th>
                     </tr>
                   </thead>
-
-                  <tbody>
-										@foreach ($oferta as $profecional)
+                  <tbody id="tBody">
+                  </tbody>
+                  <tbody id="tablaOferta">
+										<!--@foreach ($oferta as $profecional)
                     <tr>
 											<td>{{$profecional->id}}</td>
 											<td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
@@ -79,10 +78,10 @@
                           <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}} profNombre={{$profecional->apellido_paterno."_".$profecional->apellido_materno."_".$profecional->nombre}}>Asignar</button>
 											</td>
                     </tr>
-										@endforeach
+										@endforeach-->
 
                   </tbody>
-                  <tbody>
+                  <!--tbody>
                     <td>
                       <h2>Orden Alfabetico</h2>
                     </td>
@@ -96,9 +95,7 @@
                     </tr>
                     @endforeach
 
-                  </tbody>
-                  <tbody id="tBody">
-                  </tbody>
+                  </tbody-->
                 </table>
 
                 <form name="formAsignacion"style="display: none;">
@@ -112,7 +109,7 @@
                   <div class="col l12 m12 s12">
                     <ul class="pagination">
                       <!--li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li-->
-					  {!! $oferta2->render() !!}
+					  <!--{!! $oferta2->render() !!}-->
                       <!--li class="active"><a href="#!">1</a></li>
                       <li class="waves-effect"><a href="#!">2</a></li>
                       <li class="waves-effect"><a href="#!">3</a></li-->
@@ -145,7 +142,7 @@
     </div>
 
 
-      <div class="col l3 s10 m10">
+      <div class="col l3 s3 m3">
 
         <!--<ul id="slide-out-r" class="side-nav fixed right">-->
         <ul id="slide-out-r" class="side-nav fixed right">
