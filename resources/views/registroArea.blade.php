@@ -1,5 +1,6 @@
 @extends('app')
 @section('head')
+<link href="{{ asset('css/app.css') }}" rel="stylesheet">
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 <link href="{{ asset('css/autocompletado.css') }}" rel="stylesheet">
 @stop
@@ -73,7 +74,7 @@
                   </div>
                 </div>
               </form>
-              
+
               <center>
                 <div class="row">
                   <div class="col l6 m6 s6">

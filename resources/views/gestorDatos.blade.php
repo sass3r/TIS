@@ -3,7 +3,7 @@
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 @stop
 @section('content')
-	<main>   
+	<main>
     <div class="row">
       <!--center><h1>Gestor de datos</h1></center><br-->
       <div class="col s12">
@@ -110,11 +110,11 @@
               </div>
             </div>
             @endcan
-          </div> 
+          </div>
         </div>
       </div>
       @endcan
-      @can('acceder-tab-proy') 
+      @can('acceder-tab-proy')
       <div id="proyectos" class="col s12">
         <div class="row">
           <div class="col l2"></div>
@@ -123,7 +123,7 @@
         <div class="row">
           <div class="col l2"></div>
           <div class="col l8">
-            @can('registrar-culminacion') 
+            @can('registrar-culminacion')
             <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
@@ -155,7 +155,7 @@
               </div>
             </div>
             @endcan
-            @can('ver-renuncias') 
+            @can('ver-renuncias')
             <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
@@ -171,8 +171,8 @@
               </div>
             </div>
             @endcan
-            
-            <@can('registrar-renuncia')
+
+            @can('registrar-renuncia')
             <div class="col l4 m12 s12">
               <div class="row">
                 <div class="col s12">
@@ -191,8 +191,8 @@
           </div>
         </div>
       </div>
-      @endcan      
-   
+      @endcan
+
       @can('acceder-tab-usr')
       <div id="usuarios" class="col s12">
         <div class="row">
@@ -236,10 +236,10 @@
               </div>
             </div>
             @endcan
-            
+
             </div>
           </div>
-        </div>  
+        </div>
       </div>
       @endcan
     </div>
@@ -249,5 +249,5 @@
     $(document).ready(function(){
       $('.tabs').tabs();
     });
-  </script>  
+  </script>
 @stop

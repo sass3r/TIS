@@ -78,7 +78,7 @@ function mostrarResultados(){
             modal.modal();
             modal.modal('open');
             modal_titulo.innerHTML = "Aviso";
-            modal_mensaje.innerHTML = "No existen registros de renuncias del profesional"; 
+            modal_mensaje.innerHTML = "No existen registros de renuncias del profesional";
             mensajeMostrado=true;
         }
     }
@@ -123,7 +123,7 @@ function setTimeoutProfesionales(){
         profesionalAutocomplete.autocomplete({
             data: modelProfesionales,
         });
-    },50);
+    },90);
 }
 
 function procesarProfesionales(profesionales){

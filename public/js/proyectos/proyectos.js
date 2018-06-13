@@ -36,7 +36,7 @@ function buscar(cadena){
     setTimeout(function(){
         mostrarResultados();
 
-    },90);
+    },500);
 }
 
 function mostrarResultados(){
@@ -94,7 +94,7 @@ function setTimeoutProfesionales(){
         entradaTexto.autocomplete({
             data: modelProfesionales,
         });
-    },50);
+    },90);
 }
 function setProfesional(){
   buscar(entradaTexto.val());
