@@ -81,7 +81,7 @@
                     <!--<a class="waves-effect waves-blue btn" type="submit" id="enviar-areas" onsubmit="validateArea.js" name="addArea">A&ntilde;adir</a>-->
                   </div>
                   <div class="col l6 m6 s6">
-                    <a class="waves-effect waves-blue btn" href="/">Cancelar</a>
+                    <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
                   </div>
                 </div>
               </center>

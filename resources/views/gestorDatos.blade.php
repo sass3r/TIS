@@ -24,13 +24,16 @@
       </div>
 
       @can('acceder-tab-prof')
-      <div id="profs" class="col s12">
+      <div id="profs" class="col l12 m12 s12">
         <div class="row"><br>
           <div class="col l2"></div>
-          <div class="col l8 m12 s12">      
-            <h2>Gestor de datos | Profesionales</h2><br>
+          <div class="col l10 m10 s10"><h2>Profesionales</h2></div>
+        </div>
+        <div class="row">
+          <div class="col l3"></div>
+          <div class="col l8 m12 s12">
             @can('registrar-profesional')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
@@ -46,7 +49,7 @@
             </div>
             @endcan
             @can('asignar-areaprof')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
@@ -68,12 +71,15 @@
       @endcan
       @can('acceder-tab-areas')
       <div id="areas" class="col s12">
-        <div class="row"><br>
+        <div class="row">
           <div class="col l2"></div>
+          <div class="col l10 m10 s10"><h2>&Aacute;reas</h2></div>
+        </div>
+        <div class="row">
+          <div class="col l3"></div>
           <div class="col l8 m12 s12">
-            <h2>&Aacute;reas</h2><br>
             @can('registrar-area')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
@@ -89,14 +95,14 @@
             </div>
             @endcan
             @can('asignar-areaprof')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
                     <a href="/profesionales/asignar-area">
                       <div class="card-content">
                         <center><i class="material-icons large">how_to_reg</i></center>
-                        <center>Asignar &aacute;rea a profesionales</center>
+                        <center>Asignar &aacute;rea a profesional</center>
                       </div>
                     </a>
                   </div>
@@ -110,12 +116,15 @@
       @endcan
       @can('acceder-tab-proy') 
       <div id="proyectos" class="col s12">
-        <div class="row"><br>
+        <div class="row">
+          <div class="col l2"></div>
+          <div class="col l10 m10 s10 "><h2>Proyectos y asignaciones</h2></div>
+        </div>
+        <div class="row">
           <div class="col l2"></div>
           <div class="col l8">
-            <h2>Proyectos</h2><br>
             @can('registrar-culminacion') 
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
@@ -131,14 +140,14 @@
             </div>
             @endcan
             @can('ver-asignacion')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
                     <a href="/proyectosAsignados">
                       <div class="card-content">
-                        <center><i class="material-icons large">assignment_turned_in</i></center>
-                        <center>Proyectos asignados a tribunales</center>
+                        <center><i class="material-icons large">library_books</i></center>
+                        <center>Proyectos asignados a profesional</center>
                       </div>
                     </a>
                   </div>
@@ -147,14 +156,14 @@
             </div>
             @endcan
             @can('ver-renuncias') 
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
                     <a href="/renuncias">
                       <div class="card-content">
-                        <center><i class="material-icons large">assignment_turned_in</i></center>
-                        <center>Renuncias de tribunales</center><br>
+                        <center><i class="material-icons large">unsubscribe</i></center>
+                        <center>Renuncias de tribunal</center><br>
                       </div>
                     </a>
                   </div>
@@ -162,7 +171,8 @@
               </div>
             </div>
             @endcan
-            @can('registrar-renuncia')
+            
+            <!--@can('registrar-renuncia')
             <div class="col l4 m12 s12">
               <div class="row">
                 <div class="col s12">
@@ -177,7 +187,7 @@
                 </div>
               </div>
             </div>
-            @endcan
+            @endcan-->
           </div>
         </div>
       </div>
@@ -185,19 +195,22 @@
    
       @can('acceder-tab-usr')
       <div id="usuarios" class="col s12">
-        <div class="row"><br>
+        <div class="row">
           <div class="col l2"></div>
+          <div class="col l10 m10 s10 "><h2>Usuarios</h2> </div>
+        </div>
+        <div class="row">
+          <div class="col l3"></div>
           <div class="col l8">
-            <h2>Usuarios</h2><br>
             @can('registrar-usuario')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
                     <a href="/registrarUsuario">
                       <div class="card-content">
-                        <center><i class="material-icons large">group_add</i></center>
-                        <center>Registrar usuario</center>
+                        <center><i class="material-icons large">account_box</i></center>
+                        <center>Registrar usuario</center><br>
                       </div>
                     </a>
                   </div>
@@ -207,14 +220,15 @@
             @endcan
 
             @can('registrar-responsable')
-            <div class="col l4 m12 s12">
+            <div class="col l4 m9 offset-m1 s9 offset-s1">
               <div class="row">
                 <div class="col s12">
                   <div class="card grey lighten-4">
                     <a href="/registrarResponsable">
                       <div class="card-content">
-                        <center><i class="material-icons large">group_add</i></center>
-                        <center>Registrar responsable de notificaciones de asignaci&oacute;n</center>
+                        <!--center><i class="material-icons large">mail_outline</i></center>-->
+                        <center><i class="material-icons large">contact_mail</i></center>
+                        <center>Registrar responsable de notificaciones</center>
                       </div>
                     </a>
                   </div>

@@ -29,8 +29,6 @@
       <div class="card grey lighten-5">
         <div class="card-content">
           <div class="container"><br>
-            
-            <!--p>* Campos requeridos</p-->
             <div class="row">
               <form class="col l12 m12 s12" name="form-usr" id="form-usr">
                 {{csrf_field()}}
@@ -91,8 +89,9 @@
                   </div>
 
                   <div class="col l1 m1 s1">
-                        <i class="material-icons cancel" id="verificar-conf-pass">cancel</i>
+                    <i class="material-icons cancel" id="verificar-conf-pass">cancel</i>
                   </div>
+                  <!--p>* Campos requeridos</p-->
 
                 </div>
                 <!--Add captcha-->

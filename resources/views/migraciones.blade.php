@@ -46,7 +46,7 @@
               <div class="row">
                 <div class="col input-field s11 m11">
                   <select id="option" onchange="cambio();correccionSelect()">
-                    <option value="" disabled selected><a>Seleccionar Categor&iacute;a</a></option>
+                    <option value="" disabled selected><a>Seleccionar categor&iacute;a</a></option>
                     <option value="import-area"><a>&Aacute;reas</a></option>
                     <option value="import-profesional"><a>Profesionales</a></option>
                     <option value="proyecto-sistemas"><a>Proyectos finales</a></option>

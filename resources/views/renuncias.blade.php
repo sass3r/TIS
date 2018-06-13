@@ -29,7 +29,7 @@
   	<div class="row">
       <div class="col l2"></div>
       <div class="col l7 s12 m12">
-        <br>{{csrf_field()}}
+        {{csrf_field()}}<br><br>
         <h2>Profesionales renunciantes</h2>
           <div class="row">
             <div class="input-field col s11">
@@ -63,9 +63,7 @@
                 <div class="card-content">
                   <table class="highlight responsive-table">
                     <div class="row">
-                      <div class="col l9 s12 m12">
-                        <h3>Renuncias registradas</h3>
-                      </div>
+                      <h3>Renuncias registradas</h3>
                       <div class="col l3 s12 m12">
                         <!--<div class="row">
                           <a href="#" data-activates="slide-out-r">
