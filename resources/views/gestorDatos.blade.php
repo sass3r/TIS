@@ -172,7 +172,7 @@
             </div>
             @endcan
             
-            <!--@can('registrar-renuncia')
+            <@can('registrar-renuncia')
             <div class="col l4 m12 s12">
               <div class="row">
                 <div class="col s12">
@@ -187,7 +187,7 @@
                 </div>
               </div>
             </div>
-            @endcan-->
+            @endcan
           </div>
         </div>
       </div>

@@ -27,7 +27,7 @@ class ControllerAsignacionTribunal extends Controller
 {
     public function crear(Request $proyecto){
         $mensaje = Array();
-		    $proyectoId = $proyecto->proyecto_id;
+		$proyectoId = $proyecto->proyecto_id;
         $listaProfId =array_map('intval', explode(',', $proyecto->tribunal_final));
         foreach ($listaProfId as $profId) {
           Log::info("registrando asignacion " .$proyectoId . " " . $profId);
@@ -56,12 +56,12 @@ class ControllerAsignacionTribunal extends Controller
         return Response::json($mensaje);
     }
     private function existeAsignacion($proyecto_id,$profId,&$mensaje){
-        $proyecto = AsignaTribunal::where('proyecto_id',$proyecto_id)->where('profesional_id',$profId)->first();
+        $proyecto = AsignaTribunal::where('proyecto_id',$proyecto_id)->where('profesional_id',$profId)->where('renuncia',false)->first();
         return $proyecto;
     }
 
     private function verificarNumeroTribunales($proyectoId){
-        $numeroTribunales = AsignaTribunal::where('proyecto_id',$proyectoId)->get()->count();
+        $numeroTribunales = AsignaTribunal::where('proyecto_id',$proyectoId)->where('renuncia',false)->get()->count();
         return ($numeroTribunales <= 3);
     }
 

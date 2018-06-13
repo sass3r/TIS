@@ -3,13 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
 use Illuminate\Support\Facades\Response;
-// use Illuminate\Http\JsonResponse;
-
-use App\Http\Requests;
 use App\Http\Controllers\Controller;
-
 use App\AsignaTribunal;
 use App\RenunciaTribunal;
 use App\PerfilProyecto;
@@ -19,9 +14,86 @@ use App\Estudiante;
 use App\ProyectoTutor;
 use App\Tutor;
 use DB;
+use Log;
 
 class ControllerRenunciaTribunal extends Controller
 {
+
+    public function index( Request $request,$idProf,$idProy)
+    {
+        $nombreProy = \DB::table('proyectos')
+            ->select('titulo')
+            ->where('id',$idProy)->first();
+
+		$nombreTribRenuncia = \DB::table('profesionales')
+			->select('*')
+			->where('id',$idProf)->first();
+
+        $idTutor = \DB::table('asigna_tutores')
+                        ->select('tutor_id')
+                        ->where('proyecto_id',$idProy)->first();
+
+        $idEstudiante = \DB::table('proyectos_estudiantes')
+                        ->select('estudiante_id')
+                        ->where('proyecto_id',$idProy)->first();
+
+        if($idTutor != null){
+            $nombreTutor = \DB::table('tutores')
+                                      ->select('nombre','apellido_paterno','apellido_materno')
+                                      ->where('id',$idTutor->tutor_id)->first();
+        }
+        else
+        {
+            $nombreTutor = (object) array("nombre"=>"undefined","apellido_paterno"=>"undefined","apellido_materno"=>"undefined");
+        }
+
+        if($idEstudiante != null){
+           $nombreEstudiante = \DB::table('estudiantes')
+                          ->select('nombre')
+                          ->where('id',$idEstudiante->estudiante_id)->first();
+        }
+        else
+        {
+            $nombreEstudiante = (object) array("nombre"=>"undefined");
+        }
+
+      $uno = \DB::table('areas_proyectos')
+                ->select('area_id')
+                ->whereExists(function ($query) use ($idProy){
+                  $query->select(\DB::raw(1))
+                  ->from('proyectos')
+                  ->whereRaw('areas_proyectos.proyecto_id = ' . $idProy);//400 debe ser remplazado con id de la seleccion de proyecto
+                });
+      //encontramos su area(s) sub-area(s)
+      $dos = \DB::table('areas')
+                ->select('*')
+                ->whereIn('id',$uno);
+      //enlazamos todas las aras y subareas relacionadas con el proyecto
+      $tres = \DB::table('areas')
+                ->select('id')
+                ->whereIn('indice', $dos->select('indice'));
+      //encontramos los id de los profesionales
+      $cuatro =\DB::table('asigna_areas')
+                ->select('profesional_id')
+                ->whereIn('area_id',$tres->select('id'));
+      //obtenemos los profecionales
+    //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
+        try {
+        $arrayProy[] = $idProy;
+        $tribunal =\DB::table('asigna_tribunales')
+                  ->select('profesional_id')
+                  ->whereIn('proyecto_id',$arrayProy)->where('renuncia',false)->get();
+        $idTribunales = json_decode(json_encode($tribunal), true);
+        /*$nombresTribunal = $this->exceptuarTutores($nombreProy->titulo)
+                    ->select('*')
+                    ->whereIn('id',$tribunal);*/
+		$nombresTribunal=\DB::table('profesionales')->select('*')->whereIn('id',$idTribunales)->get();
+      } catch (\Exception $e) {
+
+      }
+      return view('renunciaTribunal', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreTribRenuncia'));
+
+    }
   // public function buscarProfesional($terminoBusqueda)
   // {
   //     $terminoBusqueda = $this->normaliza($terminoBusqueda);
@@ -99,23 +171,27 @@ class ControllerRenunciaTribunal extends Controller
     * Registra la renuncia de un proyecto recibe como parametro el id del profesional y del proyecto
     * como tambien los campos del formulario de renucia
     */
-    // public function registroRenuncia($profesionalId,$proyectoId,$forRenuncia)
-    // {
-    //   $asingacionRenuncia = AsignaTribunales::where('profesional_id',$profesionalId)
-    //                                           ->where('proyecto_id',$proyectoId)
-    //                                           ->get()->last();
-    //   $asingacionRenuncia->renuncia = true;
-    //   $asingacionRenuncia->save(); // actualiza el campo renuncia de asigna_tribunales
-    //   //Registar el formulario de renuncia e la base de datos
-    //   $renuncia = new App\RenunciaTribunal;
-    //   $mensaje = Array();
-    //   $renuncia->descripcion = $forRenuncia->descripcion;
-    //   $renuncia->fecha_renuncia = $forRenuncia->fecha;
-    //   $renuncia->asigna_tribunales_id = $asingacionRenuncia->id;
-    //   $renucia->save();
-    //   $menaje = array('mensaje'=>'La renuncia fue registrada');
-    //   return $mensaje;
-    // }
+    public function registroRenuncia(Request $request)
+    {
+	   $profesionalId = $request->profesional_id; 
+	   $proyectoId = $request->proyecto_id;
+	   $forRenuncia = $request->motivo_texto;
+       Log::info("Registrando renuncia ". $forRenuncia . $profesionalId . $proyectoId);
+       $asingacionRenuncia = AsignaTribunal::where('profesional_id',$profesionalId)
+                                               ->where('proyecto_id',$proyectoId)
+                                               ->get()->last();
+       $asingacionRenuncia->renuncia = true;
+       $asingacionRenuncia->save(); // actualiza el campo renuncia de asigna_tribunales
+       //Registar el formulario de renuncia e la base de datos
+       $renuncia = new RenunciaTribunal;
+       $mensaje = Array();
+       $renuncia->descripcion = $forRenuncia;
+       $renuncia->fecha_renuncia = date("D M d, Y G:i");
+       $renuncia->asigna_tribunales_id = $asingacionRenuncia->id;
+       $renuncia->save();
+       $mensaje = array('titulo'=>'Correcto','mensaje'=>'La renuncia fue registrada');
+       return Response::json($mensaje,200);
+    }
 
       public function normaliza($cadena)
       {

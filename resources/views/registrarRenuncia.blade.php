@@ -1,106 +1,96 @@
-@extends('app')
+@extends('app1')
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
 
-<!--<div id="modal" class="modal">
+  <div id="modal" class="modal">
     <div class="modal-content">
       <h4 id="titulo">Titulo</h4>
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="/areas/registrar" class="modal-action modal-close waves-effect btn">Aceptar</a>
+      <a href="#" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
     </div>
   </div>
 
   <div id="block-div" style="height: 50px; display: none;">
-      <div>
+    <div>
       <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
-      </div>
-      <div>
-      <strong>Cargando...</strong> 
-      </div>
-  </div>-->
-  
-  <div class="row">
-    <div class="col l6 offset-l3 s12 m12"><br>
-      <div class="card grey lighten-5">
-        <div class="card-content">
-          <div class="container"><br>
-            <h2>Registrar renuncia</h2>
-            <!--p>* Campos requeridos</p-->
-              <div class="row">
-
-                <form class="col m12 s12" name="form-prof" id="form-prof" method="post" autocomplete="on" action="{{ url('profesionales/renunciar') }}">
-                  
-                  {{csrf_field()}}
-                  
-                  <div class="row">
-                    <div class="input-field col l12 m12 s12">
-                      <i class="material-icons prefix">search</i>
-                      <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="100"/>
-                      <label for="idProy">Proyecto *</label>
-                    </div>
-                    <!--
-                    <div class="col s2 m2">
-                      <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
-                    </div>
-                    -->
-                  </div>
-
-                  <div class="row">
-                    <div class="col s12">
-                      <div class="row">
-                        <div class="input-field col l12 m12 s12">
-                          <i class="material-icons prefix">search</i>
-                          <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
-                          <label for="autocomplete-profesional">Profesional *</label>
-                           <!--<i class="material-icons">add</i>-->
-                          <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional valido</p>
-                          <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
-                        </div>
-                        <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-profesional">cancel</i> 
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-    
-                  <div class="row">
-                    <div class="input-field col l12 m12 s12">
-                      <textarea id="textarea1" class="materialize-textarea" name="perfil"></textarea>
-                      <label for="textarea1">Motivo *</label>
-                       <p class="mensaje" id="msjVacio">El campo es obligatorio</p>
-                    </div>
-                    <div class="col s1">
-                          <i class="material-icons cancel" id="verificar-motivo-">cancel</i> 
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col l6 m6 s6">
-                      <center>
-                        <a class="waves-effect waves-blue btn" id="submit-renuncia">Registrar</a>
-                      </center>
-                    </div>
-                    <div class="col l6 m6 s6">
-                      <center>
-                        <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
-                      </center>
-                    </div>
-                  </div> 
-
-                </form>
-              </div>
-            </div> 
-          </div>      
-        </div>
-      </div>
+    </div>
+    <div>
+      <strong>Por favor espere...</strong>
     </div>
   </div>
-  
-  <!--<script type="text/javascript" src="{{ asset('js/profesionales/renunciar.js') }}"></script>-->
-  
+
+  <div class="main">
+  	<div class="row">
+      <div class="col l2"></div>
+      <div class="col l7">
+        {{csrf_field()}}<br><br>
+        <h2>Registrar Renuncia de Tribunal</h2>
+
+  	    <div class="row">
+  	      <div class="input-field col l12 s12 m12">
+  	        <i class="material-icons prefix">search</i>
+  	        <input type="text" name="profesional" id="idProf" class="autocomplete" onkeydown="queryProfesional()" onchange="setProfesional()" autocomplete="off">
+  	        <label for="autocomplete-profesional">Buscar profesional</label>
+  	        <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
+  	      </div>
+  	    </div>
+
+        <div class="card horizontal grey lighten-5">
+          <div class="card-stacked">
+            <div class="card-content">             
+              <div class="row">
+                <h3>Proyectos asignados</h3>
+                <table class="highlight responsive-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Proyecto</th>
+                      <!--<th>Periodo</th>-->
+                      <th>Renuncia</th>
+                    </tr>
+                  </thead>
+                  <!--carlos considera js/tribunales/proyectos.js para ver como se agrega el boton-->
+                  <tbody id="tBody">
+                    <!--<td></td>
+                    <td></td>
+                    <td></td>
+                    <td><a href="#" data-target="slide-out" class="sidenav-trigger btn">Renunciar<i class="material-icons">chevron_right</i></a></td>-->
+                  </tbody>
+                </table>
+              </div> 
+
+              <form name="formAsignacion" style="display: none;">
+                {{csrf_field()}}
+                <input id="profesional" name="profesional_id" type="number">
+                <input id="proyecto" name="proyecto_id" type="number">
+              </form>
+
+              <div class="row">
+                <center>
+                  <div class="col l12 m12 s12">
+                    <ul class="pagination">
+                      <li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
+                      <li class="active"><a href="#!">1</a></li>
+                      <li class="waves-effect"><a href="#!">2</a></li>
+                      <li class="waves-effect"><a href="#!">3</a></li>
+                      <!--<li class="waves-effect"><a href="#!">4</a></li>
+                      <li class="waves-effect"><a href="#!">5</a></li>-->
+                      <li class="waves-effect"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
+                    </ul>
+                  </div>
+                </center>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script type="text/javascript" src="{{ asset('js/proyectos/registrarRenuncia.js')}}"></script>
 @stop

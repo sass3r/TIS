@@ -288,4 +288,6 @@ Route::post('password/email','Auth\PasswordController@postEmail');
 Route::get('password/reset/{token}','Auth\PasswordController@getReset');
 Route::post('password/reset','Auth\PasswordController@postReset');
 Route::get('obtenerOferta/{param}/{pagina}','ControllerOfertaTribunal@obtenerOferta');
+Route::get('/profesionales/renuncia/{idProf}/{idProy}','ControllerRenunciaTribunal@index')->name(10)->middleware('auth');
+Route::post('profesionales/renuncia/registrar','ControllerRenunciaTribunal@registroRenuncia');
 
