@@ -66,7 +66,7 @@ function obtenerOferta(proyId,pagina,mostrarPagina){
             generarPaginador();
             resaltarNumeroPagina(paginaActual,true);
         }
-    },500);
+    },1000);
 }
 
 function limpiarPaginador(){
