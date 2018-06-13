@@ -52,7 +52,7 @@ public function registracion(Request $request)
 
     $titulo = $this->gradoAcademico($request);
     $profesional= new Profesional;
-
+    $profesional->id = $this->maximo();
     $nombre = $request->nomProf;
     $apellido_paterno = $request->apellido_paterno;
     $apellido_materno = $request->apellido_materno;
@@ -86,9 +86,16 @@ public function registracion(Request $request)
     //$titulo->save();
     return array("titulo"=>"Exito","mensaje"=>"Profesional registrado ");
 }
-
+private function maximo(){
+    $profesionaId = Profesional::get(['id'])->toArray();
+    $idMasUno = (collect($profesionaId)->max());
+    $resultado = $idMasUno['id'] +1;
+    // dd($resultado);
+    return $resultado;
+}
 private function gradoAcademico(Request $request){
    $gradoAcademico = Titulo::where('nombre',$request->grado_academico)->get(['id'])->last();
+   // dd($gradoAcademico);
    return $gradoAcademico->id;
 }
 

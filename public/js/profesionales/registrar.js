@@ -112,7 +112,7 @@ function validarFormularioProfesional(){
     mensajeApellidoMaternoProfesional.className = "text-error";
   }
   // validacion de carnet de identidad
-  let validacionCi = new RegExp('[0-9]*[a-zA-Z]{1}?');
+  let validacionCi = new RegExp('[0-9]*[a-zA-Z]?');
   let validaNumero = validacionCi.test(ciVal);
   if(validaNumero){
       res = res && true;
@@ -131,6 +131,7 @@ function validarFormularioProfesional(){
   }
   // validacion de telefono
   let validaTelefono = validarTelefono(telefonoVal);
+  //console.log(validaTelefono);
   if(validaTelefono){
     console.log("validacion telefono " + validaTelefono);
     res = res && true;
@@ -212,11 +213,15 @@ function validaEmail(correo){
 function validarTelefono(telefono){
     let valida = false;
     let expresion = new RegExp('[0-9]*');
-    if(telefono.lengh != null || telefono.length != 0){
-      let validar = expresion.test(telefono);
-        if(valida === true){
+    let validar = expresion.test(telefono);
+
+    if(telefono != null || telefono.length != 0){
+      if(telefono.length >=7 &&telefono.length <=8){
+        if(validar === true){
           valida = true;
         }
+      }
+
     }
     else{
       valida = true;
