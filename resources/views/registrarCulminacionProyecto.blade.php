@@ -2,7 +2,7 @@
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
-  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link href="{{ asset('css/jquery-ui.css') }}" rel="stylesheet">
 @stop
 @section('content')
 <div id="modal" class="modal">
@@ -35,7 +35,7 @@
 
         <div class="card horizontal grey lighten-5">
           <div class="card-stacked">
-            <div class="card-content">             
+            <div class="card-content">
               <div class="row">
                 <h3>Proyectos registrados</h3>
                 <table class="highlight responsive-table">
@@ -53,7 +53,7 @@
                     <td><a href="#" data-target="slide-out" class="sidenav-trigger btn">Detalles<i class="material-icons">chevron_right</i></a></td>
                   </tbody>
                 </table>
-              </div> 
+              </div>
 
               <form name="formCulminacion" style="display: none;">
                 {{csrf_field()}}
@@ -125,7 +125,7 @@
     </div>
   </div>
 </div>
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script type="text/javascript" src="{{ asset('js/jquery-ui.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>
 @stop
 
@@ -178,4 +178,3 @@
       </div>
     </div>
   </div>-->
-
