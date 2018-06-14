@@ -172,7 +172,7 @@ Route::get('registrarCulminacionProyecto',function(){
 		$usuario = Auth::user();
 		$nombreUsuario = $usuario->name;
 		if(Bouncer::is($usuario)->an('administrador'))
-			$respuesta = view('registrarCulminacionProyecto',compact('nombreUsuario'));
+			$respuesta = view('culminacion',compact('nombreUsuario'));
 		else
 			$respuesta = view('accesoDenegado',compact('nombreUsuario'));
     }
@@ -266,9 +266,10 @@ Route::post('profesionales/asignar-area','ControllerAsignaArea@store');
 Route::post('import-area', 'ControllerArea@importarExcel');
 Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 //*****************************************************************************
-//Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminado');
-Route::get('proyecto/terminado/{id}','ControllerCulminacionproyecto@proyectoTerminado');
-
+Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminado');
+//Route::get('proyecto/terminado/{id}','ControllerCulminacionproyecto@proyectoTerminado');
+Route::get('proyecto/detalles/{id}','ControllerCulminacionproyecto@proyecto');
+Route::get('proyecto/terminado/buscar/{param}/{param1}','ControllerCulminacionproyecto@buscar');
 //*****************************************************************************
 //Migracion de Proyectos
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
@@ -290,4 +291,3 @@ Route::post('password/reset','Auth\PasswordController@postReset');
 Route::get('obtenerOferta/{param}/{pagina}','ControllerOfertaTribunal@obtenerOferta');
 Route::get('/profesionales/renuncia/{idProf}/{idProy}','ControllerRenunciaTribunal@index')->name(10)->middleware('auth');
 Route::post('profesionales/renuncia/registrar','ControllerRenunciaTribunal@registroRenuncia');
-

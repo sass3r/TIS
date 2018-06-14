@@ -5,10 +5,19 @@ var buscarProyecto;
 var modal;
 var modal_titulo;
 var modal_mensaje;
+var paginaActual;
+var busquedaUrl = undefined;
+var detallesProyecto = [];
 $(function() {
   modal = $('#modal');
   modal_titulo = $('#titulo')[0];
   modal_mensaje = $('#mensaje')[0];
+  let botonBuscar = $('#botonBuscar');
+  let entradaTexto = $('#idProy');
+  botonBuscar.click(function(){
+      //buscar(entradaTexto.val());
+      verificarProyectoTerminado(entradaTexto.val());
+  });
   $( "#datepicker" ).datepicker();
   console.log(modal);
     $('#enviar-culminacion').bind('click', function(){
@@ -21,7 +30,7 @@ $(function() {
             submitForm();// una vz validado recien se entra a esta funcion
         }
        else
-           alert('Fecha invalida. La fecha no debe sobrepasar la fecha actual');
+           mensaje('Error','Fecha invalida. La fecha no debe sobrepasar la fecha actual');
 });
 
     function isDate(txtDate){
@@ -56,8 +65,31 @@ $(function() {
     }
 });
 
+function verificarProyectoTerminado(cadena){
+    let url = "http://localhost:8000/verificar/culminado/" + cadena;
+    console.log(url);
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                let json = JSON.parse(response);
+                console.log(json);
+                if(json.culminado == "true"){
+				              mensaje("Advertencia","El proyecto: " + cadena + " ha culminado");
+                }else{
+                    buscar(cadena);
+                }
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+}
+
 function buscar(cadena){
-    let url = "http://localhost:8000/proyectos/search/" + cadena;
+    let url = "http://localhost:8000/proyecto/terminado/buscar/" + cadena;
     busquedaUrl = url;
     let urlPagina = url + '/1';
     let xhttp = new XMLHttpRequest();
@@ -84,7 +116,7 @@ function buscar(cadena){
         limpiarPaginador();
         generarPaginador();
         resaltarNumeroPagina(paginaActual,true);
-    },90);
+    },1000);
 }
 
 function mostrarResultados(){
@@ -101,25 +133,167 @@ function mostrarResultados(){
         let aHref = document.createElement('a');
         let attrHref = document.createAttribute('href');
         let aClass = document.createAttribute('class');
-		aClass.value = "btn";
-        attrHref.value = "oferta/"+proyecto.id;
+        let icono = document.createElement('i');
+        let iClass = document.createAttribute('class');
+		    aClass.value = "btn";
+        attrHref.value = "#";
         aHref.setAttributeNode(attrHref);
         aHref.setAttributeNode(aClass);
-        tdHref.appendChild(aHref);
         tdId.innerHTML = proyecto.id;
         tdNombre.innerHTML = proyecto.titulo;
-        aHref.innerHTML = "Asignar";
+        aHref.innerHTML = "Detalles";
+        iClass.value = "material-icons";
+        icono.innerHTML = "chevron_right";
+        icono.setAttributeNode(iClass);
+        aHref.appendChild(icono);
+        tdHref.appendChild(aHref);
         tr.appendChild(tdId);
         tr.appendChild(tdNombre);
         tr.appendChild(tdHref);
         tablaProyectos.appendChild(tr);
+        $(aHref).click(function(){
+          obtenerDetalles(proyecto.id);
+          $('#proyId').val(proyecto.id);
+        });
     }
+}
+
+function obtenerDetalles(idProyecto){
+    let url = "http://localhost:8000/proyecto/detalles/" + idProyecto;
+    console.log(url);
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                detallesProyecto = JSON.parse(response);
+                console.log(detallesProyecto);
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+    setTimeout(function(){
+        mostrarDetalles();
+    },1000);
+}
+
+function mostrarDetalles(){
+  let ulProyecto = $('#proyecto');
+  let ulEstudiante = $('#estudiante');
+  let ulTutor = $('#tutor');
+  let ulTribunal = $('#tribunal');
+  let proyecto = detallesProyecto.proyecto;
+  let estudiantes = detallesProyecto.estudiantes;
+  let tutores = detallesProyecto.tutores;
+  let tribunales = detallesProyecto.tribunales;
+  let nombreProyecto = proyecto[0].titulo;
+  let liNombre = document.createElement('li');
+  liNombre.innerHTML = nombreProyecto;
+  ulProyecto[0].innerHTML = "";
+  ulProyecto[0].appendChild(liNombre);
+  ulEstudiante[0].innerHTML = "";
+  for(let estudiante of estudiantes){
+    let liEstudiante = document.createElement('li');
+    liEstudiante.innerHTML = estudiante.nombre + " " + estudiante.apellido_paterno + " " + estudiante.apellido_materno;
+    ulEstudiante[0].appendChild(liEstudiante);
+  }
+  ulTutor[0].innerHTML = "";
+  for(let tutor of tutores){
+    let liTutor = document.createElement('li');
+    liTutor.innerHTML = tutor.nombre + " " + tutor.apellido_paterno + " " + tutor.apellido_materno;
+    ulTutor[0].appendChild(liTutor);
+  }
+  ulTribunal[0].innerHTML = "";
+  for(let tribunal of tribunales){
+    let liTribunal = document.createElement('li');
+    liTribunal.innerHTML = tribunal.nombre + " " + tribunal.apellido_paterno + " " + tribunal.apellido_materno;
+    ulTribunal[0].appendChild(liTribunal);
+  }
+}
+
+function generarPaginador(){
+    let numeroPaginas = modelProyectos.last_page;
+    let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
+    let paginadorElement = $('.pagination')[0];
+    for(let i = 1; i<=paginas; i++){
+        let li = document.createElement('li');
+        let attrClase = document.createAttribute('class');
+        attrClase.value = "waves-effect";
+        let attrId = document.createAttribute('id');
+        attrId.value = i;
+        li.setAttributeNode(attrClase);
+        li.setAttributeNode(attrId);
+        let a = document.createElement('a');
+        a.innerHTML = i;
+        let $li = $(li);
+        $li.click(function(){
+            let href = location.origin + location.pathname + "#";
+            mostrarPagina(i);
+            location.href = href;
+        });
+        li.appendChild(a);
+        paginadorElement.appendChild(li);
+    }
+}
+
+function mostrarPagina(numeroPagina){
+    urlPaginaAjax = busquedaUrl + '/' + numeroPagina;
+    obtenerPagina(urlPaginaAjax);
+    resaltarNumeroPagina(paginaActual,false);
+    resaltarNumeroPagina(numeroPagina,true);
+    paginaActual = numeroPagina;
+}
+
+function obtenerPagina(url){
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                let json = JSON.parse(response);
+                modelProyectos = json;
+                console.log(json);
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+    setTimeout(function(){
+        mostrarResultados();
+    },500);
+}
+
+function resaltarNumeroPagina(idPagina,activar){
+    let li = $('#'+idPagina)[0];
+    if(activar){
+        li.className = "waves-effect active";
+    }else{
+        li.className = "waves-effect";
+    }
+}
+
+function limpiarPaginador(){
+    let paginador = $('.pagination')[0];
+    paginador.innerHTML = "";
+}
+
+function mensaje(titulo,contenido){
+	let modal = $('#modal');
+	let modal_titulo = $('#titulo')[0];
+	let modal_mensaje = $('#mensaje')[0];
+    modal.modal();
+    modal.modal('open');
+    modal_titulo.innerHTML = titulo;
+    modal_mensaje.innerHTML = contenido;
 }
 
 function submitForm(){
     let proyectoVal = proyecto.val();
     var xmlHttpReq = new XMLHttpRequest();
-    var formData = new FormData(document.forms.namedItem("autocomplete-profesional"));
+    var formData = new FormData(document.forms.namedItem("formCulminacion"));
     var action = "http://localhost:8000/proyecto/terminado";
     xmlHttpReq.open("POST",action,true);
     xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
@@ -131,7 +305,6 @@ function submitForm(){
                 console.log(modal);
                 modal.modal();
                 modal.modal('open');
-                alert(mensaje);
                 console.log(mensaje);
                 modal_titulo.innerHTML = mensaje.titulo;
                 modal_mensaje.innerHTML = mensaje.mensaje;

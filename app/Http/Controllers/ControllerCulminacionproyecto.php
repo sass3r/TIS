@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Response;
+use Illuminate\Pagination\Paginator;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\PerfilProyecto;
+use App\ProyectoTerminado;
 use App\AsignaTribunal;
 use App\RenunciaTribunal;
 use App\Profesional;
@@ -36,34 +38,40 @@ class ControllerCulminacionproyecto extends Controller
   public function proyectoTerminado(Request $peticion)
   {
     $mensaje = Array();
-    $proyectoId = $peticion->id;
+    $proyectoId = $peticion->idProyecto;
     $terminado = PerfilProyecto::find($proyectoId);
     if($terminado != null){
       if($terminado->terminado == false)
       {
-        $mensaje = array('titulo'=>'proyecto','mensaje'=>'Desea registrar la cuminacion del proyecto');
+        $mensaje = array('titulo'=>'Correcto','mensaje'=>'Se registro la culminacion del proyecto');
         $terminado->terminado = true;
         $terminado->save();
-        $this->terminoProyecto($peticion);
+        $fecha = $peticion->fechaDefensa;
+        $fechaRegistro = date("D M d, Y G:i");
+        $proyTerminado = new ProyectoTerminado;
+        $proyTerminado->fecha_defenza = $fecha;
+        $proyTerminado->fecha_culminacion = $fechaRegistro;
+        $proyTerminado->proyecto_id = $proyectoId;
+        $proyTerminado->save();
       }
       else{
-        $mensaje = array('titulo'=>'proyecto','mensaje'=>'Ya se registro la cuminacion del proyecto');
+        $mensaje = array('titulo'=>'Error','mensaje'=>'Ya se registro la cuminacion del proyecto');
       }
     }
     else{
-      $mensaje = array('titulo'=>'proyecto','mensaje'=>'El proyecto no existe');
+      $mensaje = array('titulo'=>'Error','mensaje'=>'El proyecto no existe');
     }
-    return $mensaje;
+    return Response::json($mensaje,200);
   }
   //por si ne necesita saber que proyectos ya fueron registrados como terminados
-  public function terminoProyecto(Request $peticion){
-      $fecha = $peticion->fecha;
-      $fechaRegistro = getDate();
-      $terminado = new ProyetoTerminado;
-      $terminado->fecha_renuncia= fecha;
+  /*public function terminoProyecto(Request $peticion){
+      $fecha = $peticion->fechaDefensa;
+      $fechaRegistro = date("D M d, Y G:i");
+      $terminado = new ProyectoTerminado;
+      $terminado->fecha_defenza = fecha;
       $terminado->fecha_culminacion = $fechaRegistro;
       $terminado->save();
-  }
+  }*/
 
   public function buscar($terminoBusqueda,$pagina)
   {
@@ -81,43 +89,41 @@ class ControllerCulminacionproyecto extends Controller
       });
       Paginator::currentPageResolver(function() use ($pagina){
               return $pagina;
-
       });
       $proyectosPaginados = $proyectosEncontrados->paginate(15);
       return Response::json($proyectosPaginados,200);
   }
 
-/* posibles funciones para los detalles del proyecto 
-  public function proyecto(Request $peticion){
+/* posibles funciones para los detalles del proyecto */
+  public function proyecto($idProyecto){
     $respuesta = Array();
-    $idProfesional = $peticion->idProf;
-    $idProyecto = $peticion->idProyecto;
     $tribunal = $this->proyectoTribunal($idProyecto);
     $estudiante = $this->proyectoEstudiante($idProyecto);
     $tutor = $this->proyectoTutor($idProyecto);
-    $proyecto = PerfilProyecto:: where('id',$idProyecto)->get()->toArray();
-    $respuesta = array('tribunal'=>$tribunal,'estudiante'=>$estudiante,'tutor'=>$tutor,'proyecto'=>$proyecto);
-    return $respuesta;
+    $proyecto = PerfilProyecto::where('id',$idProyecto)->get()->toArray();
+    $respuesta = array('tribunales'=>$tribunal,'estudiantes'=>$estudiante,'tutores'=>$tutor,'proyecto'=>$proyecto);
+    return Response::json($respuesta,200);
   }
 
   public function proyectoTribunal($idProyecto){
       $tribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['profesional_id'])->toArray();
       //$tribunal1 = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['renuncia'])->toArray();
-      $tribunal = Profesional::whereIn('id',$tribunalId)->get(['indice'])->toArray();
+      $tribunal = Profesional::whereIn('id',$tribunalId)->get()->toArray();
       return $tribunal;
   }
+
   public function proyectoEstudiante($idProyecto){
-       $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])-> toArray();
-       $estudiante = Estudiante:: whereIn('id',$estudianteId)->get()->toArray();
+       $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])->toArray();
+       $estudiante = Estudiante::whereIn('id',$estudianteId)->get()->toArray();
        return $estudiante;
   }
 
   public function proyectoTutor($idProyecto){
     $tutorId = ProyectoTutor::where('proyecto_id',$idProyecto)->get(['tutor_id'])->toArray();
-    $tutor = Tutor:: whereIn('id',$tutorId)->get()->toArray();
+    $tutor = Tutor::whereIn('id',$tutorId)->get()->toArray();
     return $tutor;
   }
-*/
+
    public function normaliza($cadena){
       $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
       $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
