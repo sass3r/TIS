@@ -39,7 +39,7 @@ class ControllerAsignacionTribunal extends Controller
                 $asignaTribual->profesional_id = $profId;
                 $asignaTribual->renuncia = false;
                 $asignaTribual->save();
-                $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada");
+                $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada",'codMensaje'=>1);
             }
             else
             {
@@ -48,7 +48,7 @@ class ControllerAsignacionTribunal extends Controller
           }
           else
           {
-            $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya esta asignado");
+            $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya está registrado");
           }
 
         }

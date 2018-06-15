@@ -31,6 +31,7 @@ $(document).ready(function(){
     }
 	verificarEstudianteTutor();
     verificarTribunal();
+    $('#proyecto').val(proyId);
     obtenerOferta(proyId,1,false);
 });
 
@@ -140,7 +141,7 @@ function registrarTribunal(profId,proyId,profNombre){
       }
     }
     else {
-      mensaje("Error","Tribunales maximos");
+      mensaje("Error","Tribunales máximos");
     }
     //submitForm();
 }
@@ -259,8 +260,8 @@ function submitForm(){
     let xhttp = new XMLHttpRequest();
     xhttp.open("POST",url,true);
     xhttp.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-    xhttp.onreadystatechange = function(respuesta) {
-        if (xhttp.readyState == 4) {
+    xhttp.onreadystatechange = function(respuesta) { 
+        if(xhttp.readyState == 4 && xhttp.status == 200){
             var mensaje = JSON.parse(respuesta.target.response);
             $.unblockUI();
             console.log('exito');
@@ -269,6 +270,11 @@ function submitForm(){
             console.log(mensaje);
             modal_titulo.innerHTML = mensaje.titulo;
             modal_mensaje.innerHTML = mensaje.mensaje;
+            if(mensaje.codMensaje == 1){
+                setTimeout(function(){
+                    location.pathname = location.pathname
+                },2000);
+            }
         }
     }
     $.blockUI({

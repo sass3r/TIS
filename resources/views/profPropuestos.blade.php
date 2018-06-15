@@ -202,7 +202,7 @@
 				  </div>
               </div>
               <div class="container" id="tribunal">
-                  <button type="button" id="botonEnviar" name="button" class="btn" onclick="subirFormulario()">Terminar </button>
+                  <button type="button" id="botonEnviar" name="button" class="btn" onclick="subirFormulario()">Registrar</button>
               </div>
           </li>
 
