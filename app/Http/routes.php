@@ -259,6 +259,7 @@ Route::get('prueba/tribunal/{id}','ControllerRenunciaTribunal@proyectoTribunal')
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
 Route::get('proyectos/search/{param}/{param1}','ControllerProyectoFinal@buscar');
+Route::get('proyectos/buscar/{param}/{param1}','ControllerAsignacionTribunal@buscar');
 //****************************************************************************************
 Route::post('profesionales/registrar','ControllerProfesional@registrar');
 Route::post('areas/registrar','ControllerArea@crear');
@@ -291,3 +292,4 @@ Route::post('password/reset','Auth\PasswordController@postReset');
 Route::get('obtenerOferta/{param}/{pagina}','ControllerOfertaTribunal@obtenerOferta');
 Route::get('/profesionales/renuncia/{idProf}/{idProy}','ControllerRenunciaTribunal@index')->name(10)->middleware('auth');
 Route::post('profesionales/renuncia/registrar','ControllerRenunciaTribunal@registroRenuncia');
+Route::get('tribunales/detalles/{param}','ControllerOfertaTribunal@obtenerDetallesProf');

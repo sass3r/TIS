@@ -124,7 +124,7 @@ class BouncerSeeder extends Seeder
         Bouncer::allow($rolUsuario)->to($verProyectosAsignados);
         Bouncer::allow($rolUsuario)->to($opcionInicio);
         Bouncer::allow($rolUsuario)->to($opcionMenuLogin);
-        Bouncer::allow($rolUsuario)->to($accederTabProf);
+        //Bouncer::allow($rolUsuario)->to($accederTabProf);
         Bouncer::allow($rolUsuario)->to($accederTabProy);
 
 	    $userAdmin = new User;
