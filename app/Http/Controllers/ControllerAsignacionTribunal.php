@@ -13,16 +13,16 @@ use Illuminate\Support\Facades\Response;
 // use App\Http\Controllers\ControllerRenunciaTribunal;
 
 use App\Profesional;
-use App\AsignaTutor;
 use App\AsignaTribunal;
 use App\Area;
 use App\PerfilProyecto;
 use App\ProyectoTutor;
+use App\ProyectoEstudiante;
 use App\ExceptuarTutor;
-use App\AsignaTrinunal;
-
+use App\AsignaTribunal;
 use DB;
 use Log;
+
 class ControllerAsignacionTribunal extends Controller
 {
     public function crear(Request $proyecto){
@@ -168,5 +168,39 @@ class ControllerAsignacionTribunal extends Controller
             $response = array("culminado"=>"false");
         }
         return Response::json($response,200);
+    }
+
+    public function buscar($terminoBusqueda,$pagina)
+    {
+        $terminoBusqueda = $this->normaliza($terminoBusqueda);
+        $primerTermino = $terminoBusqueda.'%';
+        $segundoTermino = '%'.$terminoBusqueda.'%';
+        $tercerTermino = '%'.$terminoBusqueda;
+        $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
+        $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
+        ->where(function($consulta) use ($terminosClave) {
+            foreach($terminosClave as $terminoClave)
+            {
+                $consulta->orWhere('indice','like',$terminoClave);
+            }
+        });
+        $proyectosValidos = collect();
+        $proyectos = $proyectosEncontrados->get();
+        foreach ($proyectos as $proyecto)
+        {
+            $idProyecto = $proyecto->id;
+            $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
+            $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();
+            $tribunales = AsignaTribunal::where('proyecto_id',$idProyecto)->get()->toArray();
+            if($tutores != [] && $estudiantes != [] && count($tribunales)<4)
+            {
+                $proyectosValidos->push($proyecto); 
+            } 
+        }
+        $tamResultados = $proyectosValidos->count();
+        $resPorPagina = 15;
+        $proyectosPaginados = $proyectosValidos->forPage($pagina,$resPorPagina);
+        $resultados = array("numeroResultados"=>$resPorPagina,"totalResultados"=>$tamResultados,"proyectos"=>$proyectosPaginados);
+        return Response::json($resultados,200);
     }
   }

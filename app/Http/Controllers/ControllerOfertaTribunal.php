@@ -46,7 +46,7 @@ class ControllerOfertaTribunal extends Controller
 
         if($idEstudiante != null){
            $nombreEstudiante = \DB::table('estudiantes')
-                          ->select('nombre')
+                          ->select('*')
                           ->where('id',$idEstudiante->estudiante_id)->first();
         }
         else
@@ -65,10 +65,11 @@ class ControllerOfertaTribunal extends Controller
       $dos = \DB::table('areas')
                 ->select('*')
                 ->whereIn('id',$uno);
+      $nombreAreas = $dos->get();
       //enlazamos todas las aras y subareas relacionadas con el proyecto
       $tres = \DB::table('areas')
                 ->select('id')
-                ->whereIn('indice', $dos->select('indice'));
+                ->whereIn('indice', $dos->select('indice')); 
       //encontramos los id de los profesionales
       $cuatro =\DB::table('asigna_areas')
                 ->select('profesional_id')
@@ -95,7 +96,7 @@ class ControllerOfertaTribunal extends Controller
       } catch (\Exception $e) {
 
       }
-      return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal'));
+      return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas'));
 
     }
 
@@ -190,5 +191,23 @@ class ControllerOfertaTribunal extends Controller
         }
       }
       return $profesional;
+    }
+
+    public function obtenerDetallesProf($idProfesional){
+      $cuatro =\DB::table('asigna_areas')
+                ->select('*')
+                ->where('profesional_id',$idProfesional);
+
+      $cinco = \DB::table('areas')
+                ->select('*')
+                ->whereIn('area_id', $cuatro->select('profesional_id'));
+      $areasTribunal = $cinco->get();
+    
+      $tribunal =\DB::table('asigna_tribunales')
+                  ->select('*')
+                  ->where('profesional_id',$idProfesional)->where('renuncia',false)->count();
+      $respuesta = array("areas"=>$areasTribunal,"numeroProyectos"=>$tribunal);
+      return Response::json($respuesta,200);
+
     }
 }

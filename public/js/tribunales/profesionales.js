@@ -35,7 +35,7 @@ $(document).ready(function(){
 });
 
 function obtenerOferta(proyId,pagina,mostrarPagina){
-    let url = "http://localhost:8000/obtenerOferta/" + proyId;
+    let url = "http://capsule.hosting.cs.umss.edu.bo/obtenerOferta/" + proyId;
     busquedaUrl = url;
     let urlPagina = url + '/' + pagina;
     let xhttp = new XMLHttpRequest();
@@ -52,21 +52,23 @@ function obtenerOferta(proyId,pagina,mostrarPagina){
                     modelProfesionales = json;
                     totalResultados = json.totalResultados;
                     console.log(json);
+                    mostrarOferta(pagina,mostrarPagina);
                 }
             }
         }
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
-    setTimeout(function(){
-        paginaActual = pagina;
-        mostrarResultados(modelProfesionales.propuesta,"tablaOferta");
-        if(!mostrarPagina){
-            limpiarPaginador();
-            generarPaginador();
-            resaltarNumeroPagina(paginaActual,true);
-        }
-    },1000);
+}
+
+function mostrarOferta(pagina,mostrarPagina){
+    paginaActual = pagina;
+    mostrarResultados(modelProfesionales.propuesta,"tablaOferta");
+    if(!mostrarPagina){
+        limpiarPaginador();
+        generarPaginador();
+        resaltarNumeroPagina(paginaActual,true);
+    }
 }
 
 function limpiarPaginador(){
@@ -253,7 +255,7 @@ function submitForm(){
     let modal_titulo = $('#titulo')[0];
     let modal_mensaje = $('#mensaje')[0];
     let formData = new FormData(document.forms.namedItem("formAsignacion"));
-    let url = "http://localhost:8000/asignarTribunal";
+    let url = "http://capsule.hosting.cs.umss.edu.bo/asignarTribunal";
     let xhttp = new XMLHttpRequest();
     xhttp.open("POST",url,true);
     xhttp.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
@@ -284,7 +286,7 @@ function verificarProfesionalRenunciante(cadena){
     let path = location.pathname
     let division = path.split('/');
     let proyId = division[2];
-    let url = "http://localhost:8000/verificar/renuncia/" + cadena + "/" + proyId;
+    let url = "http://capsule.hosting.cs.umss.edu.bo/verificar/renuncia/" + cadena + "/" + proyId;
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
@@ -307,7 +309,7 @@ function verificarProfesionalRenunciante(cadena){
 }
 
 function buscar(cadena){
-    let url = "http://localhost:8000/profesionales/search/" + cadena;
+    let url = "http://capsule.hosting.cs.umss.edu.bo/profesionales/search/" + cadena;
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
         if(data.target.response != undefined){
@@ -317,14 +319,12 @@ function buscar(cadena){
                 let json = JSON.parse(response);
                 modelProfesional = json;
                 console.log(json);
+                mostrarResultados(modelProfesional.data,"tBody");
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-    setTimeout(function(){
-        mostrarResultados(modelProfesional.data,"tBody");
-    },1000);
 }
 
 function mostrarResultados(listaProfesionales,idTabla){
@@ -341,8 +341,16 @@ function mostrarResultados(listaProfesionales,idTabla){
         let tdId  = document.createElement('td');
         let tdNombre = document.createElement('td');
         let tdButton = document.createElement('td');
+        let tdArea = document.createElement('td');
+        let tdNumProy = document.createElement('td');
         let button = document.createElement('button');
+        let trIdAttr = document.createAttribute('id');
+        let tdAreaAttr = document.createAttribute('id');
+        let tdNumAttr = document.createAttribute('id');
         let attrClass = document.createAttribute('class');
+        trIdAttr.value = "tr"+profesional.id;
+        tdAreaAttr.value = "area"+profesional.id;
+        tdNumAttr.value = "proyc"+profesional.id;
         attrClass.value = "asigna btn"
         let attrProy = document.createAttribute('proyId');
         attrProy.value = proyId;
@@ -350,10 +358,15 @@ function mostrarResultados(listaProfesionales,idTabla){
         attrProf.value = profesional.id;
         let attrNomProf = document.createAttribute('profNombre');
         attrNomProf.value = profesional.nombre + " " + profesional.apellido_paterno + " " + profesional.apellido_materno;
+        tr.setAttributeNode(trIdAttr);
+        tr.setAttributeNode(trIdAttr);
         button.setAttributeNode(attrClass);
         button.setAttributeNode(attrProy);
         button.setAttributeNode(attrProf);
         button.setAttributeNode(attrNomProf);
+        tr.setAttributeNode(trIdAttr);
+        tdArea.setAttributeNode(tdAreaAttr);
+        tdNumProy.setAttributeNode(tdNumAttr);
         tdButton.appendChild(button);
         tdId.innerHTML = profesional.id;
         tdNombre.innerHTML = profesional.nombre + " " + profesional.apellido_paterno + " " + profesional.apellido_materno;
@@ -365,7 +378,10 @@ function mostrarResultados(listaProfesionales,idTabla){
         else {
           tr.appendChild(tdId);
           tr.appendChild(tdNombre);
+          tr.appendChild(tdArea);
+          tr.appendChild(tdNumProy);
           tr.appendChild(tdButton);
+		  obtenerDetallesProfesional(profesional.id,idTabla);
         }
         tablaProfesionales.appendChild(tr);
     }
@@ -382,4 +398,37 @@ function mostrarResultados(listaProfesionales,idTabla){
             registrarTribunal(profId,proyId,profNombre);
         });
     }
+}
+
+function escribirColumna(idTabla,idTr,idTd,valor){
+	$('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+}
+
+function obtenerDetallesProfesional(idProfesional,idTabla){
+    let url = "http://capsule.hosting.cs.umss.edu.bo/tribunales/detalles/" + idProfesional;
+    console.log(url);
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                let json = JSON.parse(response);
+                console.log(json);
+				let idTr = "tr"+idProfesional;
+				let tdAreaId = "area"+idProfesional;
+				let tdProyId = "proyc"+idProfesional;
+				escribirColumna(idTabla,idTr,tdProyId,json.numeroProyectos);
+				let areas = json.areas;
+				let nombreAreas = "";
+				for(area in areas){
+					if (area <=3)
+						nombreAreas += areas[area].indice + ",";
+				}
+				escribirColumna(idTabla,idTr,tdAreaId,nombreAreas);
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
 }

@@ -9,7 +9,7 @@
       <p id="mensaje">Mensaje</p>
     </div>
     <div class="modal-footer">
-      <a href="/gestorDatos" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
+      <a class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
     </div>
   </div>
 
@@ -61,6 +61,8 @@
                     <tr>
                         <th>ID profesional</th>
                         <th>Nombre</th>
+                        <th>Areas</th>
+                        <th>Nro. Proyectos</th>
                         <th>Asignar</th>
                         <th>Detalles</th>
                     </tr>
@@ -149,13 +151,25 @@
                 <p>{{ $nombreProy->titulo }}</p>
               </div>
           </li>
+          <li><div class="divider"></div></li>
+          <br><!--hr-->
+          <li>
+              <div class="container">
+                <h3>Areas de pertinencia:</h3>
+                <ul>
+                @foreach ($nombreAreas as $nombre)
+                    <li>{{$nombre->indice}}</li>
+                @endforeach
+                </ul>
+              </div>
+          </li>
 
           <li><div class="divider"></div></li><br>
           <li>
             <div class="container">
               <h6>Estudiante(s):</h6>
               <div class=nav-div>
-                <p id="estudiante">{{ $nombreEstudiante->nombre }}</p>
+                <p id="estudiante">{{ $nombreEstudiante->nombre }} {{ $nombreEstudiante->apellido_paterno }} {{ $nombreEstudiante->apellido_materno }}</p>
               </div>
             </div>
           </li>
@@ -180,9 +194,9 @@
               <div class="container" id="tribunal">
                   <h6>Tribunal Asignado</h6>
 				  <div class=".tribunales">
-                  @foreach ($nombresTribunal as $nobTribunal)
+                  @foreach ($nombresTribunal as $nombreTribunal)
                   <div>
-                      <p class="tribunalMember" idprof={{$nobTribunal->id}}> {{$nobTribunal->nombre}}</p>
+                      <p class="tribunalMember" idprof={{$nombreTribunal->id}}> {{$nombreTribunal->nombre}} {{$nombreTribunal->apellido_paterno}} {{$nombreTribunal->apellido_materno}}</p>
                   </div>
                   @endforeach
 				  </div>

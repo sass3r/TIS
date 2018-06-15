@@ -35,7 +35,7 @@ function verificarProyectoTerminado(cadena){
 }
 
 function buscar(cadena){
-    let url = "http://localhost:8000/proyectos/search/" + cadena;
+    let url = "http://localhost:8000/proyectos/buscar/" + cadena;
     busquedaUrl = url;
     let urlPagina = url + '/1';
     let xhttp = new XMLHttpRequest();
@@ -50,26 +50,24 @@ function buscar(cadena){
                     let json = JSON.parse(response);
                     modelProyectos = json;
                     console.log(json);
+                    paginaActual = 1;
+                    mostrarResultados();
+                    limpiarPaginador();
+                    generarPaginador();
+                    resaltarNumeroPagina(paginaActual,true);
                 }
             }
         }
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
-    setTimeout(function(){
-        paginaActual = 1;
-        mostrarResultados();
-        limpiarPaginador();
-        generarPaginador();
-        resaltarNumeroPagina(paginaActual,true);
-    },1000);
 }
 
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProyectos = $('#tBody')[0];
     tablaProyectos.innerHTML = "";
-    let proyectos = modelProyectos.data;
+    let proyectos = modelProyectos.proyectos;
     console.log(proyectos);
     for(let proyecto of proyectos){
         let tr = document.createElement('tr');
@@ -95,7 +93,7 @@ function mostrarResultados(){
 }
 
 function generarPaginador(){
-    let numeroPaginas = modelProyectos.last_page;
+    let numeroPaginas = modelProyectos.totalResultados/15;
     let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
     let paginadorElement = $('.pagination')[0];
     for(let i = 1; i<=paginas; i++){
@@ -137,14 +135,12 @@ function obtenerPagina(url){
                 let json = JSON.parse(response);
                 modelProyectos = json;
                 console.log(json);
+                mostrarResultados();
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-    setTimeout(function(){
-        mostrarResultados();
-    },90);
 }
 
 function resaltarNumeroPagina(idPagina,activar){
@@ -162,9 +158,9 @@ function limpiarPaginador(){
 }
 
 function mensaje(titulo,contenido){
-	let modal = $('#modal');
-	let modal_titulo = $('#titulo')[0];
-	let modal_mensaje = $('#mensaje')[0];
+    let modal = $('#modal');
+    let modal_titulo = $('#titulo')[0];
+    let modal_mensaje = $('#mensaje')[0];
     modal.modal();
     modal.modal('open');
     modal_titulo.innerHTML = titulo;
