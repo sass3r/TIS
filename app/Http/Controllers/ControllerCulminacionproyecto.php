@@ -131,5 +131,40 @@ class ControllerCulminacionproyecto extends Controller
       $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
       $cadena = strtolower($cadena);
       return utf8_encode($cadena);
-  }
+   }
+
+    public function buscarProyectos($terminoBusqueda,$pagina)
+    {
+        $terminoBusqueda = $this->normaliza($terminoBusqueda);
+        $primerTermino = $terminoBusqueda.'%';
+        $segundoTermino = '%'.$terminoBusqueda.'%';
+        $tercerTermino = '%'.$terminoBusqueda;
+        $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
+        $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
+        ->where(function($consulta) use ($terminosClave) {
+            foreach($terminosClave as $terminoClave)
+            {
+                $consulta->orWhere('indice','like',$terminoClave);
+            }
+        });
+        $proyectosValidos = collect();
+        $proyectos = $proyectosEncontrados->get();
+        foreach ($proyectos as $proyecto)
+        {
+            $idProyecto = $proyecto->id;
+            $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
+            $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();
+            $tribunales = AsignaTribunal::where('proyecto_id',$idProyecto)->where('renuncia',false)->get()->toArray();
+            if($tutores != [] && $estudiantes != [] && count($tribunales)>=3)
+            {
+                $proyectosValidos->push($proyecto); 
+            } 
+        }
+        $tamResultados = $proyectosValidos->count();
+        $resPorPagina = 15;
+        $proyectosPaginados = $proyectosValidos->forPage($pagina,$resPorPagina);
+        $resultados = array("numeroResultados"=>$resPorPagina,"totalResultados"=>$tamResultados,"proyectos"=>$proyectosPaginados);
+        return Response::json($resultados,200);
+    }
+
 }

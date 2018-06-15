@@ -190,7 +190,7 @@ class ControllerAsignacionTribunal extends Controller
             $idProyecto = $proyecto->id;
             $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
             $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();
-            $tribunales = AsignaTribunal::where('proyecto_id',$idProyecto)->get()->toArray();
+            $tribunales = AsignaTribunal::where('proyecto_id',$idProyecto)->where('renuncia',false)->get()->toArray();
             if($tutores != [] && $estudiantes != [] && count($tribunales)<4)
             {
                 $proyectosValidos->push($proyecto); 

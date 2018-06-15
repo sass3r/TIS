@@ -89,7 +89,7 @@ function verificarProyectoTerminado(cadena){
 }
 
 function buscar(cadena){
-    let url = "http://localhost:8000/proyecto/terminado/buscar/" + cadena;
+    let url = "http://localhost:8000/culminacion/buscar/" + cadena;
     busquedaUrl = url;
     let urlPagina = url + '/1';
     let xhttp = new XMLHttpRequest();
@@ -104,26 +104,24 @@ function buscar(cadena){
                     let json = JSON.parse(response);
                     modelProyectos = json;
                     console.log(json);
+                    paginaActual = 1;
+                    mostrarResultados();
+                    limpiarPaginador();
+                    generarPaginador();
+                    resaltarNumeroPagina(paginaActual,true);
                 }
             }
         }
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
-    setTimeout(function(){
-        paginaActual = 1;
-        mostrarResultados();
-        limpiarPaginador();
-        generarPaginador();
-        resaltarNumeroPagina(paginaActual,true);
-    },1000);
 }
 
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProyectos = $('#tBody')[0];
     tablaProyectos.innerHTML = "";
-    let proyectos = modelProyectos.data;
+    let proyectos = modelProyectos.proyectos;
     console.log(proyectos);
     for(let proyecto of proyectos){
         let tr = document.createElement('tr');
@@ -135,7 +133,7 @@ function mostrarResultados(){
         let aClass = document.createAttribute('class');
         let icono = document.createElement('i');
         let iClass = document.createAttribute('class');
-		    aClass.value = "btn";
+		aClass.value = "btn";
         attrHref.value = "#";
         aHref.setAttributeNode(attrHref);
         aHref.setAttributeNode(aClass);
@@ -169,14 +167,12 @@ function obtenerDetalles(idProyecto){
             if(response != ""){
                 detallesProyecto = JSON.parse(response);
                 console.log(detallesProyecto);
+                mostrarDetalles();
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-    setTimeout(function(){
-        mostrarDetalles();
-    },1000);
 }
 
 function mostrarDetalles(){
@@ -214,8 +210,11 @@ function mostrarDetalles(){
 }
 
 function generarPaginador(){
-    let numeroPaginas = modelProyectos.last_page;
+    let totalResultados = modelProyectos.totalResultados;
+    let numeroResultados = modelProyectos.numeroResultados;
+    let numeroPaginas = totalResultados/numeroResultados;
     let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
+    //paginas = (totalResultados >= 15) ? paginas : 1;
     let paginadorElement = $('.pagination')[0];
     for(let i = 1; i<=paginas; i++){
         let li = document.createElement('li');
