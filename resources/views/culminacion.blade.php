@@ -2,7 +2,6 @@
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
-  <link href="{{ asset('css/jquery-ui.css') }}" rel="stylesheet">
 @stop
 @section('content')
   <div id="modal" class="modal">
@@ -21,7 +20,7 @@
           <h2>&nbsp;&nbsp;&nbsp;Culminaci&oacute;n de proyecto</h2>
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
-            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="200" required="Inserte el nombre del proyecto"/>
+            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" required="Ingrese el nombre del proyecto"/>
             <label for="idProy">Buscar proyecto</label>
             <!--o nombre del estudiante a buscar-->
           </div>
@@ -39,8 +38,7 @@
                       <tr>
                           <th>ID</th>
                           <th>Proyecto</th>
-                          <!--<th>Estudiante</th>-->
-                          <th>Asignar</th>
+                          <th>Culminar</th>
                       </tr>
                     </thead>
 
@@ -66,60 +64,6 @@
           </div>
         </div>
     </div>
-    <div class="col l3"><br>
-      <ul id="slide-out sidenav-fixed" class="sidenav">
-        <li><h3>Registrar culminaci&oacute;n</h3></li>
-        <li><div class="divider"></div></li><br>
-        <li><a>Proyecto</a></li>
-        <li><ul id="proyecto">
-          <li>Elija un proyecto de la lista</li>
-        </ul></li>
-        <br/>
-        <li><a>Estudiante</a></li>
-        <li><ul id="estudiante">
-          <li>Elija un proyecto de la lista</li>
-        </ul></li>
-        <br/>
-        <li><a>Tutor</a></li>
-        <li><ul id="tutor">
-          <li>Elija un proyecto de la lista</li>
-        </ul></li>
-        <br/>
-        <li><a>Tribunal</a></li>
-        <li><ul id="tribunal">
-          <li>Elija un proyecto de la lista</li>
-        </ul></li>
-        <li><div class="divider"></div></li>
-        <li class="row">
-          <form class="col s12" name="formCulminacion">
-            <div class="row">
-              <div class="input-field col l12 m12 s12">
-                {{csrf_field()}}
-                <input type="number" id="proyId" name="idProyecto" style="display: none;">
-                <input type="text" name="fechaDefensa" class="datepicker" id="datepicker">
-                <label for="fechaDefensa">Fecha de defensa *</label>
-                <p class="mensaje" id="mensaje-subarea">Fecha inv&aacute;lida</p>
-              </div>
-              <!--Registrar fecha del registro por debajo-->
-            </div>
-            <div class="row">
-              <div class="col l6 m6 s6">
-                <center>
-                  <a class="waves-effect waves-blue btn" id="enviar-culminacion">Registrar</a>
-                </center>
-              </div>
-              <div class="col l6 m6 s6">
-                <center>
-                  <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
-                  <!--cambiar a /proyectos-->
-                </center>
-              </div>
-            </div>
-          </form>
-        </li>
-      </ul>
-    </div>
-  </div>
   <!--div class="fixed-action-btn">
   <a class="btn-floating btn-large red">Subir
     <i class="large material-icons">mode_edit</i>
@@ -131,6 +75,5 @@
     <li><a class="btn-floating blue"><i class="material-icons">attach_file</i></a></li>
   </ul>
 </div-->
-  <script type="text/javascript" src="{{ asset('js/jquery-ui.js') }}"></script>
-  <script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>
+<script type="text/javascript" src="{{ asset('js/proyectos/culminar.js') }}"></script>
 @stop

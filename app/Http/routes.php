@@ -282,6 +282,7 @@ Route::post('asignarTribunal','ControllerAsignacionTribunal@crear');
 
 //oferta profesionales
 Route::get('/oferta/{param}','ControllerOfertaTribunal@index')->name(10)->middleware('auth');
+Route::get('/culminar/{param}','ControllerCulminacionproyecto@index')->name(10)->middleware('auth');
 Route::post('usuarios/registrar','Auth\AuthController@postRegister');
 Route::post('auth/login', 'Auth\AuthController@postLogin');
 Route::get('auth/logout', 'Auth\AuthController@getLogout');

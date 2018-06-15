@@ -35,6 +35,79 @@ class ControllerCulminacionproyecto extends Controller
   /*****************************************************/
   // Funcion que verifica si el proyecto que quiero registrar como terminado
   //ya fue registrado antes de registrarlo
+
+
+    public function index( Request $request,$idProy)
+    {
+        $nombreProy = \DB::table('proyectos')
+            ->select('titulo')
+            ->where('id',$idProy)->first();
+
+        $idTutor = \DB::table('asigna_tutores')
+                        ->select('tutor_id')
+                        ->where('proyecto_id',$idProy)->first();
+
+        $idEstudiante = \DB::table('proyectos_estudiantes')
+                        ->select('estudiante_id')
+                        ->where('proyecto_id',$idProy)->first();
+
+        if($idTutor != null){
+            $nombreTutor = \DB::table('tutores')
+                                      ->select('nombre','apellido_paterno','apellido_materno')
+                                      ->where('id',$idTutor->tutor_id)->first();
+        }
+        else
+        {
+            $nombreTutor = (object) array("nombre"=>"undefined","apellido_paterno"=>"undefined","apellido_materno"=>"undefined");
+        }
+
+        if($idEstudiante != null){
+           $nombreEstudiante = \DB::table('estudiantes')
+                          ->select('*')
+                          ->where('id',$idEstudiante->estudiante_id)->first();
+        }
+        else
+        {
+            $nombreEstudiante = (object) array("nombre"=>"undefined");
+        }
+
+      $uno = \DB::table('areas_proyectos')
+                ->select('area_id')
+                ->whereExists(function ($query) use ($idProy){
+                  $query->select(\DB::raw(1))
+                  ->from('proyectos')
+                  ->whereRaw('areas_proyectos.proyecto_id = ' . $idProy);//400 debe ser remplazado con id de la seleccion de proyecto
+                });
+      //encontramos su area(s) sub-area(s)
+      $dos = \DB::table('areas')
+                ->select('*')
+                ->whereIn('id',$uno);
+      $nombreAreas = $dos->get();
+      //enlazamos todas las aras y subareas relacionadas con el proyecto
+      $tres = \DB::table('areas')
+                ->select('id')
+                ->whereIn('indice', $dos->select('indice')); 
+      //encontramos los id de los profesionales
+      $cuatro =\DB::table('asigna_areas')
+                ->select('profesional_id')
+                ->whereIn('area_id',$tres->select('id'));
+        try {
+        $arrayProy[] = $idProy;
+        $tribunal =\DB::table('asigna_tribunales')
+                  ->select('profesional_id')
+                  ->whereIn('proyecto_id',$arrayProy)->where('renuncia',false)->get();
+        $idTribunales = json_decode(json_encode($tribunal), true);
+        /*$nombresTribunal = $this->exceptuarTutores($nombreProy->titulo)
+                    ->select('*')
+                    ->whereIn('id',$tribunal);*/
+		$nombresTribunal=\DB::table('profesionales')->select('*')->whereIn('id',$idTribunales)->get();
+      } catch (\Exception $e) {
+
+      }
+      return view('culminarProyecto', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas'));
+
+    }
+
   public function proyectoTerminado(Request $peticion)
   {
     $mensaje = Array();

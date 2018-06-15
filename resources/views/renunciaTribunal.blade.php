@@ -145,10 +145,23 @@
           <li><div class="divider"></div></li>
           <br><!--hr-->
           <li>
+              <div class="container">
+                <h3>Areas de pertinencia:</h3>
+                <ul>
+                @foreach ($nombreAreas as $nombre)
+                    <li>{{$nombre->indice}}</li>
+                @endforeach
+                </ul>
+              </div>
+          </li>
+
+          <li><div class="divider"></div></li>
+          <br><!--hr-->
+          <li>
             <div class="container">
               <h6>Estudiante(s):</h6>
               <div class=nav-div>
-                <p id="estudiante">{{ $nombreEstudiante->nombre }}</p>
+                <p id="estudiante">{{ $nombreEstudiante->nombre }} {{ $nombreEstudiante->apellido_paterno }} {{ $nombreEstudiante->apellido_materno }}</p>
               </div>
             </div>
           </li>
@@ -174,9 +187,9 @@
                   <br>
                   <h6>Tribunal Asignado</h6>
 				  <div class=".tribunales">
-                  @foreach ($nombresTribunal as $nobTribunal)
+                  @foreach ($nombresTribunal as $nombreTribunal)
                   <div>
-                      <p class="tribunalMember" idprof={{$nobTribunal->id}}> {{$nobTribunal->nombre}}</p>
+                      <p class="tribunalMember" idprof={{$nombreTribunal->id}}> {{$nombreTribunal->nombre}} {{$nombreTribunal->apellido_paterno}} {{$nombreTribunal->apellido_materno}}</p>
                   </div>
                   @endforeach
 				  </div>

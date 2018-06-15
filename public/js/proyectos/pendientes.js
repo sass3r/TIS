@@ -42,7 +42,7 @@ function mostrarResultados(){
         let numero = parseInt(pendiente)+1;
         aHrefAttr.value = "oferta/"+pendientes[pendiente].id;
         a.setAttributeNode(aHrefAttr);
-        a.innerHTML = "Pendiente #"+numero;
+        a.innerHTML = "Proyecto Pendiente #"+numero;
         li.appendChild(a);
         ulProyectosPendientes.appendChild(li);
     }

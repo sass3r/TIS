@@ -8,7 +8,8 @@ var modal_mensaje;
 var paginaActual;
 var busquedaUrl = undefined;
 var detallesProyecto = [];
-$(function() {
+
+$(document).ready(function(){
   modal = $('#modal');
   modal_titulo = $('#titulo')[0];
   modal_mensaje = $('#mensaje')[0];
@@ -18,51 +19,10 @@ $(function() {
       //buscar(entradaTexto.val());
       verificarProyectoTerminado(entradaTexto.val());
   });
-  $( "#datepicker" ).datepicker();
-  console.log(modal);
-    $('#enviar-culminacion').bind('click', function(){
-        formProyecto = $('#autocomplete-profesional');
-        buscarproyecto = $('#autocomplete-area');
-        txtVal =  $('#datepicker').val();
-        proyecto = $('#idProy');
 
-        if(isDate(txtVal)){
-            submitForm();// una vz validado recien se entra a esta funcion
-        }
-       else
-           mensaje('Error','Fecha invalida. La fecha no debe sobrepasar la fecha actual');
-});
-
-    function isDate(txtDate){
-        var currVal = txtDate;
-        if(currVal == '')
-            return false;
-
-        var rxDatePattern = /^(\d{1,2})(\/|-)(\d{1,2})(\/|-)(\d{4})$/; //Declare Regex
-        var dtArray = currVal.match(rxDatePattern); // is format OK?
-
-        if (dtArray == null)
-            return false;
-
-        //Checks for mm/dd/yyyy format.
-        dtDay = dtArray[1];
-        dtMonth= dtArray[3];
-        dtYear = dtArray[5];
-
-        if (dtMonth < 1 || dtMonth > 12)
-            return false;
-        else if (dtDay < 1 || dtDay> 31)
-            return false;
-        else if ((dtMonth==4 || dtMonth==6 || dtMonth==9 || dtMonth==11) && dtDay ==31)
-            return false;
-        else if (dtMonth == 2)
-        {
-            var isleap = (dtYear % 4 == 0 && (dtYear % 100 != 0 || dtYear % 400 == 0));
-            if (dtDay> 29 || (dtDay ==29 && !isleap))
-                    return false;
-        }
-        return true;
-    }
+  $('#culminacionForm').submit(function(event){
+		event.preventDefault(); 
+  });
 });
 
 function verificarProyectoTerminado(cadena){
@@ -131,27 +91,22 @@ function mostrarResultados(){
         let aHref = document.createElement('a');
         let attrHref = document.createAttribute('href');
         let aClass = document.createAttribute('class');
-        let icono = document.createElement('i');
-        let iClass = document.createAttribute('class');
 		aClass.value = "btn";
         attrHref.value = "#";
         aHref.setAttributeNode(attrHref);
         aHref.setAttributeNode(aClass);
         tdId.innerHTML = proyecto.id;
         tdNombre.innerHTML = proyecto.titulo;
-        aHref.innerHTML = "Detalles";
-        iClass.value = "material-icons";
-        icono.innerHTML = "chevron_right";
-        icono.setAttributeNode(iClass);
-        aHref.appendChild(icono);
+        aHref.innerHTML = "Culminar";
         tdHref.appendChild(aHref);
         tr.appendChild(tdId);
         tr.appendChild(tdNombre);
         tr.appendChild(tdHref);
         tablaProyectos.appendChild(tr);
         $(aHref).click(function(){
-          obtenerDetalles(proyecto.id);
-          $('#proyId').val(proyecto.id);
+          /*obtenerDetalles(proyecto.id);
+          $('#proyId').val(proyecto.id);*/
+		  location.pathname = "/culminar/"+proyecto.id; 
         });
     }
 }
@@ -287,26 +242,3 @@ function mensaje(titulo,contenido){
     modal_mensaje.innerHTML = contenido;
 }
 
-function submitForm(){
-    let proyectoVal = proyecto.val();
-    var xmlHttpReq = new XMLHttpRequest();
-    var formData = new FormData(document.forms.namedItem("formCulminacion"));
-    var action = "http://localhost:8000/proyecto/terminado";
-    xmlHttpReq.open("POST",action,true);
-    xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-    xmlHttpReq.onreadystatechange = function(respuesta) {
-        if(xmlHttpReq.readyState == 4 && xmlHttpReq.status == 200){
-            if(respuesta.target.response != undefined && respuesta.target.response != "" ){
-                let mensaje = JSON.parse(respuesta.target.response);
-                console.log('exito');
-                console.log(modal);
-                modal.modal();
-                modal.modal('open');
-                console.log(mensaje);
-                modal_titulo.innerHTML = mensaje.titulo;
-                modal_mensaje.innerHTML = mensaje.mensaje;
-            }
-        }
-    }
-    xmlHttpReq.send(formData);
-}

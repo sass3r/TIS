@@ -64,7 +64,6 @@
                         <th>Areas</th>
                         <th>Nro. Proyectos</th>
                         <th>Asignar</th>
-                        <th>Detalles</th>
                     </tr>
                   </thead>
                   <tbody id="tBody">

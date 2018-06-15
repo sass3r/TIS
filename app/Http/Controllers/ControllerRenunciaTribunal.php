@@ -49,7 +49,7 @@ class ControllerRenunciaTribunal extends Controller
 
         if($idEstudiante != null){
            $nombreEstudiante = \DB::table('estudiantes')
-                          ->select('nombre')
+                          ->select('*')
                           ->where('id',$idEstudiante->estudiante_id)->first();
         }
         else
@@ -68,16 +68,15 @@ class ControllerRenunciaTribunal extends Controller
       $dos = \DB::table('areas')
                 ->select('*')
                 ->whereIn('id',$uno);
+      $nombreAreas = $dos->get();
       //enlazamos todas las aras y subareas relacionadas con el proyecto
       $tres = \DB::table('areas')
                 ->select('id')
-                ->whereIn('indice', $dos->select('indice'));
+                ->whereIn('indice', $dos->select('indice')); 
       //encontramos los id de los profesionales
       $cuatro =\DB::table('asigna_areas')
                 ->select('profesional_id')
                 ->whereIn('area_id',$tres->select('id'));
-      //obtenemos los profecionales
-    //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
         try {
         $arrayProy[] = $idProy;
         $tribunal =\DB::table('asigna_tribunales')
@@ -91,9 +90,10 @@ class ControllerRenunciaTribunal extends Controller
       } catch (\Exception $e) {
 
       }
-      return view('renunciaTribunal', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreTribRenuncia'));
+      return view('renunciaTribunal', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas','nombreTribRenuncia'));
 
     }
+
   // public function buscarProfesional($terminoBusqueda)
   // {
   //     $terminoBusqueda = $this->normaliza($terminoBusqueda);
