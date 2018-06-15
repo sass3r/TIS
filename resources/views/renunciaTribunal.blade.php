@@ -33,13 +33,15 @@
             <div class="card-stacked">
               <div class="card-content">
 				  <div class="row">
-					<div class="col l3 s3 m3"></div>
-					  <div class="col l7 s7 m7">
+					<div class="col l2 s2 m2"></div>
+					  <div class="col l8 s8 m8">
 					  <h1>Registrar Renuncia</h1>
 					  <br/>
 					  <p>Profesional: {{$nombreTribRenuncia->nombre}}  {{$nombreTribRenuncia->apellido_paterno}} {{$nombreTribRenuncia->apellido_materno}}</p>
 					  <br/>
-					  <form id="defaultForm">
+                      <form id="defaultForm">
+                        <div class="row">
+                        <div class="col l7 s7 m7">
 						<p>
 						  <input type="checkbox" class="filled-in" id="salud"/>
 						  <label for="salud">Renuncia por motivo de salud</label>
@@ -55,12 +57,22 @@
 						<p>
 						  <input type="checkbox" class="filled-in" id="otros"/>
 						  <label for="otros">Renuncia por otros motivos</label>
-						</p>
+                        </p>
+                        <p class="mensaje" id="mensaje-opcion">Marque una opcion</p>
+                        </div>
+                        <div class="col l1 s1 m1">
+                            <i class="material-icons cancel" id="verificar-opcion">cancel</i>
+                        </div>
+                        </div>
 						<div class="row" id="entradaTexto" style="display: none;">
 						  <div class="input-field col l11 m11 s11">
-							<input id="motivoEntrada"  method="post" type="text" name="motivo" class="validate">
+							<input id="motivoEntrada"  method="post" type="text" name="motivo" onchange="correccionEntrada()" minlength="5" class="validate">
 							<label for="motivoEntrada" data-error="wrong">Especificar motivo</label>
+                            <p class="mensaje" id="mensaje-otro">Ingrese un motivo de renuncia</p>
 						  </div>
+                          <div class="col l1 s1 m1">
+                            <i class="material-icons cancel" id="verificar-entrada">cancel</i>
+                          </div>
 						</div>
 				<br/>
                 <div class="row">
