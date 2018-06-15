@@ -17,8 +17,8 @@ $(document).ready(function(){
 
     $('#enviar-culminacion').bind('click', function(){
         formProyecto = $('#culminacionForm');
-        txtVal = $('#datepicker').datepicker({ dateFormat: 'dd-mm-yy' }).val();
-		let today = moment().format('DD-MM-YY');
+        txtVal = $('#datepicker').val();
+		let today = moment().format('MM/DD/YYYY');
 		console.log(txtVal);
 		console.log(today); 
         proyecto = $('#idProy');
