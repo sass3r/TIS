@@ -20,14 +20,14 @@
           <h2>&nbsp;&nbsp;&nbsp;Asignaci&oacute;n de tribunal</h2>
           <div class="input-field col s10 m10">
             <i class="material-icons prefix">search</i>
-            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" data-length="200" required="Inserte el nombre del proyecto"/>
+            <input id="idProy"  name="idProyecto" method="post" type="text" name="idProyecto" class="validate" required="Inserte el nombre del proyecto"/>
             <label for="idProy">Buscar proyecto</label>
             <!--o nombre del estudiante a buscar-->
           </div>
           <div class="col s2 m2">
             <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
           </div>
-      
+
           <div class="col s12 m12">
             <div class="card horizontal grey lighten-5">
               <div class="card-stacked">
@@ -76,6 +76,6 @@
     <li><a class="btn-floating green"><i class="material-icons">publish</i></a></li>
     <li><a class="btn-floating blue"><i class="material-icons">attach_file</i></a></li>
   </ul>
-</div--> 
+</div-->
   <script type="text/javascript" src="{{ asset('js/tribunales/proyectos.js') }}"></script>
 @stop

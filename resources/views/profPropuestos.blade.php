@@ -26,9 +26,8 @@
 	<div class="row">
     <div class="col l3"></div>
     <div class="col l8 s8 m8">
-      <br>
-      {{csrf_field()}}
-      <h1>Profesionales propuestos</h1>
+      {{csrf_field()}}<br><br>
+      <h2>Profesionales propuestos</h2>
         <div class="row">
           <div class="input-field col l9 s10 m10">
             <i class="material-icons prefix">search</i>
@@ -44,11 +43,10 @@
           <div class="card horizontal grey lighten-5">
             <div class="card-stacked">
               <div class="card-content">
-
                 <table class="highlight responsive-table">
                   <div class="row">
                     <div class="col l9 s12 m12">
-                      <h2>Profesionales habilitados</h2>
+                      <h3>Profesionales habilitados</h3>
                     </div>
 
                     <!--<div class="col l3 s12 m12">
@@ -58,13 +56,13 @@
                         </a>
                       </div>
                     </div>-->
-
                   </div>
                   <thead>
                     <tr>
                         <th>ID profesional</th>
                         <th>Nombre</th>
                         <th>Asignar</th>
+                        <th>Detalles</th>
                     </tr>
                   </thead>
                   <tbody id="tBody">
@@ -142,19 +140,17 @@
     </div>
 
 
-      <div class="col l3 s3 m3">
-
         <!--<ul id="slide-out-r" class="side-nav fixed right">-->
-        <ul id="slide-out-r" class="side-nav fixed right">
+        <div class="col l4 s3 m3">
+        <ul id="slide-out-r" class="side-nav fixed">
           <li>
-              <div class="container">
+              <div class="container"><br>
                 <h3>Proyecto a designar:</h3>
                 <p>{{ $nombreProy->titulo }}</p>
               </div>
           </li>
 
-          <li><div class="divider"></div></li>
-          <br><!--hr-->
+          <li><div class="divider"></div></li><br>
           <li>
             <div class="container">
               <h6>Estudiante(s):</h6>
@@ -182,7 +178,6 @@
 
           <li>
               <div class="container" id="tribunal">
-                  <br>
                   <h6>Tribunal Asignado</h6>
 				  <div class=".tribunales">
                   @foreach ($nombresTribunal as $nobTribunal)
@@ -197,10 +192,7 @@
               </div>
           </li>
 
-
-
-          <li><div class="divider"></div></li>
-          <br>
+          <li><div class="divider"></div></li><br>
           <li>
             <div class="container" >
               <h6>Proyectos sin asignaci&oacute;n:</h6>
@@ -213,15 +205,14 @@
                   <a href="profPropuestos"><i class="material-icons">chevron_left</i></a>
               </div>
           </li>-->
-
         </ul>
+      </div>
       </div>
     </div>
     </div>
   </div>
 </div>
   <script type="text/javascript" src="{{ asset('js/tribunales/profesionales.js') }}"></script>
-
 <!--<script>
   $(document).ready(function(){
     // Initialize collapse button
@@ -258,5 +249,4 @@
     });
   });
 </script>-->
-
 @stop

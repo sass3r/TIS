@@ -28,7 +28,7 @@
   <div class="main">
   	<div class="row">
       <div class="col l2"></div>
-      <div class="col l7 s12 m12">
+      <div class="col l8 s12 m12">
         {{csrf_field()}}<br><br>
         <h2>Profesionales renunciantes</h2>
           <div class="row">
@@ -63,15 +63,10 @@
                 <div class="card-content">
                   <table class="highlight responsive-table">
                     <div class="row">
-                      <h3>Renuncias registradas</h3>
-                      <div class="col l3 s12 m12">
-                        <!--<div class="row">
-                          <a href="#" data-activates="slide-out-r">
-                            <h3>Ver detalles <i class="material-icons">chevron_right</i></h3>
-                          </a>
-                        </div>-->
-                        <div id="numero">
-                        </div>
+                      <div class="col l9 s12 m12">
+                        <h3>Renuncias registradas</h3>
+                      </div>
+                      <div class="col l3 s12 m12" id="numero"></div>
                       </div>
                     <thead>
                       <tr>
@@ -79,14 +74,6 @@
                         <th>Proyecto</th>
                       </tr>
                     </thead>
-
-                    <tbody>
-  										<tr>
-  											<td></td>
-  											<td></td>
-                        <td></td>
-                      </tr>
-  									</tbody>
 
                     <tbody id="tBody">
                     </tbody>
@@ -133,7 +120,5 @@
               </div>
             </div>
       </div>
-
       <script type="text/javascript" src="{{ asset('js/renuncias/renuncias.js') }}"></script>
-
 @stop
