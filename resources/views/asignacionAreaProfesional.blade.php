@@ -1,4 +1,4 @@
-@extends('app')
+@extends('app1')
 @section('head')
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
