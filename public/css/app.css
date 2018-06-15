@@ -85,6 +85,10 @@ tit3{
   font-size:18px;
 }
 
+.pendiente {
+  color:#D32F2F;
+}
+
 /*input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus

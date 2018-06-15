@@ -255,14 +255,12 @@ function obtenerPagina(url){
                 let json = JSON.parse(response);
                 modelProyectos = json;
                 console.log(json);
+                mostrarResultados();
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-    setTimeout(function(){
-        mostrarResultados();
-    },500);
 }
 
 function resaltarNumeroPagina(idPagina,activar){

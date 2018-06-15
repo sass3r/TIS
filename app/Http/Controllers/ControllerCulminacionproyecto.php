@@ -167,4 +167,28 @@ class ControllerCulminacionproyecto extends Controller
         return Response::json($resultados,200);
     }
 
+  public function obtenerProyectosPendientes(){
+      $proyectos = PerfilProyecto::select('id')->where('terminado',false)->get()->toArray();
+      $proyectosCollect = collect();
+      foreach ($proyectos as $proyecto){
+          $filtro = $this->verificarRestricciones($proyecto);
+          if($filtro){
+              $proyectosCollect->push($proyecto);
+          }
+      }
+      return Response::json($proyectosCollect,200);
+  }
+
+  public function verificarRestricciones($idProyecto){
+        $respuesta = false;
+        $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
+        $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();
+        $tribunales = AsignaTribunal::where('proyecto_id',$idProyecto)->where('renuncia',false)->get()->toArray();
+        if($tutores != [] && $estudiantes != [] && count($tribunales)<3 && count($tribunales)>=1)
+        {
+            $respuesta = true;
+        }
+        return $respuesta;  
+  }
+
 }

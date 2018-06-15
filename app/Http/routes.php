@@ -272,6 +272,7 @@ Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminad
 //Route::get('proyecto/terminado/{id}','ControllerCulminacionproyecto@proyectoTerminado');
 Route::get('proyecto/detalles/{id}','ControllerCulminacionproyecto@proyecto');
 Route::get('proyecto/terminado/buscar/{param}/{param1}','ControllerCulminacionproyecto@buscar');
+Route::get('proyecto/pendientes','ControllerCulminacionproyecto@obtenerProyectosPendientes');
 //*****************************************************************************
 //Migracion de Proyectos
 Route::post('proyecto-informatica', 'ControllerProyectoFinal@importarExcelCarrera');
