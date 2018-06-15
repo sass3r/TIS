@@ -19,7 +19,6 @@ use App\PerfilProyecto;
 use App\ProyectoTutor;
 use App\ProyectoEstudiante;
 use App\ExceptuarTutor;
-use App\AsignaTribunal;
 use DB;
 use Log;
 
