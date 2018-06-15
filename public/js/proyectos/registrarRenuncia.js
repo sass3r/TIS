@@ -5,6 +5,7 @@ var idProyectoFinal;
 var idProfesional;
 var entradaTexto;
 var termino;
+
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     entradaTexto = $('#idProf');
@@ -30,15 +31,12 @@ function buscar(cadena){
                 let json = JSON.parse(response);
                 modelCargaHoraria = json;
                 console.log(json);
+                mostrarResultados();
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-    setTimeout(function(){
-        mostrarResultados();
-
-    },500);
 }
 
 function mostrarResultados(){
@@ -70,10 +68,12 @@ function mostrarResultados(){
     }
 
 }
+
 function queryProfesional(){
     termino = entradaTexto.val();
     search(termino,"profesionales");
 }
+
 function search(termino){
     let url = "http://localhost:8000/";
     let xhttp = new XMLHttpRequest();
@@ -94,6 +94,7 @@ function search(termino){
     xhttp.send();
     setTimeoutProfesionales();
 }
+
 function procesarProfesionales(profesionales){
     modelProfesionales = {};
     profesionales.forEach(function(profesional){
@@ -102,13 +103,15 @@ function procesarProfesionales(profesionales){
         modelProfesionales[nombre] = id;
     });
 }
+
 function setTimeoutProfesionales(){
     setTimeout(function(){
         entradaTexto.autocomplete({
             data: modelProfesionales,
         });
-    },50);
+    },100);
 }
+
 function setProfesional(){
   buscar(entradaTexto.val());
   idProfesional = modelProfesionales[entradaTexto.val()];
