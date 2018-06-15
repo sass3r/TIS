@@ -200,7 +200,7 @@ class ControllerOfertaTribunal extends Controller
 
       $cinco = \DB::table('areas')
                 ->select('*')
-                ->whereIn('area_id', $cuatro->select('profesional_id'));
+                ->whereIn('id', $cuatro->select('area_id'));
       $areasTribunal = $cinco->get();
     
       $tribunal =\DB::table('asigna_tribunales')

@@ -35,7 +35,7 @@ $(document).ready(function(){
 });
 
 function obtenerOferta(proyId,pagina,mostrarPagina){
-    let url = "http://capsule.hosting.cs.umss.edu.bo/obtenerOferta/" + proyId;
+    let url = "http://localhost:8000/obtenerOferta/" + proyId;
     busquedaUrl = url;
     let urlPagina = url + '/' + pagina;
     let xhttp = new XMLHttpRequest();
@@ -255,7 +255,7 @@ function submitForm(){
     let modal_titulo = $('#titulo')[0];
     let modal_mensaje = $('#mensaje')[0];
     let formData = new FormData(document.forms.namedItem("formAsignacion"));
-    let url = "http://capsule.hosting.cs.umss.edu.bo/asignarTribunal";
+    let url = "http://localhost:8000/asignarTribunal";
     let xhttp = new XMLHttpRequest();
     xhttp.open("POST",url,true);
     xhttp.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
@@ -286,7 +286,7 @@ function verificarProfesionalRenunciante(cadena){
     let path = location.pathname
     let division = path.split('/');
     let proyId = division[2];
-    let url = "http://capsule.hosting.cs.umss.edu.bo/verificar/renuncia/" + cadena + "/" + proyId;
+    let url = "http://localhost:8000/verificar/renuncia/" + cadena + "/" + proyId;
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
@@ -309,7 +309,7 @@ function verificarProfesionalRenunciante(cadena){
 }
 
 function buscar(cadena){
-    let url = "http://capsule.hosting.cs.umss.edu.bo/profesionales/search/" + cadena;
+    let url = "http://localhost:8000/profesionales/search/" + cadena;
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
         if(data.target.response != undefined){
@@ -405,7 +405,7 @@ function escribirColumna(idTabla,idTr,idTd,valor){
 }
 
 function obtenerDetallesProfesional(idProfesional,idTabla){
-    let url = "http://capsule.hosting.cs.umss.edu.bo/tribunales/detalles/" + idProfesional;
+    let url = "http://localhost:8000/tribunales/detalles/" + idProfesional;
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
