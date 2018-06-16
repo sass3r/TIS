@@ -110,7 +110,7 @@
                   <div class="row">
                     <div class="input-field col s11" >
                       <select method="post" id="titulo" name="grado_academico">
-                        <option value="" disabled selected>T&iacute;tulos acad&eacute;micos (Elecci&oacute;n m&uacute;ltiple)</option>
+                        <option value="" disabled selected>T&iacute;tulo acad&eacute;mico</option>
                         <option value="Lic." >Licenciatura e ingenier&iacute;a/Lic.</option>
                         <option value="Msc." >Masterado/MSc.</option>
 

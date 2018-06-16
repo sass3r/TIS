@@ -36,19 +36,19 @@
 			      @endcan
             @can ('opcion-login')
             <li>
-              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">{{Auth::user()->name}} Cerrar sesi&oacute;n<i class="material-icons right">exit_to_app</i>
+              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">Cerrar sesi&oacute;n<i class="material-icons right">exit_to_app</i>
               </a>
             </li>
             @endcan
           </ul>
         </div>
 
-        <!-- Dropdown Structure -->
-        <ul id="dropdown1" class="dropdown-content">
+        <!-- Dropdown Structure-->
+        <!--<ul id="dropdown1" class="dropdown-content">
           <li><a href="#!" class="red-text">Editar cuenta</a></li>
           <li class="divider"></li>
           <li><a href="http://localhost:8000/auth/logout" class="red-text">Cerrar sesi&oacuten</a></li>
-        </ul>
+        </ul>-->
        </nav>
     </header>
     @yield('content')

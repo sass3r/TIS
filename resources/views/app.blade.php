@@ -41,11 +41,11 @@
         </div>
 
         <!-- Dropdown Structure -->
-        <ul id="dropdown1" class="dropdown-content">
+        <!--<ul id="dropdown1" class="dropdown-content">
           <li><a href="#!" class="red-text">Editar cuenta</a></li>
           <li class="divider"></li>
           <li><a href="http://localhost:8000/auth/logout" class="red-text">Cerrar sesi&oacute;n</a></li>
-        </ul>
+        </ul>-->
        </nav>
     </header>
     @yield('content')
