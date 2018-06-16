@@ -35,7 +35,7 @@
             <li><a href="/gestorDatos">Gestor de datos</a></li>
 			      @endcan
             @can ('opcion-login')
-            <li><a class="dropdown-button" href="#!" data-activates="dropdown2">{{Auth::user()->name}}<i class="material-icons right">perm_identity</i></a></li>
+            <li><a class="dropdown-button" href="#!" data-activates="dropdown2">Cerrar sesi&oacute;n<i class="material-icons right">exit_to_app</i></a></li>
             @endcan
           </ul>
         </div>

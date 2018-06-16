@@ -36,7 +36,7 @@
 			      @endcan
             @can ('opcion-login')
             <li>
-              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">{{Auth::user()->name}}<i class="material-icons right">perm_identity</i>
+              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">{{Auth::user()->name}} Cerrar sesi&oacute;n<i class="material-icons right">exit_to_app</i>
               </a>
             </li>
             @endcan
