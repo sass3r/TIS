@@ -1,5 +1,4 @@
-var txtVal;
-var proyect;
+var modelProyectos;
 var formProyecto;
 var buscarProyecto;
 var modal;
@@ -23,6 +22,12 @@ $(document).ready(function(){
   $('#culminacionForm').submit(function(event){
 		event.preventDefault(); 
   });
+
+    entradaTexto.keypress(function(e) {
+        if (e.which == 13) {
+            verificarProyectoTerminado(entradaTexto.val());
+        }
+    });
 });
 
 function verificarProyectoTerminado(cadena){
@@ -51,30 +56,35 @@ function verificarProyectoTerminado(cadena){
 function buscar(cadena){
     let url = "http://localhost:8000/culminacion/buscar/" + cadena;
     busquedaUrl = url;
-    let urlPagina = url + '/1';
+    let urlPagina = url + "/1";
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
         if(xhttp.readyState == 4 && xhttp.status == 200){
-            console.log("funcion asincrona");
-            console.log(data);
             if(data.target.response != undefined){
                 let response = data.target.response;
                 console.log(response);
                 if(response != ""){
                     let json = JSON.parse(response);
+                    paginaActual = 1;
                     modelProyectos = json;
                     console.log(json);
-                    paginaActual = 1;
-                    mostrarResultados();
-                    limpiarPaginador();
-                    generarPaginador();
-                    resaltarNumeroPagina(paginaActual,true);
+                    if(modelProyectos.proyectos.length != 0){
+                        mostrarResultados();
+                        limpiarPaginador();
+                        generarPaginador();
+                        resaltarNumeroPagina(paginaActual,true);
+                    }else{
+                        mensaje("Aviso","No se encontraron resultados para la busqueda");
+                        limpiarTabla();
+                        limpiarPaginador();
+                    }
                 }
             }
         }
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
+    activarEspera(true);
 }
 
 function mostrarResultados(){
@@ -164,12 +174,17 @@ function mostrarDetalles(){
   }
 }
 
+function activarEspera(activar){
+    let valor = (activar==true) ? "block" : "none";
+    let cargador = $('#tableLoad')[0];
+    if(cargador)
+        cargador.style.display = valor;
+}
+
 function generarPaginador(){
-    let totalResultados = modelProyectos.totalResultados;
-    let numeroResultados = modelProyectos.numeroResultados;
-    let numeroPaginas = totalResultados/numeroResultados;
+    let numeroPaginas = parseInt(modelProyectos.totalResultados/15);
     let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
-    //paginas = (totalResultados >= 15) ? paginas : 1;
+    paginas = (paginas == 0) ? 1 : paginas;
     let paginadorElement = $('.pagination')[0];
     for(let i = 1; i<=paginas; i++){
         let li = document.createElement('li');
@@ -227,6 +242,11 @@ function resaltarNumeroPagina(idPagina,activar){
     }
 }
 
+function limpiarTabla(){
+    let tablaProyectos = $('#tBody')[0];
+    tablaProyectos.innerHTML = "";
+}
+
 function limpiarPaginador(){
     let paginador = $('.pagination')[0];
     paginador.innerHTML = "";
@@ -241,4 +261,3 @@ function mensaje(titulo,contenido){
     modal_titulo.innerHTML = titulo;
     modal_mensaje.innerHTML = contenido;
 }
-

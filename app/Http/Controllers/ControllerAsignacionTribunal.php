@@ -3,18 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-//use Illuminate\Support\Facades\Response;
-
 use App\Http\Requests;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Pagination\Paginator;
 // use App\Http\Controllers\ExceptuarTutor;
 // use App\Http\Controllers\ControllerRenunciaTribunal;
 
 use App\Profesional;
 use App\AsignaTribunal;
 use App\Area;
+use App\Estudiante;
 use App\PerfilProyecto;
 use App\ProyectoTutor;
 use App\ProyectoEstudiante;
@@ -118,7 +117,7 @@ class ControllerAsignacionTribunal extends Controller
       return $profesional;
     }
 
-    public function buscarProfesional($nombreProfesional){
+    public function buscarProfesional($nombreProfesional, $pagina){
         $proyectos = Array();
         $nombreProfesional = $this->normaliza($nombreProfesional);
         $profesional = Profesional::where('indice',$nombreProfesional)->get()->last();
@@ -128,24 +127,32 @@ class ControllerAsignacionTribunal extends Controller
           $proyectosProfesional = $this->cargaHoraria($idProfesional);
           // dd($proyectosProfesional);
           $proyectos = $proyectosProfesional;
+
+          Paginator::currentPageResolver(function() use ($pagina){
+              return $pagina;
+          });
+          if($proyectos != []){
+              $proyectosPaginados = $proyectos->paginate(10);
+          }else{
+              $proyectosPaginados = new Paginator($proyectos,10); 
+          }
         }
-        return Response::json($proyectos,200);//->paginate(10);
+        return Response::json($proyectosPaginados,200);
     }
 
     //Revise el id dl profesional nos muestra su carga horaria y sus proyectos
-//
+    //
     public function cargaHoraria($profesionalId){
-       $cantidadProyectos = 0;
-       $proyectos = Array();
-       $proyectoAsignado = AsignaTribunal::where('profesional_id',$profesionalId)
-                                          ->where('renuncia',false)->get(['proyecto_id'])->toArray();
+        $cantidadProyectos = 0;
+        $proyectos = Array();
+        $proyectoAsignado = AsignaTribunal::where('profesional_id',$profesionalId)
+            ->where('renuncia',false)->get(['proyecto_id'])->toArray();
 
-       if($proyectoAsignado != []){
-         $proyectos = PerfilProyecto::whereIn('id',$proyectoAsignado)
-                                    ->where('terminado',false)->get()->toArray();
-       }
-       return $proyectos;
-      //  return view('tribunalAsuCargo',compact($proyectoAsignado,$cantidadProyectos));
+        if($proyectoAsignado != []){
+            $proyectos = PerfilProyecto::whereIn('id',$proyectoAsignado)
+                ->where('terminado',false);
+        }
+        return $proyectos;
     }
     public function normaliza ($cadena)
     {
@@ -177,12 +184,12 @@ class ControllerAsignacionTribunal extends Controller
         $tercerTermino = '%'.$terminoBusqueda;
         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
         $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
-        ->where(function($consulta) use ($terminosClave) {
-            foreach($terminosClave as $terminoClave)
-            {
-                $consulta->orWhere('indice','like',$terminoClave);
-            }
-        });
+            ->where(function($consulta) use ($terminosClave) {
+                foreach($terminosClave as $terminoClave)
+                {
+                    $consulta->orWhere('indice','like',$terminoClave);
+                }
+            });
         $proyectosValidos = collect();
         $proyectos = $proyectosEncontrados->get();
         foreach ($proyectos as $proyecto)
@@ -202,4 +209,18 @@ class ControllerAsignacionTribunal extends Controller
         $resultados = array("numeroResultados"=>$resPorPagina,"totalResultados"=>$tamResultados,"proyectos"=>$proyectosPaginados);
         return Response::json($resultados,200);
     }
+
+  public function proyecto($idProyecto){
+    $respuesta = Array();
+    $estudiante = $this->proyectoEstudiante($idProyecto);
+    $respuesta = array('estudiantes'=>$estudiante);
+    return Response::json($respuesta,200);
   }
+
+  public function proyectoEstudiante($idProyecto){
+       $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])->toArray();
+       $estudiante = Estudiante::whereIn('id',$estudianteId)->get()->toArray();
+       return $estudiante;
+  }
+
+}

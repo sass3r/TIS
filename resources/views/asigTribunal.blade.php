@@ -38,12 +38,25 @@
                       <tr>
                           <th>ID</th>
                           <th>Proyecto</th>
-                          <!--<th>Estudiante</th>-->
+                          <th>Estudiante</th>
                           <th>Asignar</th>
                       </tr>
                     </thead>
-
-                    <tbody id="tBody"></tbody>
+                    <tbody id="tBody">
+                        <tr>
+                          <td>
+                          </td>
+                          <td>
+                          </td>
+                          <td>
+                          <div id="tableLoad" style="height: 50px; display: none;">
+                              <div>
+                              <img src="{{asset('images/loading.gif')}}"/>
+                              </div>
+                          </div>
+                          </td>
+                        </tr>
+                    </tbody>
                   </table>
                 </div>
 

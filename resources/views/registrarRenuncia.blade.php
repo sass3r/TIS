@@ -34,7 +34,7 @@
   	    <div class="row">
   	      <div class="input-field col l12 s12 m12">
   	        <i class="material-icons prefix">search</i>
-  	        <input type="text" name="profesional" id="idProf" class="autocomplete" onkeydown="queryProfesional()" onchange="setProfesional()" autocomplete="off">
+  	        <input type="text" name="profesional" id="idProf" class="autocomplete" onkeyup="queryProfesional()" onchange="setProfesional()" autocomplete="off">
   	        <label for="autocomplete-profesional">Buscar profesional</label>
   	        <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
   	      </div>
@@ -50,16 +50,24 @@
                     <tr>
                       <th>ID</th>
                       <th>Proyecto</th>
-                      <!--<th>Periodo</th>-->
                       <th>Renuncia</th>
                     </tr>
                   </thead>
                   <!--carlos considera js/tribunales/proyectos.js para ver como se agrega el boton-->
                   <tbody id="tBody">
-                    <!--<td></td>
-                    <td></td>
-                    <td></td>
-                    <td><a href="#" data-target="slide-out" class="sidenav-trigger btn">Renunciar<i class="material-icons">chevron_right</i></a></td>-->
+                    <tr>
+                      <td>
+                      </td>
+                      <td>
+                      </td>
+                      <td>
+                      <div id="tableLoad" style="height: 50px; display: none;">
+                          <div>
+                          <img src="{{asset('images/loading.gif')}}"/>
+                          </div>
+                      </div>
+                      </td>
+                    </tr>
                   </tbody>
                 </table>
               </div> 
@@ -74,13 +82,6 @@
                 <center>
                   <div class="col l12 m12 s12">
                     <ul class="pagination">
-                      <li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
-                      <li class="active"><a href="#!">1</a></li>
-                      <li class="waves-effect"><a href="#!">2</a></li>
-                      <li class="waves-effect"><a href="#!">3</a></li>
-                      <!--<li class="waves-effect"><a href="#!">4</a></li>
-                      <li class="waves-effect"><a href="#!">5</a></li>-->
-                      <li class="waves-effect"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
                     </ul>
                   </div>
                 </center>

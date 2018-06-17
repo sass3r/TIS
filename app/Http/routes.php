@@ -248,8 +248,8 @@ Route::get('m404',function(){
 Route::get('exlucionTutor/{codigo}','ControllerAsignacionTribunal@exceptuarTutores');
 Route::get('renuncia/{tituloproyecto}','ControllerAsignacionTribunal@renunciaTribunal');// exceptua renuncia
 Route::get('profesional-proyecto/{codigo}','ControllerProfesional@proyectosDeprofesional');
-Route::get('renuncia/proyecto/{nomProfesional}','ControllerRenunciaTribunal@buscarProfesional');
-Route::get('carga/profesional/{nomProfesional}','ControllerAsignacionTribunal@buscarProfesional');
+Route::get('renuncia/proyecto/{nomProfesional}/{pagina}','ControllerRenunciaTribunal@buscarProfesional');
+Route::get('carga/profesional/{nomProfesional}/{pagina}','ControllerAsignacionTribunal@buscarProfesional');
 Route::get('verificar/renuncia/{indiceProf}/{idProy}','ControllerOfertaTribunal@verificarRenunciante');
 Route::get('verificar/culminado/{indiceProy}','ControllerAsignacionTribunal@verificarProyectoCulminado');
 Route::get('prueba/proyecto/{id}','ControllerRenunciaTribunal@proyectoEstudiante');
@@ -270,7 +270,7 @@ Route::post('import-profesional', 'ControllerProfesional@importarExcel');
 //*****************************************************************************
 Route::post('proyecto/terminado','ControllerCulminacionproyecto@proyectoTerminado');
 //Route::get('proyecto/terminado/{id}','ControllerCulminacionproyecto@proyectoTerminado');
-Route::get('proyecto/detalles/{id}','ControllerCulminacionproyecto@proyecto');
+Route::get('proyecto/detalles/{id}','ControllerAsignacionTribunal@proyecto');
 Route::get('proyecto/terminado/buscar/{param}/{param1}','ControllerCulminacionproyecto@buscar');
 Route::get('proyecto/pendientes','ControllerCulminacionproyecto@obtenerProyectosPendientes');
 //*****************************************************************************
@@ -294,5 +294,6 @@ Route::get('password/reset/{token}','Auth\PasswordController@getReset');
 Route::post('password/reset','Auth\PasswordController@postReset');
 Route::get('obtenerOferta/{param}/{pagina}','ControllerOfertaTribunal@obtenerOferta');
 Route::get('/profesionales/renuncia/{idProf}/{idProy}','ControllerRenunciaTribunal@index')->name(10)->middleware('auth');
+Route::get('/renuncia/detalles/{idProy}/{idProf}','ControllerRenunciaTribunal@proyectoDetalles')->middleware('auth');
 Route::post('profesionales/renuncia/registrar','ControllerRenunciaTribunal@registroRenuncia');
 Route::get('tribunales/detalles/{param}','ControllerOfertaTribunal@obtenerDetallesProf');

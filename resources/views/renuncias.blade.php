@@ -34,7 +34,7 @@
           <div class="row">
             <div class="input-field col s11">
               <i class="material-icons prefix">search</i>
-              <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="setProfesional()" class="autocomplete" autocomplete="off">
+              <input type="text" name="profesional" id="autocomplete-profesional" onKeyUp="queryProfesional()" onchange="setProfesional()" class="autocomplete" autocomplete="off">
               <label for="autocomplete-profesional">Buscar profesional</label>
                <!--<i class="material-icons">add</i>-->
               <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
@@ -72,10 +72,25 @@
                       <tr>
                         <th>ID</th>
                         <th>Proyecto</th>
+                        <th>Estudiante</th>
+                        <th>Fecha</th>
                       </tr>
                     </thead>
 
                     <tbody id="tBody">
+                        <tr>
+                          <td>
+                          </td>
+                          <td>
+                          </td>
+                          <td>
+                          <div id="tableLoad" style="height: 50px; display: none;">
+                              <div>
+                              <img src="{{asset('images/loading.gif')}}"/>
+                              </div>
+                          </div>
+                          </td>
+                        </tr>
                     </tbody>
                   </table>
 
@@ -89,13 +104,6 @@
                     <center>
                     <div class="col l12 m12 s12">
                       <ul class="pagination">
-                        <li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
-                        <li class="active"><a href="#!">1</a></li>
-                        <li class="waves-effect"><a href="#!">2</a></li>
-                        <li class="waves-effect"><a href="#!">3</a></li>
-                        <!--<li class="waves-effect"><a href="#!">4</a></li>
-                        <li class="waves-effect"><a href="#!">5</a></li>-->
-                        <li class="waves-effect"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
                       </ul>
                     </div>
                     </center>

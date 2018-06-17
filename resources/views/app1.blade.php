@@ -36,7 +36,7 @@
 			      @endcan
             @can ('opcion-login')
             <li>
-              <a class="dropdown-button" href="#dropdown1" data-activates="dropdown1">Cerrar sesi&oacute;n<i class="material-icons right">exit_to_app</i>
+              <a class="dropdown-button" href="/auth/logout" data-activates="dropdown1">Cerrar sesi&oacute;n<i class="material-icons right">exit_to_app</i>
               </a>
             </li>
             @endcan

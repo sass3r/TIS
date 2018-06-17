@@ -1,4 +1,5 @@
 var modelProyectos = [];
+var detallesProyecto = [];
 var checkboxActual = undefined;
 var busquedaUrl = undefined;
 var paginaActual = 1;
@@ -8,6 +9,12 @@ $(document).ready(function(){
     botonBuscar.click(function(){
         //buscar(entradaTexto.val());
         verificarProyectoTerminado(entradaTexto.val());
+    });
+
+    entradaTexto.keypress(function(e) {
+        if (e.which == 13) {
+            botonBuscar.click();
+        }
     });
 });
 
@@ -34,6 +41,13 @@ function verificarProyectoTerminado(cadena){
     xhttp.send();
 }
 
+function activarEspera(activar){
+    let valor = (activar==true) ? "block" : "none";
+    let cargador = $('#tableLoad')[0];
+    if(cargador)
+        cargador.style.display = valor;
+}
+
 function buscar(cadena){
     let url = "http://localhost:8000/proyectos/buscar/" + cadena;
     busquedaUrl = url;
@@ -50,17 +64,23 @@ function buscar(cadena){
                     let json = JSON.parse(response);
                     modelProyectos = json;
                     console.log(json);
-                    paginaActual = 1;
-                    mostrarResultados();
-                    limpiarPaginador();
-                    generarPaginador();
-                    resaltarNumeroPagina(paginaActual,true);
+                    if(modelProyectos.proyectos != 0){
+                        paginaActual = 1;
+                        mostrarResultados();
+                        limpiarPaginador();
+                        generarPaginador();
+                        resaltarNumeroPagina(paginaActual,true);
+                    }else{
+                        mensaje("Aviso","No se encontraron resultados para la busqueda"); 
+                        activarEspera(false);
+                    }
                 }
             }
         }
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
+    activarEspera(true);
 }
 
 function mostrarResultados(){
@@ -73,28 +93,38 @@ function mostrarResultados(){
         let tr = document.createElement('tr');
         let tdId  = document.createElement('td');
         let tdNombre = document.createElement('td');
+        let tdEstudiante = document.createElement('td');
         let tdHref = document.createElement('td');
         let aHref = document.createElement('a');
         let attrHref = document.createAttribute('href');
         let aClass = document.createAttribute('class');
+        let trIdAttr = document.createAttribute('id');
+        let tdEstudianteAttr = document.createAttribute('id');
+        trIdAttr.value = "tr"+proyecto.id;
+        tdEstudianteAttr.value = "est"+proyecto.id;
         aClass.value = "btn";
         attrHref.value = "oferta/"+proyecto.id;
         aHref.setAttributeNode(attrHref);
         aHref.setAttributeNode(aClass);
+        tr.setAttributeNode(trIdAttr);
+        tdEstudiante.setAttributeNode(tdEstudianteAttr);
         tdHref.appendChild(aHref);
         tdId.innerHTML = proyecto.id;
         tdNombre.innerHTML = proyecto.titulo;
         aHref.innerHTML = "Asignar";
         tr.appendChild(tdId);
         tr.appendChild(tdNombre);
+        tr.appendChild(tdEstudiante);
         tr.appendChild(tdHref);
         tablaProyectos.appendChild(tr);
+        obtenerDetalles(proyecto.id,"tBody");
     }
 }
 
 function generarPaginador(){
-    let numeroPaginas = modelProyectos.totalResultados/15;
+    let numeroPaginas = parseInt(modelProyectos.totalResultados/15);
     let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
+    paginas = (paginas == 0) ? 1 : paginas;
     let paginadorElement = $('.pagination')[0];
     for(let i = 1; i<=paginas; i++){
         let li = document.createElement('li');
@@ -165,5 +195,36 @@ function mensaje(titulo,contenido){
     modal.modal('open');
     modal_titulo.innerHTML = titulo;
     modal_mensaje.innerHTML = contenido;
+}
+
+function obtenerDetalles(idProyecto,idTabla){
+    let url = "http://localhost:8000/proyecto/detalles/" + idProyecto;
+    console.log(url);
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(data.target.response != undefined){
+            let response = data.target.response;
+            console.log(response);
+            if(response != ""){
+                detallesProyecto = JSON.parse(response);
+                console.log(detallesProyecto);
+				let idTr = "tr"+idProyecto;
+				let tdEstudianteId = "est"+idProyecto;
+                let estudiantes = detallesProyecto.estudiantes;
+                let nombreEstudiantes = "";
+				for(estudiante in estudiantes){
+					if (estudiante <=2)
+						nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
+				}
+                escribirColumna(idTabla,idTr,tdEstudianteId,nombreEstudiantes);
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+}
+
+function escribirColumna(idTabla,idTr,idTd,valor){
+	$('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
 }
 

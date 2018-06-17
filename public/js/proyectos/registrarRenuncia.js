@@ -5,6 +5,8 @@ var idProyectoFinal;
 var idProfesional;
 var entradaTexto;
 var termino;
+var busquedaUrl;
+var paginaActual;
 
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
@@ -20,8 +22,82 @@ $(document).ready(function(){
     });
 });
 
+
 function buscar(cadena){
     let url = "http://localhost:8000/carga/profesional/" + cadena;
+    busquedaUrl = url;
+    let urlPagina = url + "/1";
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(data) {
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    paginaActual = 1;
+                    modelCargaHoraria = json;
+                    console.log(json);
+                    if(modelCargaHoraria.data.length != 0){
+                        mostrarResultados();
+                        limpiarPaginador();
+                        generarPaginador();
+                        resaltarNumeroPagina(paginaActual,true);
+                    }else{
+                        mensaje("Aviso","No se encontraron resultados para la busqueda");
+                        limpiarTabla();
+                        limpiarPaginador();
+                    }
+                }
+            }
+        }
+    };
+    xhttp.open("GET",urlPagina,true);
+    xhttp.send();
+    activarEspera(true);
+}
+
+function activarEspera(activar){
+    let valor = (activar==true) ? "block" : "none";
+    let cargador = $('#tableLoad')[0];
+    if(cargador)
+        cargador.style.display = valor;
+}
+
+function generarPaginador(){
+    let numeroPaginas = modelCargaHoraria.last_page;
+    let paginas = (numeroPaginas >= 10) ? 10 : numeroPaginas;
+    let paginadorElement = $('.pagination')[0];
+    for(let i = 1; i<=paginas; i++){
+        let li = document.createElement('li');
+        let attrClase = document.createAttribute('class');
+        attrClase.value = "waves-effect";
+        let attrId = document.createAttribute('id');
+        attrId.value = i;
+        li.setAttributeNode(attrClase);
+        li.setAttributeNode(attrId);
+        let a = document.createElement('a');
+        a.innerHTML = i;
+        let $li = $(li);
+        $li.click(function(){
+            let href = location.origin + location.pathname + "#";
+            mostrarPagina(i);
+            location.href = href;
+        });
+        li.appendChild(a);
+        paginadorElement.appendChild(li);
+    }
+}
+
+function mostrarPagina(numeroPagina){
+    urlPaginaAjax = busquedaUrl + '/' + numeroPagina;
+    obtenerPagina(urlPaginaAjax);
+    resaltarNumeroPagina(paginaActual,false);
+    resaltarNumeroPagina(numeroPagina,true);
+    paginaActual = numeroPagina;
+}
+
+function obtenerPagina(url){
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
         if(data.target.response != undefined){
@@ -39,11 +115,20 @@ function buscar(cadena){
     xhttp.send();
 }
 
+function resaltarNumeroPagina(idPagina,activar){
+    let li = $('#'+idPagina)[0];
+    if(activar){
+        li.className = "waves-effect active";
+    }else{
+        li.className = "waves-effect";
+    }
+}
+
 function mostrarResultados(){
     console.log("mostrando resultados");
     let tablaProyectos = $('#tBody')[0];
     tablaProyectos.innerHTML = "";
-    let proyectos = modelCargaHoraria;
+    let proyectos = modelCargaHoraria.data;
     console.log(proyectos);
     for(let proyecto of proyectos){
         let tr = document.createElement('tr');
@@ -69,6 +154,16 @@ function mostrarResultados(){
 
 }
 
+function limpiarTabla(){
+    let tablaProyectos = $('#tBody')[0];
+    tablaProyectos.innerHTML = "";
+}
+
+function limpiarPaginador(){
+    let paginador = $('.pagination')[0];
+    paginador.innerHTML = "";
+}
+
 function queryProfesional(){
     termino = entradaTexto.val();
     search(termino,"profesionales");
@@ -87,12 +182,12 @@ function search(termino){
                 dataArray = response.data;
                 console.log(dataArray);
                 procesarProfesionales(dataArray);
+                llenarAutoComplete();
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-    setTimeoutProfesionales();
 }
 
 function procesarProfesionales(profesionales){
@@ -104,15 +199,23 @@ function procesarProfesionales(profesionales){
     });
 }
 
-function setTimeoutProfesionales(){
-    setTimeout(function(){
-        entradaTexto.autocomplete({
-            data: modelProfesionales,
-        });
-    },100);
+function llenarAutoComplete(){
+    entradaTexto.autocomplete({
+        data: modelProfesionales,
+    });
 }
 
 function setProfesional(){
   buscar(entradaTexto.val());
   idProfesional = modelProfesionales[entradaTexto.val()];
+}
+
+function mensaje(titulo,contenido){
+    let modal = $('#modal');
+    let modal_titulo = $('#titulo')[0];
+    let modal_mensaje = $('#mensaje')[0];
+    modal.modal();
+    modal.modal('open');
+    modal_titulo.innerHTML = titulo;
+    modal_mensaje.innerHTML = contenido;
 }

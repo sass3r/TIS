@@ -191,6 +191,11 @@ class ControllerCulminacionproyecto extends Controller
        return $estudiante;
   }
 
+  public function fechaDefensa($idProyecto){
+      $fechaDefensa = ProyectoTerminado::where('proyecto_id',$idProyecto)->get(['fecha_defenza'])->toArray();
+      return $fechaDefensa; 
+  }
+
   public function proyectoTutor($idProyecto){
     $tutorId = ProyectoTutor::where('proyecto_id',$idProyecto)->get(['tutor_id'])->toArray();
     $tutor = Tutor::whereIn('id',$tutorId)->get()->toArray();
