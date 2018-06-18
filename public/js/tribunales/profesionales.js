@@ -5,6 +5,7 @@ var idTribunales=[];
 var idProyectoFinal;
 var busquedaUrl;
 var paginaActual;
+var mensajeMostrado=false;
 
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
@@ -16,8 +17,21 @@ $(document).ready(function(){
     idProyectoFinal = proyId;
     botonBuscar.click(function(){
         //buscar(entradaTexto.val());
-        verificarProfesionalRenunciante(entradaTexto.val());
+        if(validarBusqueda())
+            verificarProfesionalRenunciante(entradaTexto.val());
     });
+
+    entradaTexto.keypress(function(e) {
+        if (e.which == 13) {
+            if(validarBusqueda())
+                botonBuscar.click();
+        }
+    });
+
+    entradaTexto[0].onchange = function(){
+        mensajeMostrado = false;
+    };
+
     for(let i=0;i<asignaBotones.length;i++){
         let boton = asignaBotones[i];
         let $boton = $(boton);
@@ -29,7 +43,7 @@ $(document).ready(function(){
             registrarTribunal(profId,proyId,profNombre);
         });
     }
-	verificarEstudianteTutor();
+    verificarEstudianteTutor();
     verificarTribunal();
     $('#proyecto').val(proyId);
     obtenerOferta(proyId,1,false);
@@ -60,6 +74,7 @@ function obtenerOferta(proyId,pagina,mostrarPagina){
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
+    activarEspera();
 }
 
 function mostrarOferta(pagina,mostrarPagina){
@@ -130,47 +145,47 @@ function registrarTribunal(profId,proyId,profNombre){
     idProyectoFinal=proyId;
     console.log(profId);
     if(tribunalMax<4){
-      if (!idTribunales.includes(profId)) {
-        idTribunales.push(profId);
-        console.log(idTribunales);
-        aderirTrubunal(profNombre,profId);
-        tribunalMax = tribunalMax+1;
-      }
-      else {
-        mensaje("Error","Profesional ya Asignado");
-      }
+        if (!idTribunales.includes(profId)) {
+            idTribunales.push(profId);
+            console.log(idTribunales);
+            aderirTrubunal(profNombre,profId);
+            tribunalMax = tribunalMax+1;
+        }
+        else {
+            mensaje("Error","Profesional ya Asignado");
+        }
     }
     else {
-      mensaje("Error","Tribunales máximos");
+        mensaje("Error","Tribunales máximos");
     }
     //submitForm();
 }
 
 function verificarEstudianteTutor(){
-	let estudiante = $('#estudiante')[0];
-	let tutor = $('#tutor')[0];
-	let estudianteInner = estudiante.innerHTML;
-	let tutorInner = tutor.innerHTML;
-	let verificacionEstudiante = (estudianteInner == "undefined");
-	let verificacionTutor = (tutorInner == "undefined undefined undefined");
-	if(verificacionEstudiante || verificacionTutor){
-		if(verificacionEstudiante && verificacionTutor){
-			mensaje("Advertencia","El proyecto a asignar no cuenta con un estudiante y tutor");
-		}else{
-			if(verificacionEstudiante){
-				mensaje("Advertencia","El proyecto a asignar no cuenta con un estudiante");
-			}
-			if(verificacionTutor){
-				mensaje("Advertencia","El proyecto a asignar no cuenta con un tutor");
-			}
-		}
-	}
+    let estudiante = $('#estudiante')[0];
+    let tutor = $('#tutor')[0];
+    let estudianteInner = estudiante.innerHTML;
+    let tutorInner = tutor.innerHTML;
+    let verificacionEstudiante = (estudianteInner == "undefined");
+    let verificacionTutor = (tutorInner == "undefined undefined undefined");
+    if(verificacionEstudiante || verificacionTutor){
+        if(verificacionEstudiante && verificacionTutor){
+            mensaje("Advertencia","El proyecto a asignar no cuenta con un estudiante y tutor");
+        }else{
+            if(verificacionEstudiante){
+                mensaje("Advertencia","El proyecto a asignar no cuenta con un estudiante");
+            }
+            if(verificacionTutor){
+                mensaje("Advertencia","El proyecto a asignar no cuenta con un tutor");
+            }
+        }
+    }
 }
 
 function mensaje(titulo,contenido){
-	let modal = $('#modal');
-	let modal_titulo = $('#titulo')[0];
-	let modal_mensaje = $('#mensaje')[0];
+    let modal = $('#modal');
+    let modal_titulo = $('#titulo')[0];
+    let modal_mensaje = $('#mensaje')[0];
     modal.modal();
     modal.modal('open');
     modal_titulo.innerHTML = titulo;
@@ -205,10 +220,10 @@ function aderirTrubunal(profNombre,profId){
     div.appendChild(profTag);
     div.appendChild(iconoEliminar);
     cont.appendChild(div);
-	$(iconoEliminar).click(function(){
-		console.log("eliminar prof id " + profId);
-		eliminarProf(profId,iconoId);
-	});
+    $(iconoEliminar).click(function(){
+        console.log("eliminar prof id " + profId);
+        eliminarProf(profId,iconoId);
+    });
 }
 
 function eliminarProf(id,iconoId){
@@ -234,19 +249,19 @@ function verificarTribunal(){
     console.log(tribunalMax);
     console.log(idTribunales);
     if(tribunales.length == 4){
-		$("#botonEnviar").prop("disabled",true);
-		console.log("boton deshabilitado");
+        $("#botonEnviar").prop("disabled",true);
+        console.log("boton deshabilitado");
     }
 }
 
 function subirFormulario(){
     if (idTribunales.length < 3) {
-      mensaje("Error","minimo 3 tribunales");
+        mensaje("Error","minimo 3 tribunales");
     }
     else {
-      let inputProf = $('#tribunalform');
-      inputProf.val(idTribunales.toString());
-      submitForm();
+        let inputProf = $('#tribunalform');
+        inputProf.val(idTribunales.toString());
+        submitForm();
     }
     //pasar el formulario
 }
@@ -254,6 +269,7 @@ function subirFormulario(){
 function submitForm(){
     let modal = $('#modal');
     let modal_titulo = $('#titulo')[0];
+    let aceptarHref = $('#aceptarHref');
     let modal_mensaje = $('#mensaje')[0];
     let formData = new FormData(document.forms.namedItem("formAsignacion"));
     let url = "http://localhost:8000/asignarTribunal";
@@ -271,9 +287,10 @@ function submitForm(){
             modal_titulo.innerHTML = mensaje.titulo;
             modal_mensaje.innerHTML = mensaje.mensaje;
             if(mensaje.codMensaje == 1){
+                aceptarHref.attr('href','/inicio');
                 setTimeout(function(){
-                    location.pathname = location.pathname
-                },2000);
+                    location.pathname = "/inicio"
+                },5000);
             }
         }
     }
@@ -296,16 +313,21 @@ function verificarProfesionalRenunciante(cadena){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                console.log(json);
-                if(json.renunciante){
-				    mensaje("Advertencia","El profesional: " + cadena + " renuncio al proyecto no esta habilitado para la asignacion");
-                }else{
-                    buscar(cadena);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    console.log(json);
+                    if(json.renunciante){	
+                        if(!mensajeMostrado){
+                            mensaje("Advertencia","El profesional: " + cadena + " renuncio al proyecto no esta habilitado para la asignacion");
+                            mensajeMostrado = true;
+                        }
+                    }else{
+                        buscar(cadena);
+                    }
                 }
             }
         }
@@ -314,18 +336,45 @@ function verificarProfesionalRenunciante(cadena){
     xhttp.send();
 }
 
+
+function activarEspera(){
+    let cargador,htmlCarga;
+    let tbody = $('#tablaOferta');
+    let plantillaCarga = $('#plantillaCarga');
+    if(plantillaCarga){
+        htmlCarga = plantillaCarga.html();
+    }
+    console.log(htmlCarga);
+    tbody.html(htmlCarga);
+    cargador = $('#tableLoad')[0];
+    if(cargador)
+        cargador.style.display = "block";
+    console.log(cargador);
+}
+
 function buscar(cadena){
     let url = "http://localhost:8000/profesionales/search/" + cadena;
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                modelProfesional = json;
-                console.log(json);
-                mostrarResultados(modelProfesional.data,"tBody");
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelProfesional = json;
+                    console.log(json);
+                    let profesionales = modelProfesional.data;
+                    if(profesionales.length != 0){
+                        mostrarResultados(modelProfesional.data,"tBody");
+                    }else{
+                        if(!mensajeMostrado){
+                            console.log("mostar mensaje");
+                            mensaje("Aviso","No se encontraron resultados para la busqueda");
+                            mensajeMostrado = true;
+                        }
+                    }
+                }
             }
         }
     };
@@ -379,15 +428,15 @@ function mostrarResultados(listaProfesionales,idTabla){
         button.innerHTML = "Asignar";
         let tutor = document.getElementById("tutor").innerText;
         if(tutor == tdNombre.innerText){
-          mensaje("Advertencia","El profesional: "+tutor +" es tutor del proyecto | No está habilitado para la asignación")
+            mensaje("Advertencia","El profesional: "+tutor +" es tutor del proyecto | No está habilitado para la asignación")
         }
         else {
-          tr.appendChild(tdId);
-          tr.appendChild(tdNombre);
-          tr.appendChild(tdArea);
-          tr.appendChild(tdNumProy);
-          tr.appendChild(tdButton);
-		  obtenerDetallesProfesional(profesional.id,idTabla);
+            tr.appendChild(tdId);
+            tr.appendChild(tdNombre);
+            tr.appendChild(tdArea);
+            tr.appendChild(tdNumProy);
+            tr.appendChild(tdButton);
+            obtenerDetallesProfesional(profesional.id,idTabla);
         }
         tablaProfesionales.appendChild(tr);
     }
@@ -407,7 +456,7 @@ function mostrarResultados(listaProfesionales,idTabla){
 }
 
 function escribirColumna(idTabla,idTr,idTd,valor){
-	$('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+    $('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
 }
 
 function obtenerDetallesProfesional(idProfesional,idTabla){
@@ -415,26 +464,55 @@ function obtenerDetallesProfesional(idProfesional,idTabla){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                console.log(json);
-				let idTr = "tr"+idProfesional;
-				let tdAreaId = "area"+idProfesional;
-				let tdProyId = "proyc"+idProfesional;
-				escribirColumna(idTabla,idTr,tdProyId,json.numeroProyectos);
-				let areas = json.areas;
-				let nombreAreas = "";
-				for(area in areas){
-					if (area <=3)
-						nombreAreas += areas[area].indice + ",";
-				}
-				escribirColumna(idTabla,idTr,tdAreaId,nombreAreas);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    console.log(json);
+                    let idTr = "tr"+idProfesional;
+                    let tdAreaId = "area"+idProfesional;
+                    let tdProyId = "proyc"+idProfesional;
+                    escribirColumna(idTabla,idTr,tdProyId,json.numeroProyectos);
+                    let areas = json.areas;
+                    let nombreAreas = "";
+                    for(area in areas){
+                        if (area <=3)
+                            nombreAreas += areas[area].indice + ",";
+                    }
+                    escribirColumna(idTabla,idTr,tdAreaId,nombreAreas);
+                }
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
+}
+
+function validarBusqueda(){
+    let res = true;
+    let entradaTexto = $('#idProf');
+    let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
+    let busqueda = entradaTexto.val();
+    let mensajeBusqueda = $('#mensaje-profesional');
+    if(busqueda == ""){
+        res = res && false;
+        mensajeBusqueda.html("Ingrese el nombre del profesional");
+        mensajeBusqueda.attr('class','text-error');
+        entradaTexto.attr("class","validate invalid");
+    }else{
+
+        if(!validarCamposTexto.test(busqueda)){
+            res = res && false;
+            mensajeBusqueda.html("Ingrese un nombre de profesional v&aacute;lido");
+            mensajeBusqueda.attr('class','text-error');
+            entradaTexto.attr("class","validate invalid");
+
+        }else{ 
+            mensajeBusqueda.attr('class','text-ok');
+            entradaTexto.attr("class","validate valid");
+        }
+    }
+    return res;
 }

@@ -19,16 +19,6 @@ $(document).ready(function(){
     modal = $('#modal');
     modal_titulo = $('#titulo')[0];
     modal_mensaje = $('#mensaje')[0];
-    let botonBuscar = $('#botonBuscar');
-    botonBuscar.click(function(){
-      // let entradaTexto = $('#idProf');
-      let entradaTextoVal = entradaTexto.val();
-      let valida = entradaTextoVal.length > 6;
-      if(valida){
-        buscar(entradaTextoVal);
-      }
-    });
-    //formRenuncia = $("#form-renuncia");
 });
 
 function buscarRenuncias(cadena){
@@ -68,14 +58,22 @@ function buscarRenuncias(cadena){
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
-    activarEspera(true);
+    activarEspera();
 }
 
-function activarEspera(activar){
-    let valor = (activar==true) ? "block" : "none";
-    let cargador = $('#tableLoad')[0];
+function activarEspera(){
+    let cargador,htmlCarga;
+    let tbody = $('#tBody');
+    let plantillaCarga = $('#plantillaCarga');
+    if(plantillaCarga){
+        htmlCarga = plantillaCarga.html();
+    }
+    console.log(htmlCarga);
+    tbody.html(htmlCarga);
+    cargador = $('#tableLoad')[0];
     if(cargador)
-        cargador.style.display = valor;
+        cargador.style.display = "block";
+    console.log(cargador);
 }
 
 function generarPaginador(){
@@ -114,14 +112,16 @@ function mostrarPagina(numeroPagina){
 function obtenerPagina(url){
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                modelProyectoR = json;
-                console.log(json);
-                mostrarResultados();
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelProyectoR = json;
+                    console.log(json);
+                    mostrarResultados();
+                }
             }
         }
     };
@@ -171,18 +171,6 @@ function mostrarResultados(){
         proyectosRenunciados = proyectosRenunciados + 1;
     }
     agregarNumero();
-    /*if(modelProyectoR.length == 0){
-        proyectosRenunciados = 0;
-        agregarNumero();
-        if(!mensajeMostrado){
-            console.log("mostrando mensaje");
-            modal.modal();
-            modal.modal('open');
-            modal_titulo.innerHTML = "Aviso";
-            modal_mensaje.innerHTML = "No existen registros de renuncias del profesional";
-            mensajeMostrado=true;
-        }
-    }*/
 }
 
 function limpiarTabla(){
@@ -205,7 +193,8 @@ function agregarNumero() {
 
 function queryProfesional(){
     termino = profesionalAutocomplete.val();
-    autoCompletarProf(termino);
+    if(termino != "")
+        autoCompletarProf(termino);
 }
 
 function autoCompletarProf(termino){
@@ -245,8 +234,13 @@ function procesarProfesionales(profesionales){
 }
 
 function setProfesional(){
-    mensajeMostrado = false;
-    buscarRenuncias(profesionalAutocomplete.val());
+    if(validarAutoComplete()){
+        console.log("valido");
+        buscarRenuncias(profesionalAutocomplete.val());
+        mensajeMostrado = false;
+    }else{
+        console.log("invalido");
+    }
 }
 
 function mensaje(titulo,contenido){
@@ -267,25 +261,27 @@ function obtenerDetalles(idProyecto,idTabla){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                detallesProyecto = JSON.parse(response);
-                console.log(detallesProyecto);
-				let idTr = "tr"+idProyecto;
-				let tdEstudianteId = "est"+idProyecto;
-                let tdFechaId = "fecha"+idProyecto;
-                let estudiantes = detallesProyecto.estudiantes;
-                let nombreEstudiantes = "";
-				for(estudiante in estudiantes){
-					if (estudiante <=2)
-						nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
-				}
-                escribirColumna(idTabla,idTr,tdEstudianteId,nombreEstudiantes);
-                let renuncia = detallesProyecto.renuncia[0]
-                let fecha = renuncia.created_at;
-                escribirColumna(idTabla,idTr,tdFechaId,fecha); 
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    detallesProyecto = JSON.parse(response);
+                    console.log(detallesProyecto);
+                    let idTr = "tr"+idProyecto;
+                    let tdEstudianteId = "est"+idProyecto;
+                    let tdFechaId = "fecha"+idProyecto;
+                    let estudiantes = detallesProyecto.estudiantes;
+                    let nombreEstudiantes = "";
+                    for(estudiante in estudiantes){
+                        if (estudiante <=2)
+                            nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
+                    }
+                    escribirColumna(idTabla,idTr,tdEstudianteId,nombreEstudiantes);
+                    let renuncia = detallesProyecto.renuncia[0]
+                    let fecha = renuncia.created_at;
+                    escribirColumna(idTabla,idTr,tdFechaId,fecha); 
+                }
             }
         }
     };
@@ -294,5 +290,40 @@ function obtenerDetalles(idProyecto,idTabla){
 }
 
 function escribirColumna(idTabla,idTr,idTd,valor){
-	$('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+    $('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+}
+
+function validarAutoComplete(){
+    let res = true;
+    let iconoProfesional = $('#verificar-profesional')[0];
+    let mensajeProfesional = $('#mensaje-profesional')[0];
+    valorBusqueda = profesionalAutocomplete.val();
+    console.log(valorBusqueda);
+    if(verificarSeleccionValida(valorBusqueda)){
+        console.log("nombre validado");
+        res = res && true;
+        iconoProfesional.className = "material-icons check";
+        iconoProfesional.innerHTML = "check";
+        iconoProfesional.style.display = "block";
+        profesionalAutocomplete.className = "validate valid";
+        mensajeProfesional.className = "text-ok";
+    }else{
+        res = res && false;
+        iconoProfesional.className = "material-icons cancel";
+        iconoProfesional.innerHTML = "cancel";
+        iconoProfesional.style.display = "block";
+        profesionalAutocomplete.className = "validate invalid";
+        mensajeProfesional.className = "text-error"; 
+    }
+    return res;
+}
+
+function verificarSeleccionValida(clave){
+    let res = false;
+    if(modelProfesionales != undefined){
+        let profesional = modelProfesionales[clave];
+        if(profesional != undefined)
+            res = true;
+    }
+    return res;
 }

@@ -5,9 +5,9 @@ $(document).ready(function(){
     let path = location.pathname
     let division = path.split('/');
     let proyId = division[2];
-	$('#culminacionForm').submit(function(event){
-		event.preventDefault(); 
-	});
+    $('#culminacionForm').submit(function(event){
+        event.preventDefault(); 
+    });
 
     modal = $('#modal');
     modal_titulo = $('#titulo')[0];
@@ -18,15 +18,16 @@ $(document).ready(function(){
     $('#enviar-culminacion').bind('click', function(){
         formProyecto = $('#culminacionForm');
         txtVal = $('#datepicker').val();
-		let today = moment().format('MM/DD/YYYY');
-		console.log(txtVal);
-		console.log(today); 
+        let today = moment().format('MM/DD/YYYY');
+        console.log(txtVal);
+        console.log(today); 
         proyecto = $('#idProy');
-
-        if(validate_fechaMayorQue(today,txtVal)){
-           mensaje('Error','Fecha invalida. La fecha no debe sobrepasar la fecha actual');
-        }else{	
-            submitForm();// una vz validado recien se entra a esta funcion
+        if(txtVal != ""){
+            if(validate_fechaMayorQue(today,txtVal)){
+                mensaje('Error','Fecha invalida. La fecha no debe sobrepasar la fecha actual');
+            }else{	
+                submitForm();// una vz validado recien se entra a esta funcion
+            }
         }
     });
     $('#proyId').val(proyId);
@@ -37,27 +38,27 @@ function validate_fechaMayorQue(fechaInicial,fechaFinal)
 
 {
 
-	valuesStart=fechaInicial.split("/");
+    valuesStart=fechaInicial.split("/");
 
-	valuesEnd=fechaFinal.split("/");
+    valuesEnd=fechaFinal.split("/");
 
 
 
-	// Verificamos que la fecha no sea posterior a la actual
+    // Verificamos que la fecha no sea posterior a la actual
 
-	var dateStart=new Date(valuesStart[2],(valuesStart[1]-1),valuesStart[0]);
+    var dateStart=new Date(valuesStart[2],(valuesStart[1]-1),valuesStart[0]);
 
-	var dateEnd=new Date(valuesEnd[2],(valuesEnd[1]-1),valuesEnd[0]);
+    var dateEnd=new Date(valuesEnd[2],(valuesEnd[1]-1),valuesEnd[0]);
 
-	if(dateStart>=dateEnd)
+    if(dateStart>=dateEnd)
 
-	{
+    {
 
-		return 0;
+        return 0;
 
-	}
+    }
 
-	return 1;
+    return 1;
 
 }
 
@@ -87,7 +88,7 @@ function isDate(txtDate){
     {
         var isleap = (dtYear % 4 == 0 && (dtYear % 100 != 0 || dtYear % 400 == 0));
         if (dtDay> 29 || (dtDay ==29 && !isleap))
-                return false;
+            return false;
     }
     return true;
 }
@@ -117,9 +118,9 @@ function submitForm(){
 }
 
 function mensaje(titulo,contenido){
-	let modal = $('#modal');
-	let modal_titulo = $('#titulo')[0];
-	let modal_mensaje = $('#mensaje')[0];
+    let modal = $('#modal');
+    let modal_titulo = $('#titulo')[0];
+    let modal_mensaje = $('#mensaje')[0];
     modal.modal();
     modal.modal('open');
     modal_titulo.innerHTML = titulo;

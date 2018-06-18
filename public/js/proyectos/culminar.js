@@ -7,27 +7,33 @@ var modal_mensaje;
 var paginaActual;
 var busquedaUrl = undefined;
 var detallesProyecto = [];
+var mensajeMostrado=false;
 
 $(document).ready(function(){
-  modal = $('#modal');
-  modal_titulo = $('#titulo')[0];
-  modal_mensaje = $('#mensaje')[0];
-  let botonBuscar = $('#botonBuscar');
-  let entradaTexto = $('#idProy');
-  botonBuscar.click(function(){
-      //buscar(entradaTexto.val());
-      verificarProyectoTerminado(entradaTexto.val());
-  });
+    modal = $('#modal');
+    modal_titulo = $('#titulo')[0];
+    modal_mensaje = $('#mensaje')[0];
+    let botonBuscar = $('#botonBuscar');
+    let entradaTexto = $('#idProy');
+    botonBuscar.click(function(){
+        if(validarBusqueda())
+            verificarProyectoTerminado(entradaTexto.val());
+    });
 
-  $('#culminacionForm').submit(function(event){
-		event.preventDefault(); 
-  });
+    $('#culminacionForm').submit(function(event){
+        event.preventDefault(); 
+    });
 
     entradaTexto.keypress(function(e) {
         if (e.which == 13) {
-            verificarProyectoTerminado(entradaTexto.val());
+            if(validarBusqueda())
+                verificarProyectoTerminado(entradaTexto.val());
         }
     });
+
+    entradaTexto[0].onchange = function(){
+        mensajeMostrado = false;
+    };
 });
 
 function verificarProyectoTerminado(cadena){
@@ -35,16 +41,21 @@ function verificarProyectoTerminado(cadena){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                console.log(json);
-                if(json.culminado == "true"){
-				              mensaje("Advertencia","El proyecto: " + cadena + " ha culminado");
-                }else{
-                    buscar(cadena);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    console.log(json);
+                    if(json.culminado == "true"){
+                        if(!mensajeMostrado){
+                            mensaje("Advertencia","El proyecto: " + cadena + " ha culminado");
+                            mensajeMostrado = true;
+                        }
+                    }else{
+                        buscar(cadena);
+                    }
                 }
             }
         }
@@ -74,9 +85,13 @@ function buscar(cadena){
                         generarPaginador();
                         resaltarNumeroPagina(paginaActual,true);
                     }else{
-                        mensaje("Aviso","No se encontraron resultados para la busqueda");
                         limpiarTabla();
                         limpiarPaginador();
+                        if(!mensajeMostrado){
+                            console.log("mostar mensaje");
+                            mensaje("Aviso","No se encontraron resultados para la busqueda");
+                            mensajeMostrado = true;
+                        }
                     }
                 }
             }
@@ -101,7 +116,7 @@ function mostrarResultados(){
         let aHref = document.createElement('a');
         let attrHref = document.createAttribute('href');
         let aClass = document.createAttribute('class');
-		aClass.value = "btn";
+        aClass.value = "btn";
         attrHref.value = "#";
         aHref.setAttributeNode(attrHref);
         aHref.setAttributeNode(aClass);
@@ -114,9 +129,9 @@ function mostrarResultados(){
         tr.appendChild(tdHref);
         tablaProyectos.appendChild(tr);
         $(aHref).click(function(){
-          /*obtenerDetalles(proyecto.id);
+            /*obtenerDetalles(proyecto.id);
           $('#proyId').val(proyecto.id);*/
-		  location.pathname = "/culminar/"+proyecto.id; 
+            location.pathname = "/culminar/"+proyecto.id; 
         });
     }
 }
@@ -126,13 +141,15 @@ function obtenerDetalles(idProyecto){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                detallesProyecto = JSON.parse(response);
-                console.log(detallesProyecto);
-                mostrarDetalles();
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    detallesProyecto = JSON.parse(response);
+                    console.log(detallesProyecto);
+                    mostrarDetalles();
+                }
             }
         }
     };
@@ -141,44 +158,52 @@ function obtenerDetalles(idProyecto){
 }
 
 function mostrarDetalles(){
-  let ulProyecto = $('#proyecto');
-  let ulEstudiante = $('#estudiante');
-  let ulTutor = $('#tutor');
-  let ulTribunal = $('#tribunal');
-  let proyecto = detallesProyecto.proyecto;
-  let estudiantes = detallesProyecto.estudiantes;
-  let tutores = detallesProyecto.tutores;
-  let tribunales = detallesProyecto.tribunales;
-  let nombreProyecto = proyecto[0].titulo;
-  let liNombre = document.createElement('li');
-  liNombre.innerHTML = nombreProyecto;
-  ulProyecto[0].innerHTML = "";
-  ulProyecto[0].appendChild(liNombre);
-  ulEstudiante[0].innerHTML = "";
-  for(let estudiante of estudiantes){
-    let liEstudiante = document.createElement('li');
-    liEstudiante.innerHTML = estudiante.nombre + " " + estudiante.apellido_paterno + " " + estudiante.apellido_materno;
-    ulEstudiante[0].appendChild(liEstudiante);
-  }
-  ulTutor[0].innerHTML = "";
-  for(let tutor of tutores){
-    let liTutor = document.createElement('li');
-    liTutor.innerHTML = tutor.nombre + " " + tutor.apellido_paterno + " " + tutor.apellido_materno;
-    ulTutor[0].appendChild(liTutor);
-  }
-  ulTribunal[0].innerHTML = "";
-  for(let tribunal of tribunales){
-    let liTribunal = document.createElement('li');
-    liTribunal.innerHTML = tribunal.nombre + " " + tribunal.apellido_paterno + " " + tribunal.apellido_materno;
-    ulTribunal[0].appendChild(liTribunal);
-  }
+    let ulProyecto = $('#proyecto');
+    let ulEstudiante = $('#estudiante');
+    let ulTutor = $('#tutor');
+    let ulTribunal = $('#tribunal');
+    let proyecto = detallesProyecto.proyecto;
+    let estudiantes = detallesProyecto.estudiantes;
+    let tutores = detallesProyecto.tutores;
+    let tribunales = detallesProyecto.tribunales;
+    let nombreProyecto = proyecto[0].titulo;
+    let liNombre = document.createElement('li');
+    liNombre.innerHTML = nombreProyecto;
+    ulProyecto[0].innerHTML = "";
+    ulProyecto[0].appendChild(liNombre);
+    ulEstudiante[0].innerHTML = "";
+    for(let estudiante of estudiantes){
+        let liEstudiante = document.createElement('li');
+        liEstudiante.innerHTML = estudiante.nombre + " " + estudiante.apellido_paterno + " " + estudiante.apellido_materno;
+        ulEstudiante[0].appendChild(liEstudiante);
+    }
+    ulTutor[0].innerHTML = "";
+    for(let tutor of tutores){
+        let liTutor = document.createElement('li');
+        liTutor.innerHTML = tutor.nombre + " " + tutor.apellido_paterno + " " + tutor.apellido_materno;
+        ulTutor[0].appendChild(liTutor);
+    }
+    ulTribunal[0].innerHTML = "";
+    for(let tribunal of tribunales){
+        let liTribunal = document.createElement('li');
+        liTribunal.innerHTML = tribunal.nombre + " " + tribunal.apellido_paterno + " " + tribunal.apellido_materno;
+        ulTribunal[0].appendChild(liTribunal);
+    }
 }
 
-function activarEspera(activar){
-    let valor = (activar==true) ? "block" : "none";
-    let cargador = $('#tableLoad')[0];
+function activarEspera(){
+    let cargador,htmlCarga;
+    let tbody = $('#tBody');
+    let plantillaCarga = $('#plantillaCarga');
+    if(plantillaCarga){
+        htmlCarga = plantillaCarga.html();
+    }
+    console.log(htmlCarga);
+    tbody.html(htmlCarga);
+    cargador = $('#tableLoad')[0];
     if(cargador)
-        cargador.style.display = valor;
+        cargador.style.display = "block";
+    console.log(cargador);
 }
 
 function generarPaginador(){
@@ -218,19 +243,22 @@ function mostrarPagina(numeroPagina){
 function obtenerPagina(url){
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                modelProyectos = json;
-                console.log(json);
-                mostrarResultados();
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelProyectos = json;
+                    console.log(json);
+                    mostrarResultados();
+                }
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
+    //activarEspera();
 }
 
 function resaltarNumeroPagina(idPagina,activar){
@@ -253,11 +281,38 @@ function limpiarPaginador(){
 }
 
 function mensaje(titulo,contenido){
-	let modal = $('#modal');
-	let modal_titulo = $('#titulo')[0];
-	let modal_mensaje = $('#mensaje')[0];
+    let modal = $('#modal');
+    let modal_titulo = $('#titulo')[0];
+    let modal_mensaje = $('#mensaje')[0];
     modal.modal();
     modal.modal('open');
     modal_titulo.innerHTML = titulo;
     modal_mensaje.innerHTML = contenido;
+}
+
+function validarBusqueda(){
+    let res = true;
+    let entradaTexto = $('#idProy');
+    let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
+    let busqueda = entradaTexto.val();
+    let mensajeBusqueda = $('#mensaje-proyecto');
+    if(busqueda == ""){
+        res = res && false;
+        mensajeBusqueda.html("Ingrese el nombre del proyecto");
+        mensajeBusqueda.attr('class','text-error');
+        entradaTexto.attr("class","validate invalid");
+    }else{
+
+        if(!validarCamposTexto.test(busqueda)){
+            res = res && false;
+            mensajeBusqueda.html("Ingrese un nombre de proyecto v&aacute;lido");
+            mensajeBusqueda.attr('class','text-error');
+            entradaTexto.attr("class","validate invalid");
+
+        }else{ 
+            mensajeBusqueda.attr('class','text-ok');
+            entradaTexto.attr("class","validate valid");
+        }
+    }
+    return res;
 }

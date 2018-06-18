@@ -1,4 +1,5 @@
 var modelCargaHoraria = [];
+var modelProfesionales;
 var tribunalMax=0;
 var idTribunales=[];
 var idProyectoFinal;
@@ -6,18 +7,10 @@ var entradaTexto;
 var termino;
 var busquedaUrl;
 var paginaActual;
+var mensajeMostrado=false;
 
 $(document).ready(function(){
-    let botonBuscar = $('#botonBuscar');
     entradaTexto = $('#idProf');
-    botonBuscar.click(function(){
-      let entradaTextoVal = entradaTexto.val();
-      console.log(entradaTextoVal);
-      let valida = entradaTextoVal.length > 6;
-      if(valida){
-        buscar(entradaTextoVal,1);
-      }
-    });
 });
 
 function buscar(cadena){
@@ -41,9 +34,13 @@ function buscar(cadena){
                         generarPaginador();
                         resaltarNumeroPagina(paginaActual,true);
                     }else{
-                        mensaje("Aviso","No se encontraron resultados para la busqueda");
                         limpiarTabla();
                         limpiarPaginador();
+                        if(!mensajeMostrado){
+                            console.log("mostar mensaje");
+                            mensaje("Aviso","No existen registros de proyectos del profesional");
+                            mensajeMostrado = true;
+                        }
                     }
                 }
             }
@@ -51,14 +48,22 @@ function buscar(cadena){
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
-    activarEspera(true);
+    activarEspera();
 }
 
-function activarEspera(activar){
-    let valor = (activar==true) ? "block" : "none";
-    let cargador = $('#tableLoad')[0];
+function activarEspera(){
+    let cargador,htmlCarga;
+    let tbody = $('#tBody');
+    let plantillaCarga = $('#plantillaCarga');
+    if(plantillaCarga){
+        htmlCarga = plantillaCarga.html();
+    }
+    console.log(htmlCarga);
+    tbody.html(htmlCarga);
+    cargador = $('#tableLoad')[0];
     if(cargador)
-        cargador.style.display = valor;
+        cargador.style.display = "block";
+    console.log(cargador);
 }
 
 function generarPaginador(){
@@ -97,19 +102,22 @@ function mostrarPagina(numeroPagina){
 function obtenerPagina(url){
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                modelCargaHoraria = json;
-                console.log(json);
-                mostrarResultados();
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelCargaHoraria = json;
+                    console.log(json);
+                    mostrarResultados();
+                }
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
+    //activarEspera();
 }
 
 function resaltarNumeroPagina(idPagina,activar){
@@ -160,7 +168,8 @@ function limpiarPaginador(){
 
 function queryProfesional(){
     termino = entradaTexto.val();
-    search(termino,"profesionales");
+    if(termino != "")
+        search(termino,"profesionales");
 }
 
 function search(termino){
@@ -200,7 +209,14 @@ function llenarAutoComplete(){
 }
 
 function setProfesional(){
-  buscar(entradaTexto.val());
+    if(validarAutoComplete()){
+        console.log("valido");
+        buscar(entradaTexto.val());
+        idProfesional = modelProfesionales[entradaTexto.val()];
+        mensajeMostrado = false;
+    }else{
+        console.log("invalido");
+    }
 }
 
 function mensaje(titulo,contenido){
@@ -224,14 +240,14 @@ function obtenerDetalles(idProyecto,idTabla){
             if(response != ""){
                 detallesProyecto = JSON.parse(response);
                 console.log(detallesProyecto);
-				let idTr = "tr"+idProyecto;
-				let tdEstudianteId = "est"+idProyecto;
+                let idTr = "tr"+idProyecto;
+                let tdEstudianteId = "est"+idProyecto;
                 let estudiantes = detallesProyecto.estudiantes;
                 let nombreEstudiantes = "";
-				for(estudiante in estudiantes){
-					if (estudiante <=2)
-						nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
-				}
+                for(estudiante in estudiantes){
+                    if (estudiante <=2)
+                        nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
+                }
                 escribirColumna(idTabla,idTr,tdEstudianteId,nombreEstudiantes);
             }
         }
@@ -241,5 +257,40 @@ function obtenerDetalles(idProyecto,idTabla){
 }
 
 function escribirColumna(idTabla,idTr,idTd,valor){
-	$('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+    $('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+}
+
+function validarAutoComplete(){
+    let res = true;
+    let iconoProfesional = $('#verificar-profesional')[0];
+    let mensajeProfesional = $('#mensaje-profesional')[0];
+    valorBusqueda = entradaTexto.val();
+    console.log(valorBusqueda);
+    if(verificarSeleccionValida(valorBusqueda)){
+        console.log("nombre validado");
+        res = res && true;
+        iconoProfesional.className = "material-icons check";
+        iconoProfesional.innerHTML = "check";
+        iconoProfesional.style.display = "block";
+        entradaTexto[0].className = "validate valid";
+        mensajeProfesional.className = "text-ok";
+    }else{
+        res = res && false;
+        iconoProfesional.className = "material-icons cancel";
+        iconoProfesional.innerHTML = "cancel";
+        iconoProfesional.style.display = "block";
+        entradaTexto[0].className = "validate invalid";
+        mensajeProfesional.className = "text-error"; 
+    }
+    return res;
+}
+
+function verificarSeleccionValida(clave){
+    let res = false;
+    if(modelProfesionales != undefined){
+        let profesional = modelProfesionales[clave];
+        if(profesional != undefined)
+            res = true;
+    }
+    return res;
 }

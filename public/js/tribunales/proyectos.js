@@ -3,19 +3,26 @@ var detallesProyecto = [];
 var checkboxActual = undefined;
 var busquedaUrl = undefined;
 var paginaActual = 1;
+var mensajeMostrado=false;
+
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     let entradaTexto = $('#idProy');
     botonBuscar.click(function(){
-        //buscar(entradaTexto.val());
-        verificarProyectoTerminado(entradaTexto.val());
+        if(validarBusqueda())
+            verificarProyectoTerminado(entradaTexto.val());
     });
 
     entradaTexto.keypress(function(e) {
         if (e.which == 13) {
-            botonBuscar.click();
+            if(validarBusqueda())
+                botonBuscar.click();
         }
     });
+
+    entradaTexto[0].onchange = function(){
+        mensajeMostrado = false;
+    };
 });
 
 function verificarProyectoTerminado(cadena){
@@ -23,16 +30,21 @@ function verificarProyectoTerminado(cadena){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                console.log(json);
-                if(json.culminado == "true"){
-				    mensaje("Advertencia","El proyecto: " + cadena + " ha culminado");
-                }else{
-                    buscar(cadena);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    console.log(json);
+                    if(json.culminado == "true"){
+                        if(!mensajeMostrado){
+                            mensaje("Advertencia","El proyecto: " + cadena + " ha culminado");
+                            mensajeMostrado = true;
+                        }
+                    }else{
+                        buscar(cadena);
+                    }
                 }
             }
         }
@@ -41,11 +53,19 @@ function verificarProyectoTerminado(cadena){
     xhttp.send();
 }
 
-function activarEspera(activar){
-    let valor = (activar==true) ? "block" : "none";
-    let cargador = $('#tableLoad')[0];
+function activarEspera(){
+    let cargador,htmlCarga;
+    let tbody = $('#tBody');
+    let plantillaCarga = $('#plantillaCarga');
+    if(plantillaCarga){
+        htmlCarga = plantillaCarga.html();
+    }
+    console.log(htmlCarga);
+    tbody.html(htmlCarga);
+    cargador = $('#tableLoad')[0];
     if(cargador)
-        cargador.style.display = valor;
+        cargador.style.display = "block";
+    console.log(cargador);
 }
 
 function buscar(cadena){
@@ -64,15 +84,21 @@ function buscar(cadena){
                     let json = JSON.parse(response);
                     modelProyectos = json;
                     console.log(json);
-                    if(modelProyectos.proyectos != 0){
+                    let proyectos = modelProyectos.proyectos;
+                    if(proyectos.length != 0){
                         paginaActual = 1;
                         mostrarResultados();
                         limpiarPaginador();
                         generarPaginador();
                         resaltarNumeroPagina(paginaActual,true);
                     }else{
-                        mensaje("Aviso","No se encontraron resultados para la busqueda"); 
-                        activarEspera(false);
+                        limpiarTabla();
+                        limpiarPaginador();
+                        if(!mensajeMostrado){
+                            console.log("mostar mensaje");
+                            mensaje("Aviso","No se encontraron resultados para la busqueda");
+                            mensajeMostrado = true;
+                        }
                     }
                 }
             }
@@ -80,7 +106,7 @@ function buscar(cadena){
     };
     xhttp.open("GET",urlPagina,true);
     xhttp.send();
-    activarEspera(true);
+    activarEspera();
 }
 
 function mostrarResultados(){
@@ -158,19 +184,22 @@ function mostrarPagina(numeroPagina){
 function obtenerPagina(url){
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                let json = JSON.parse(response);
-                modelProyectos = json;
-                console.log(json);
-                mostrarResultados();
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    let json = JSON.parse(response);
+                    modelProyectos = json;
+                    console.log(json);
+                    mostrarResultados();
+                }
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
+    activarEspera();
 }
 
 function resaltarNumeroPagina(idPagina,activar){
@@ -185,6 +214,11 @@ function resaltarNumeroPagina(idPagina,activar){
 function limpiarPaginador(){
     let paginador = $('.pagination')[0];
     paginador.innerHTML = "";
+}
+
+function limpiarTabla(){
+    let paginador = $('#tBody');
+    paginador.html("");
 }
 
 function mensaje(titulo,contenido){
@@ -202,21 +236,23 @@ function obtenerDetalles(idProyecto,idTabla){
     console.log(url);
     let xhttp = new XMLHttpRequest();
     xhttp.onreadystatechange = function(data) {
-        if(data.target.response != undefined){
-            let response = data.target.response;
-            console.log(response);
-            if(response != ""){
-                detallesProyecto = JSON.parse(response);
-                console.log(detallesProyecto);
-				let idTr = "tr"+idProyecto;
-				let tdEstudianteId = "est"+idProyecto;
-                let estudiantes = detallesProyecto.estudiantes;
-                let nombreEstudiantes = "";
-				for(estudiante in estudiantes){
-					if (estudiante <=2)
-						nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
-				}
-                escribirColumna(idTabla,idTr,tdEstudianteId,nombreEstudiantes);
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                let response = data.target.response;
+                console.log(response);
+                if(response != ""){
+                    detallesProyecto = JSON.parse(response);
+                    console.log(detallesProyecto);
+                    let idTr = "tr"+idProyecto;
+                    let tdEstudianteId = "est"+idProyecto;
+                    let estudiantes = detallesProyecto.estudiantes;
+                    let nombreEstudiantes = "";
+                    for(estudiante in estudiantes){
+                        if (estudiante <=2)
+                            nombreEstudiantes += estudiantes[estudiante].nombre + " " + estudiantes[estudiante].apellido_paterno + " " + estudiantes[estudiante].apellido_materno + ',';
+                    }
+                    escribirColumna(idTabla,idTr,tdEstudianteId,nombreEstudiantes);
+                }
             }
         }
     };
@@ -225,6 +261,32 @@ function obtenerDetalles(idProyecto,idTabla){
 }
 
 function escribirColumna(idTabla,idTr,idTd,valor){
-	$('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
+    $('#'+idTabla).find('#'+idTr).find('#'+idTd).html(valor);
 }
 
+function validarBusqueda(){
+    let res = true;
+    let entradaTexto = $('#idProy');
+    let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
+    let busqueda = entradaTexto.val();
+    let mensajeBusqueda = $('#mensaje-proyecto');
+    if(busqueda == ""){
+        res = res && false;
+        mensajeBusqueda.html("Ingrese el nombre del proyecto");
+        mensajeBusqueda.attr('class','text-error');
+        entradaTexto.attr("class","validate invalid");
+    }else{
+
+        if(!validarCamposTexto.test(busqueda)){
+            res = res && false;
+            mensajeBusqueda.html("Ingrese un nombre de proyecto v&aacute;lido");
+            mensajeBusqueda.attr('class','text-error');
+            entradaTexto.attr("class","validate invalid");
+
+        }else{ 
+            mensajeBusqueda.attr('class','text-ok');
+            entradaTexto.attr("class","validate valid");
+        }
+    }
+    return res;
+}
