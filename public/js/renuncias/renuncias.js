@@ -304,7 +304,7 @@ function validarAutoComplete(){
         res = res && true;
         iconoProfesional.className = "material-icons check";
         iconoProfesional.innerHTML = "check";
-        iconoProfesional.style.display = "block";
+        iconoProfesional.style.display = "none";
         profesionalAutocomplete.className = "validate valid";
         mensajeProfesional.className = "text-ok";
     }else{
