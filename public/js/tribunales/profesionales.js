@@ -1,5 +1,7 @@
+var profesionalAutocomplete;
 var modelProfesional = [];
 var modelProfesionales = [];
+var modelProfesionalesSearch;
 var tribunalMax=0;
 var idTribunales=[];
 var idProyectoFinal;
@@ -8,30 +10,12 @@ var paginaActual;
 var mensajeMostrado=false;
 
 $(document).ready(function(){
-    let botonBuscar = $('#botonBuscar');
-    let entradaTexto = $('#idProf');
+    profesionalAutocomplete = $('#autocomplete-profesional');
     let asignaBotones = $('.asigna.btn');
     let path = location.pathname
     let division = path.split('/');
     let proyId = division[2];
     idProyectoFinal = proyId;
-    botonBuscar.click(function(){
-        //buscar(entradaTexto.val());
-        if(validarBusqueda())
-            verificarProfesionalRenunciante(entradaTexto.val());
-    });
-
-    entradaTexto.keypress(function(e) {
-        if (e.which == 13) {
-            if(validarBusqueda())
-                botonBuscar.click();
-        }
-    });
-
-    entradaTexto[0].onchange = function(){
-        mensajeMostrado = false;
-    };
-
     for(let i=0;i<asignaBotones.length;i++){
         let boton = asignaBotones[i];
         let $boton = $(boton);
@@ -148,7 +132,7 @@ function registrarTribunal(profId,proyId,profNombre){
         if (!idTribunales.includes(profId)) {
             idTribunales.push(profId);
             console.log(idTribunales);
-            aderirTrubunal(profNombre,profId);
+            aderirTribunal(profNombre,profId);
             tribunalMax = tribunalMax+1;
         }
         else {
@@ -192,7 +176,7 @@ function mensaje(titulo,contenido){
     modal_mensaje.innerHTML = contenido;
 }
 
-function aderirTrubunal(profNombre,profId){
+function aderirTribunal(profNombre,profId){
     console.log("aderir profesional");
     let profTag = document.createElement("p");
     let profClass = document.createAttribute("class");
@@ -224,6 +208,93 @@ function aderirTrubunal(profNombre,profId){
         console.log("eliminar prof id " + profId);
         eliminarProf(profId,iconoId);
     });
+}
+
+function queryProfesional(){
+    termino = profesionalAutocomplete.val();
+    if(termino != "")
+        autoCompletarProf(termino);
+}
+
+function autoCompletarProf(termino){
+    let url = "http://localhost:8000/";
+    let xhttp = new XMLHttpRequest();
+    url += "profesionales/search/";
+    url += termino;
+    console.log(url);
+    xhttp.onreadystatechange = function(data) {
+        if(xhttp.readyState == 4 && xhttp.status == 200){
+            if(data.target.response != undefined){
+                response = JSON.parse(data.target.response);
+                dataArray = response.data;
+                console.log(dataArray);
+                procesarProfesionales(dataArray);
+                llenarAutoComplete();
+            }
+        }
+    };
+    xhttp.open("GET",url,true);
+    xhttp.send();
+}
+
+function llenarAutoComplete(){
+    profesionalAutocomplete.autocomplete({
+        data: modelProfesionalesSearch,
+    });
+}
+
+function procesarProfesionales(profesionales){
+    modelProfesionalesSearch = {};
+    profesionales.forEach(function(profesional){
+        nombre = profesional.nombre + " " + profesional.apellido_paterno + " " + profesional.apellido_materno;
+        id = profesional.id;
+        modelProfesionalesSearch[nombre] = id;
+    });
+}
+
+function setProfesional(){
+    if(validarAutoComplete()){
+        console.log("valido");
+        verificarProfesionalRenunciante(profesionalAutocomplete.val());
+        mensajeMostrado = false;
+    }else{
+        console.log("invalido");
+    }
+}
+
+function validarAutoComplete(){
+    let res = true;
+    let iconoProfesional = $('#verificar-profesional')[0];
+    let mensajeProfesional = $('#mensaje-profesional')[0];
+    valorBusqueda = profesionalAutocomplete.val();
+    console.log(valorBusqueda);
+    if(verificarSeleccionValida(valorBusqueda)){
+        console.log("nombre validado");
+        res = res && true;
+        iconoProfesional.className = "material-icons check";
+        iconoProfesional.innerHTML = "check";
+        iconoProfesional.style.display = "none";
+        profesionalAutocomplete.className = "validate valid";
+        mensajeProfesional.className = "text-ok";
+    }else{
+        res = res && false;
+        iconoProfesional.className = "material-icons cancel";
+        iconoProfesional.innerHTML = "cancel";
+        iconoProfesional.style.display = "block";
+        profesionalAutocomplete.className = "validate invalid";
+        mensajeProfesional.className = "text-error"; 
+    }
+    return res;
+}
+
+function verificarSeleccionValida(clave){
+    let res = false;
+    if(modelProfesionalesSearch != undefined){
+        let profesional = modelProfesionalesSearch[clave];
+        if(profesional != undefined)
+            res = true;
+    }
+    return res;
 }
 
 function eliminarProf(id,iconoId){
@@ -488,31 +559,4 @@ function obtenerDetallesProfesional(idProfesional,idTabla){
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-}
-
-function validarBusqueda(){
-    let res = true;
-    let entradaTexto = $('#idProf');
-    let validarCamposTexto = new RegExp('[a-zA-ZñíÁÍÚs]+');
-    let busqueda = entradaTexto.val();
-    let mensajeBusqueda = $('#mensaje-profesional');
-    if(busqueda == ""){
-        res = res && false;
-        mensajeBusqueda.html("Ingrese el nombre del profesional");
-        mensajeBusqueda.attr('class','text-error');
-        entradaTexto.attr("class","validate invalid");
-    }else{
-
-        if(!validarCamposTexto.test(busqueda)){
-            res = res && false;
-            mensajeBusqueda.html("Ingrese un nombre de profesional v&aacute;lido");
-            mensajeBusqueda.attr('class','text-error');
-            entradaTexto.attr("class","validate invalid");
-
-        }else{ 
-            mensajeBusqueda.attr('class','text-ok');
-            entradaTexto.attr("class","validate valid");
-        }
-    }
-    return res;
 }

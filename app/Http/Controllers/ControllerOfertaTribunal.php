@@ -155,8 +155,9 @@ class ControllerOfertaTribunal extends Controller
       return $profesional;
     }
 
-    public function verificarRenunciante($indiceProf,$idProy){
+    public function verificarRenunciante($nombreProf,$idProy){
         $response = Array();
+        $indiceProf = $this->normaliza($nombreProf);
         $idProfesional = Profesional::where('indice',$indiceProf)->get(['id'])->toArray();
         $renuncia = AsignaTribunal::whereIn('profesional_id',$idProfesional)->where('proyecto_id',$idProy)->get(['renuncia'])->toArray();
         //dd($renuncia[0]["renuncia"]);
@@ -170,7 +171,21 @@ class ControllerOfertaTribunal extends Controller
         }
         return Response::json($response,200);
     }
-
+    
+    public function renunciaTribunal($tituloProyecto){
+      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
+      $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
+      $idProfesionalRenuncia = AsignaTribunal::where('proyecto_id',$idproyecto)->where('renuncia',true)->get(['profesional_id'])->toArray();
+      if($idExceptionTutor != []){
+        $profesional = Profesional::where('id','<>',$idExceptionTutor)
+                                  ->where('id','<>',$idProfesionalRenuncia)->get()->toArray();
+      }
+      else{
+          $profesional = Profesional::where('id','<>',$idProfesionalRenuncia)->get()->toArray();
+      }
+      return $profesional;
+    }
 
     public function exceptuarRenunciaTribunalTutor($tituloProyecto){
       $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
@@ -178,16 +193,30 @@ class ControllerOfertaTribunal extends Controller
       $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
       $idProfesionalRenuncia = AsignaTribunal::where('proyecto_id',$idproyecto)->where('renuncia',true)->get(['profesional_id'])->toArray();
       $profesional = Profesional::select('*');
-      if($idExceptionTutor != [] && count($idExceptionTutor)==1){
-          $profesional = Profesional::where('id','<>',$idExceptionTutor);
+      if($idExceptionTutor != []){
+          //$profesional = Profesional::where('id','<>',$idExceptionTutor);
+          $profesional = Profesional::where(function($consulta) use ($idExceptionTutor) {
+              foreach($idExceptionTutor as $idTutor){
+                  $consulta->where('id','<>',$idTutor);
+              }
+          
+          });
       }
-      if($idProfesionalRenuncia !=[] && count($idProfesionalRenuncia)==1){
-        if($idExceptionTutor != [] && count($idExceptionTutor)==1){
-            $profesional->where('id','<>',$idProfesionalRenuncia);
+      if($idProfesionalRenuncia !=[]){
+        if($idExceptionTutor != []){
+            //$profesional->where('id','<>',$idProfesionalRenuncia);
+            $profesional = $profesional->where(function($consulta) use ($idProfesionalRenuncia) {
+                  foreach($idProfesionalRenuncia as $idRenuncia){
+                      $consulta->where('id','<>',$idRenuncia);
+                  }
+            });
         }else{
-            if($idExceptionTutor != [] && count($idExceptionTutor)==1){
-                $profesional = Profesional::where('id','<>',$idProfesionalRenuncia);
-            }
+            //$profesional = Profesional::where('id','<>',$idProfesionalRenuncia);
+            $profesional = Profesional::where(function($consulta) use ($idProfesionalRenuncia) {
+                  foreach($idProfesionalRenuncia as $idRenuncia){
+                      $consulta->where('id','<>',$idRenuncia);
+                  }
+            });
         }
       }
       return $profesional;
@@ -209,5 +238,15 @@ class ControllerOfertaTribunal extends Controller
       $respuesta = array("areas"=>$areasTribunal,"numeroProyectos"=>$tribunal);
       return Response::json($respuesta,200);
 
+    }
+
+    public function normaliza($cadena)
+    {
+        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
+        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
+        $cadena = utf8_decode($cadena);
+        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
+        $cadena = strtolower($cadena);
+        return utf8_encode($cadena);
     }
 }

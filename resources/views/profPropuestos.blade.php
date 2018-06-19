@@ -1,6 +1,7 @@
 @extends('app1')
 @section('head')
 <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+<link href="{{ asset('css/autocompletado.css') }}" rel="stylesheet">
 @stop
 @section('content')
 <div id="modal" class="modal">
@@ -29,16 +30,19 @@
       {{csrf_field()}}<br><br>
       <h2>Profesionales propuestos</h2>
       <div class="row">
-        <div class="input-field col l9 s10 m10">
+        <div class="input-field col s11">
           <i class="material-icons prefix">search</i>
-          <input type="text" name="profesional" id="idProf" class="autocomplete" autocomplete="off">
+          <input type="text" name="profesional" id="autocomplete-profesional" onKeyUp="queryProfesional()" onchange="setProfesional()" class="autocomplete" autocomplete="off">
           <label for="autocomplete-profesional">Buscar profesional</label>
-          <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
+          <!--<i class="material-icons">add</i>-->
           <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
+          <input id="id_profesional" type="number" name="profesional_id" style="display: none;"/>
         </div>
-        <div class="col s2 m2">
-          <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
+
+        <div class="col s1">
+          <i class="material-icons cancel" id="verificar-profesional">cancel</i>
         </div>
+
       </div>
 
       <div class="card horizontal grey lighten-5">
