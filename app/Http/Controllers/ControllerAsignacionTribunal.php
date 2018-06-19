@@ -18,7 +18,9 @@ use App\PerfilProyecto;
 use App\ProyectoTutor;
 use App\ProyectoEstudiante;
 use App\ExceptuarTutor;
+use App\Responsable;
 use DB;
+use Mail;
 use Log;
 
 class ControllerAsignacionTribunal extends Controller
@@ -27,6 +29,7 @@ class ControllerAsignacionTribunal extends Controller
         $mensaje = Array();
 		$proyectoId = $proyecto->proyecto_id;
         $listaProfId =array_map('intval', explode(',', $proyecto->tribunal_final));
+        $responsable = Responsable::all()->last();
         foreach ($listaProfId as $profId) {
           Log::info("registrando asignacion " .$proyectoId . " " . $profId);
           $existe = $this->existeAsignacion($proyectoId,$profId,$mensaje);
@@ -38,7 +41,8 @@ class ControllerAsignacionTribunal extends Controller
                 $asignaTribual->profesional_id = $profId;
                 $asignaTribual->renuncia = false;
                 $asignaTribual->save();
-                $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada",'codMensaje'=>1);
+                $this->enviarCorreo($proyecto);
+                $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada se envio un correo electronico notificando la asignacion",'codMensaje'=>1);
             }
             else
             {
@@ -53,6 +57,26 @@ class ControllerAsignacionTribunal extends Controller
         }
         return Response::json($mensaje);
     }
+
+    function enviarCorreo($proyecto){
+		$proyectoId = $proyecto->proyecto_id;
+        $listaProfId =array_map('intval', explode(',', $proyecto->tribunal_final));
+        $responsable = Responsable::all()->last();
+        $idEstudiante = ProyectoEstudiante::where('proyecto_id',$proyectoId)->get(['estudiante_id'])->toArray();
+        $estudiante = Estudiante::where('id',$idEstudiante)->first();
+        $profesionales = Profesional::whereIn('id',$listaProfId)->get()->toArray();
+        $perfil = PerfilProyecto::where('id',$proyectoId)->first();
+        $nombreEstudiante = $estudiante->nombre . " " . $estudiante->apellido_paterno . " " . $estudiante->apellido_materno;
+        $nombreResponsable = $responsable->nombre_completo;
+        $nombreProyecto = $perfil->titulo;
+        Mail::send('emails.notificacionResponsable', ['nombreEstudiante' => $nombreEstudiante,'profesionales'=>$profesionales,'nombreProyecto'=>$nombreProyecto,'nombreResponsable'=>$nombreResponsable], function ($m) use ($responsable) {
+            $m->from('soporte@capsulesrl.org', 'Sistema Asignador de Tribunales');
+
+            $m->to($responsable->correo, $responsable->nombre_completo)->subject('Asignacion de tribunal estudiante');
+        });
+    }
+
+
     private function existeAsignacion($proyecto_id,$profId,&$mensaje){
         $proyecto = AsignaTribunal::where('proyecto_id',$proyecto_id)->where('profesional_id',$profId)->where('renuncia',false)->first();
         return $proyecto;

@@ -22,6 +22,14 @@ Route::get('/', function () {
     }
 });
 
+Route::get('/home', function () {
+    if(Auth::guest()){
+        return Redirect::to('login');
+    } else {
+        return Redirect::to('inicio');
+    }
+});
+
 Route::get('inicio', function () {
     if(Auth::guest()){
         return Redirect::to('login');
@@ -35,7 +43,7 @@ Route::get('inicio', function () {
 
 Route::get('login',function () {
     return view('login');
-});
+})->middleware('guest');
 
 Route::get('asigTribunal', function () {
     $respuesta;
@@ -297,3 +305,4 @@ Route::get('/profesionales/renuncia/{idProf}/{idProy}','ControllerRenunciaTribun
 Route::get('/renuncia/detalles/{idProy}/{idProf}','ControllerRenunciaTribunal@proyectoDetalles')->middleware('auth');
 Route::post('profesionales/renuncia/registrar','ControllerRenunciaTribunal@registroRenuncia');
 Route::get('tribunales/detalles/{param}','ControllerOfertaTribunal@obtenerDetallesProf');
+Route::post('responsable/registrar','ControllerResponsable@registrarResponsable');

@@ -4,13 +4,13 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
-   <!--<div id="modal" class="modal">
+   <div id="modal" class="modal">
       <div class="modal-content">
         <h4 id="titulo">Titulo</h4>
         <p id="mensaje">Mensaje</p>
       </div>
       <div class="modal-footer">
-        <a href="/areas/registrar" class="modal-action modal-close waves-effect btn">Aceptar</a>
+        <a href="" class="modal-action modal-close waves-effect btn">Aceptar</a>
       </div>
     </div>
 
@@ -21,7 +21,7 @@
       <div>
         <strong>Cargando...</strong> 
       </div>
-  </div>-->
+  </div>
   
   <div class="row"> 
     <div class="col l3"></div>
@@ -31,12 +31,12 @@
           <div class="container"><br>
             
             <div class="row">
-              <form class="col l12 m12 s12" name="form-resp" id="form-resp" method="post" autocomplete="on" action="{{ url('usuarios/registrarResp')}}">
+              <form class="col l12 m12 s12" name="form-resp" id="form-resp" method="post" autocomplete="on" action="{{ url('responsable/registrar')}}">
                 {{csrf_field()}}
                 <h2>Registrar responsable de notificaci&oacute;n de asignaciones</h2>
                 <div class="row">
                   <div class="input-field col l11 m11 s11">
-                    <input id="usrName" name="name" method="post" type="text" class="validate" minlength="6" required>
+                    <input id="usrName" name="nombreCompleto" method="post" type="text" class="validate" minlength="6">
                     <label for="usrName">Nombre de responsable *</label>
                     <p class="mensaje" id="mensaje-nombre">Este campo es obligatorio</p>
                   </div>
@@ -47,7 +47,7 @@
                 
                 <div class="row">
                   <div class="input-field col l11 m11 s11">
-                    <input id="email"  method="post" type="email" name="email" class="validate" data-length="50" maxlength="50" autocomplete="on" required>
+                    <input id="email"  method="post" type="email" name="correo" class="validate" data-length="50" maxlength="50" autocomplete="on">
                     <label for="email" data-error="wrong">Correo electr&oacute;nico *</label>
                     <p class="mensaje" id="mensaje-correo">Este campo es obligatorio</p>
                   </div>
