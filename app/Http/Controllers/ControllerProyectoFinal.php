@@ -223,7 +223,8 @@ class ControllerProyectoFinal extends Controller
       $nombreNormalizado = $this->normaliza($proyecto->titulo);
       $proyecto->indice = $nombreNormalizado;
       $proyecto->descripcion = $lista->descripcion;
-      $proyecto->terminado = $lista->estado;
+      $proyecto->estado = $lista->estado;
+      $proyecto->terminado = false;
       $proyecto->codigo_gestion_ini_proyecto = $lista->cod_ges_per_ini;
       $proyecto->codigo_gestion_fin_proyecto = $lista->cod_ges_per_fin;
       $proyecto->cod_ges_fec = $lista->cod_ges_fec;// codigo de la fecha
