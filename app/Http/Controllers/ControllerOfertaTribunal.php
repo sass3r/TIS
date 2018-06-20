@@ -75,14 +75,16 @@ class ControllerOfertaTribunal extends Controller
                 ->select('profesional_id')
                 ->whereIn('area_id',$tres->select('id'));
       //obtenemos los profecionales
-    //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
-      $oferta = $this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
-                ->select('*')
-                ->whereIn('id',$cuatro)->limit(10)->get();
+      //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
+      if($nombreProy != null){
+          $oferta = $this->exceptuarRenunciaTribunalTutor($idProy)
+                    ->select('*')
+                    ->whereIn('id',$cuatro)->limit(10)->get();
 
-      $oferta2 =$this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
-                ->select('*')
-                ->orderBy('apellido_paterno')->paginate(10);
+          $oferta2 =$this->exceptuarRenunciaTribunalTutor($idProy)
+                    ->select('*')
+                    ->orderBy('apellido_paterno')->paginate(10);
+      }
         try {
         $arrayProy[] = $idProy;
         $tribunal =\DB::table('asigna_tribunales')
@@ -96,7 +98,7 @@ class ControllerOfertaTribunal extends Controller
       } catch (\Exception $e) {
 
       }
-      return view('profPropuestos', compact('oferta','oferta2','nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas'));
+      return view('profPropuestos', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas'));
 
     }
 
@@ -125,11 +127,11 @@ class ControllerOfertaTribunal extends Controller
                 ->whereIn('area_id',$tres->select('id'));
       //obtenemos los profecionales
     //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
-      $oferta = $this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
+      $oferta = $this->exceptuarRenunciaTribunalTutor($idProy)
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
 
-      $oferta2 =$this->exceptuarRenunciaTribunalTutor($nombreProy->titulo)
+      $oferta2 =$this->exceptuarRenunciaTribunalTutor($idProy)
                 ->select('*')
                 ->orderBy('apellido_paterno')->get();
       $ofertaFinal = $oferta->merge($oferta2);
@@ -187,9 +189,9 @@ class ControllerOfertaTribunal extends Controller
       return $profesional;
     }
 
-    public function exceptuarRenunciaTribunalTutor($tituloProyecto){
-      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
-      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
+    public function exceptuarRenunciaTribunalTutor($idproyecto){
+      //$idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
+      $idTutor = ProyectoTutor::where('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
       $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
       $idProfesionalRenuncia = AsignaTribunal::where('proyecto_id',$idproyecto)->where('renuncia',true)->get(['profesional_id'])->toArray();
       $profesional = Profesional::select('*');

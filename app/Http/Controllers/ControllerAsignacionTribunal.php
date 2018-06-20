@@ -27,39 +27,47 @@ class ControllerAsignacionTribunal extends Controller
 {
     public function crear(Request $proyecto){
         $mensaje = Array();
-		$proyectoId = $proyecto->proyecto_id;
+        $proyectoId = $proyecto->proyecto_id;
         $listaProfId =array_map('intval', explode(',', $proyecto->tribunal_final));
         $responsable = Responsable::all()->last();
-        foreach ($listaProfId as $profId) {
-          Log::info("registrando asignacion " .$proyectoId . " " . $profId);
-          $existe = $this->existeAsignacion($proyectoId,$profId,$mensaje);
-          if($existe == null){
-            if($this->verificarNumeroTribunales($proyectoId)){
-                Log::info("registrando asignacion " .$proyectoId . " " . $profId);
-                $asignaTribual = new AsignaTribunal;
-                $asignaTribual->proyecto_id = $proyecto->proyecto_id;
-                $asignaTribual->profesional_id = $profId;
-                $asignaTribual->renuncia = false;
-                $asignaTribual->save();
-                $this->enviarCorreo($proyecto);
-                $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada se envio un correo electronico notificando la asignacion",'codMensaje'=>1);
+        $nombreProyecto = PerfilProyecto::where('id',$proyectoId)->get(['titulo'])->first();
+        $listaProyectos = PerfilProyecto::where('titulo',$nombreProyecto->titulo)->get()->toArray();
+        foreach ($listaProyectos as $proy){
+            $proyectoId = $proy["id"];
+            foreach ($listaProfId as $profId) {
+              Log::info("registrando asignacion " .$proyectoId . " " . $profId);
+              $existe = $this->existeAsignacion($proyectoId,$profId,$mensaje);
+              if($existe == null){
+                  if($this->verificarNumeroTribunales($proyectoId)){
+                    $this->registrarAsignacion($proyectoId,$profId);
+                    $mensaje = array('titulo'=>'Correcto','mensaje'=>"Asignacion de tribunal registrada se envio un correo electronico notificando la asignacion",'codMensaje'=>1);
+                  }
+                  else
+                  {
+                    $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados");
+                  }
+              }
+              else
+              {
+                $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya está registrado");
+              }
             }
-            else
-            {
-              $mensaje = array('titulo'=>'Error','mensaje'=>"El proyecto ya cuenta con 4 tribunales asignados");
-            }
-          }
-          else
-          {
-            $mensaje = array('titulo'=>'Error','mensaje'=>"El tribunal ya está registrado");
-          }
-
+            $this->enviarCorreo($proyectoId,$proyecto);
         }
         return Response::json($mensaje);
     }
 
-    function enviarCorreo($proyecto){
-		$proyectoId = $proyecto->proyecto_id;
+    function registrarAsignacion($proyectoId,$profId){ 
+        Log::info("registrando asignacion " .$proyectoId . " " . $profId);
+        $asignaTribunal = new AsignaTribunal;
+        $asignaTribunal->proyecto_id = $proyectoId;
+        $asignaTribunal->profesional_id = $profId;
+        $asignaTribunal->renuncia = false;
+        $asignaTribunal->save();
+    }
+
+    function enviarCorreo($proyectoId,$proyecto){
+		//$proyectoId = $proyecto->proyecto_id;
         $listaProfId =array_map('intval', explode(',', $proyecto->tribunal_final));
         $responsable = Responsable::all()->last();
         $idEstudiante = ProyectoEstudiante::where('proyecto_id',$proyectoId)->get(['estudiante_id'])->toArray();

@@ -74,38 +74,12 @@
               <tbody id="tBody">
               </tbody>
               <tbody id="tablaOferta">
-                <!--@foreach ($oferta as $profecional)
-                  <tr>
-                  <td>{{$profecional->id}}</td>
-                  <td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
-                  <td>
-                  <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}} profNombre={{$profecional->apellido_paterno."_".$profecional->apellido_materno."_".$profecional->nombre}}>Asignar</button>
-                  </td>
-                  </tr>
-                  @endforeach-->
-
               </tbody>
-              <!--tbody>
-                <td>
-                <h2>Orden Alfabetico</h2>
-                </td>
-                @foreach ($oferta2 as $profecional)
-                <tr>
-                <td>{{$profecional->id}}</td>
-                <td>{{ $profecional->nombre . " " . $profecional->apellido_paterno . " " . $profecional->apellido_materno}}</td>
-                <td>
-                <button class="asigna btn" profId={{$profecional->id}} proyId={{$idProy}} profNombre={{$profecional->apellido_paterno."_".$profecional->apellido_materno."_".$profecional->nombre}}>Asignar</button>
-                </td>
-                </tr>
-                @endforeach
 
-                </tbody-->
-            </table>
-
-            <form name="formAsignacion"style="display: none;">
+            <form name="formAsignacion">
               {{csrf_field()}}
-              <input id="tribunalform" name="tribunal_final" type="text">
-              <input id="proyecto" name="proyecto_id" type="number">
+              <input id="tribunalform" style="display: none;" name="tribunal_final" type="text">
+              <input id="proyecto" style="display: none;" name="proyecto_id" type="number">
             </form>
             <table>
               <tr id="plantillaCarga">
@@ -127,14 +101,6 @@
               <center>
                 <div class="col l12 m12 s12">
                   <ul class="pagination">
-                    <!--li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li-->
-                    <!--{!! $oferta2->render() !!}-->
-                    <!--li class="active"><a href="#!">1</a></li>
-                      <li class="waves-effect"><a href="#!">2</a></li>
-                      <li class="waves-effect"><a href="#!">3</a></li-->
-                      <!--<li class="waves-effect"><a href="#!">4</a></li>
-                        <li class="waves-effect"><a href="#!">5</a></li>-->
-                        <!--li class="waves-effect"><a href="#!"><i class="material-icons">chevron_right</i></a></li-->
                   </ul>
                 </div>
               </center>

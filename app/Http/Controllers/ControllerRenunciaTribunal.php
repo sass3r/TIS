@@ -184,7 +184,29 @@ class ControllerRenunciaTribunal extends Controller
         $profesionalId = $request->profesional_id; 
         $proyectoId = $request->proyecto_id;
         $forRenuncia = $request->motivo_texto;
-        Log::info("Registrando renuncia ". $forRenuncia . $profesionalId . $proyectoId);
+        $mensaje = Array();
+        $nombreProyecto = PerfilProyecto::where('id',$proyectoId)->get(['titulo'])->first();
+        $listaProyectos = PerfilProyecto::where('titulo',$nombreProyecto->titulo)->get()->toArray();
+        foreach ($listaProyectos as $proy){
+            $proyectoId = $proy["id"];
+            if(!$this->existeRenuncia($profesionalId,$proyectoId)){
+                Log::info("Registrando renuncia ". $forRenuncia . $profesionalId . $proyectoId);
+                $this->registrarRenunciaProfesional($profesionalId,$proyectoId,$forRenuncia);
+                $mensaje = array('titulo'=>'Correcto','mensaje'=>'La renuncia fue registrada');
+            }else{
+                $mensaje = array('titulo'=>'Error','mensaje'=>'La renuncia ya fue registrada anteriormente');
+            }
+        }
+        return Response::json($mensaje,200);
+    }
+
+    public function existeRenuncia($profesionalId,$proyectoId)
+    {
+        $renuncia = AsignaTribunal::where('profesional_id',$profesionalId)->where('proyecto_id',$proyectoId)->where('renuncia',true)->get()->last();
+        return ($renuncia != null); 
+    }
+
+    public function registrarRenunciaProfesional($profesionalId,$proyectoId,$forRenuncia){
         $asingacionRenuncia = AsignaTribunal::where('profesional_id',$profesionalId)
             ->where('proyecto_id',$proyectoId)
             ->get()->last();
@@ -197,8 +219,7 @@ class ControllerRenunciaTribunal extends Controller
         $renuncia->fecha_renuncia = date("D M d, Y G:i");
         $renuncia->asigna_tribunales_id = $asingacionRenuncia->id;
         $renuncia->save();
-        $mensaje = array('titulo'=>'Correcto','mensaje'=>'La renuncia fue registrada');
-        return Response::json($mensaje,200);
+    
     }
 
     public function proyectoDetalles($idProyecto,$idProfesional){

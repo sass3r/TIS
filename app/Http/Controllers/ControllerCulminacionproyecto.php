@@ -116,16 +116,13 @@ class ControllerCulminacionproyecto extends Controller
     if($terminado != null){
       if($terminado->terminado == false)
       {
+        $nombreProyecto = $terminado->titulo;
+        $listaProyectos = PerfilProyecto::where('titulo',$nombreProyecto)->get()->toArray();
+        foreach ($listaProyectos as $proy){
+            $proyectoId = $proy["id"];
+            $this->terminarProyecto($proyectoId,$peticion);
+        }
         $mensaje = array('titulo'=>'Correcto','mensaje'=>'Se registro la culminacion del proyecto');
-        $terminado->terminado = true;
-        $terminado->save();
-        $fecha = $peticion->fechaDefensa;
-        $fechaRegistro = date("D M d, Y G:i");
-        $proyTerminado = new ProyectoTerminado;
-        $proyTerminado->fecha_defenza = $fecha;
-        $proyTerminado->fecha_culminacion = $fechaRegistro;
-        $proyTerminado->proyecto_id = $proyectoId;
-        $proyTerminado->save();
       }
       else{
         $mensaje = array('titulo'=>'Error','mensaje'=>'Ya se registro la cuminacion del proyecto');
@@ -136,6 +133,21 @@ class ControllerCulminacionproyecto extends Controller
     }
     return Response::json($mensaje,200);
   }
+
+  public function terminarProyecto($proyectoId,$peticion)
+  {
+        $terminado = PerfilProyecto::find($proyectoId);
+        $terminado->terminado = true;
+        $terminado->save();
+        $fecha = $peticion->fechaDefensa;
+        $fechaRegistro = date("D M d, Y G:i");
+        $proyTerminado = new ProyectoTerminado;
+        $proyTerminado->fecha_defenza = $fecha;
+        $proyTerminado->fecha_culminacion = $fechaRegistro;
+        $proyTerminado->proyecto_id = $proyectoId;
+        $proyTerminado->save(); 
+  }
+
   //por si ne necesita saber que proyectos ya fueron registrados como terminados
   /*public function terminoProyecto(Request $peticion){
       $fecha = $peticion->fechaDefensa;
