@@ -28,6 +28,17 @@
       <div class="col s2 m2">
         <a class="waves-effect col5 btn" id="botonBuscar">Buscar</a>
       </div>
+      <div class="col s4 m4">
+                        <p>Criterios de busqueda:</p>
+						<p>
+						  <input type="radio" class="filled-in" id="buscarProy"/>
+						  <label for="buscarProy">Buscar por proyecto</label
+						</p>
+						<p>
+						  <input type="radio" class="filled-in" id="buscarEst"/>
+						  <label for="buscarEst">Buscar por estudiante</label>
+						</p>
+      </div>
 
       <div class="col s12 m12">
         <div class="card horizontal grey lighten-5">

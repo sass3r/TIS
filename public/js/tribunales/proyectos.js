@@ -2,15 +2,24 @@ var modelProyectos = [];
 var detallesProyecto = [];
 var checkboxActual = undefined;
 var busquedaUrl = undefined;
+var criterioUrl;
 var paginaActual = 1;
 var mensajeMostrado=false;
+var opcionSeleccionada = undefined;
+var opcionProy;
+var opcionEst;
 
 $(document).ready(function(){
     let botonBuscar = $('#botonBuscar');
     let entradaTexto = $('#idProy');
+    opcionProy = $('#buscarProy');
+    opcionEst = $('#buscarEst');
     botonBuscar.click(function(){
         if(validarBusqueda())
-            verificarProyectoTerminado(entradaTexto.val());
+            if(opcionSeleccionada == opcionProy)
+                verificarProyectoTerminado(entradaTexto.val());
+            else
+                buscar(entradaTexto.val()); 
     });
 
     entradaTexto.keypress(function(e) {
@@ -23,7 +32,27 @@ $(document).ready(function(){
     entradaTexto[0].onchange = function(){
         mensajeMostrado = false;
     };
+
+    opcionProy.change(function(){
+        activarOpcion(opcionProy);
+    });
+
+    opcionEst.change(function(){
+        activarOpcion(opcionEst);
+    });
+    activarOpcion(opcionProy)
 });
+
+function activarOpcion(elemento){
+    if(opcionSeleccionada != undefined)
+        opcionSeleccionada[0].checked = false;
+    elemento[0].checked = true;
+    opcionSeleccionada = elemento;
+    if (opcionSeleccionada == opcionProy)
+        criterioUrl = "http://localhost:8000/proyectos/buscar/"
+    if (opcionSeleccionada == opcionEst)
+        criterioUrl = "http://localhost:8000/proyectos/estudiantes/"
+}
 
 function verificarProyectoTerminado(cadena){
     let url = "http://localhost:8000/verificar/culminado/" + cadena;
@@ -69,7 +98,7 @@ function activarEspera(){
 }
 
 function buscar(cadena){
-    let url = "http://localhost:8000/proyectos/buscar/" + cadena;
+    let url = criterioUrl + cadena;
     busquedaUrl = url;
     let urlPagina = url + '/1';
     let xhttp = new XMLHttpRequest();
