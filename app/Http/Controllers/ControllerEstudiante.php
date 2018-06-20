@@ -83,6 +83,13 @@ class ControllerEstudiante extends Controller
 
     public function insertarEstudiante($excel)
     {
+       $nombre = $excel->nombre;
+       $apellidoPaterno = $excel->ape_pat;
+       $apellidoMaterno = $excel->ape_mat;
+       $nombreNormalizado = $this->normaliza($nombre);
+       $apellidoPatNormalizado = $this->normaliza($apellidoPaterno);
+       $apellidoMatNormalizado = $this->normaliza($apellidoMaterno);
+       $indice = $nombreNormalizado . " " . $apellidoPatNormalizado . " " . $apellidoMatNormalizado;
        $estudiante = new Estudiante;
        $estudiante->nombre = $excel->nombre;
        $estudiante->id = $excel->codigo;
@@ -95,6 +102,7 @@ class ControllerEstudiante extends Controller
        $estudiante->email = $excel->correo;
        $estudiante->fotografia = $excel->dir_foto;
        $estudiante->nombre_cuenta = $excel->cod_cue;
+       $estudiante->indice = $indice;
        $estudiante->save();
 
     }
@@ -107,5 +115,15 @@ class ControllerEstudiante extends Controller
           $existe = true;
         }
         return $existe;
+    }
+
+    public function normaliza($cadena)
+    {
+        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
+        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
+        $cadena = utf8_decode($cadena);
+        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
+        $cadena = strtolower($cadena);
+        return utf8_encode($cadena);
     }
 }

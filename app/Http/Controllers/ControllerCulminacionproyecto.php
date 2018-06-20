@@ -122,7 +122,7 @@ class ControllerCulminacionproyecto extends Controller
             $proyectoId = $proy["id"];
             $this->terminarProyecto($proyectoId,$peticion);
         }
-        $mensaje = array('titulo'=>'Correcto','mensaje'=>'Se registro la culminacion del proyecto');
+        $mensaje = array('titulo'=>'Correcto','mensaje'=>'Se registro la culminacion del proyecto','codMensaje'=>1);
       }
       else{
         $mensaje = array('titulo'=>'Error','mensaje'=>'Ya se registro la cuminacion del proyecto');

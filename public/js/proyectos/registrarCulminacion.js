@@ -97,6 +97,7 @@ function isDate(txtDate){
 function submitForm(){
     var xmlHttpReq = new XMLHttpRequest();
     var formData = new FormData(document.forms.namedItem("formCulminacion"));
+    let aceptarHref = $('#aceptarHref');
     var action = "http://localhost:8000/proyecto/terminado";
     xmlHttpReq.open("POST",action,true);
     xmlHttpReq.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
@@ -111,6 +112,12 @@ function submitForm(){
                 console.log(mensaje);
                 modal_titulo.innerHTML = mensaje.titulo;
                 modal_mensaje.innerHTML = mensaje.mensaje;
+                if(mensaje.codMensaje == 1){
+                    aceptarHref.attr('href','/inicio');
+                    setTimeout(function(){
+                        location.pathname = "/inicio"
+                    },5000);
+                }
             }
         }
     }

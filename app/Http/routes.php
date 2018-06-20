@@ -267,6 +267,7 @@ Route::get('prueba/tribunal/{id}','ControllerRenunciaTribunal@proyectoTribunal')
 Route::get('areas/search/{param}','ControllerArea@buscar');
 Route::get('profesionales/search/{param}','ControllerProfesional@buscar');
 Route::get('proyectos/search/{param}/{param1}','ControllerProyectoFinal@buscar');
+Route::get('proyectos/estudiantes/{param}/{param1}','ControllerProyectoFinal@buscarEstudiante');
 Route::get('proyectos/buscar/{param}/{param1}','ControllerAsignacionTribunal@buscar');
 Route::get('culminacion/buscar/{param}/{param1}','ControllerCulminacionproyecto@buscarProyectos');
 //****************************************************************************************

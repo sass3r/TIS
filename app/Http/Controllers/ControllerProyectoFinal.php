@@ -21,6 +21,8 @@ use Maatwebsite\Excel\Collections\SheetCollection;
 use Maatwebsite\Excel\Collections\RowCollection;
 
 use App\PerfilProyecto;
+use App\AsignaTribunal;
+use App\ProyectoEstudiante;
 use App\Carrera;
 use App\Modalidad;
 use App\Estudiante;
@@ -595,25 +597,40 @@ class ControllerProyectoFinal extends Controller
         return Response::json($proyectosPaginados,200);
     }
 
-    // public function buscarTerinados($terminoBusqueda,$pagina)
-    // {
-    //     $terminoBusqueda = $this->normaliza($terminoBusqueda);
-    //     $primerTermino = $terminoBusqueda.'%';
-    //     $segundoTermino = '%'.$terminoBusqueda.'%';
-    //     $tercerTermino = '%'.$terminoBusqueda;
-    //     $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-    //     $proyectosEncontrados = PerfilProyecto::where('terminado',true)// exceptua proyecto terminado
-    //     ->where(function($consulta) use ($terminosClave) {
-    //         foreach($terminosClave as $terminoClave)
-    //         {
-    //             $consulta->orWhere('indice','like',$terminoClave);
-    //         }
-    //     });
-    //     Paginator::currentPageResolver(function() use ($pagina){
-    //             return $pagina;
-    //
-    //     });
-    //     $proyectosPaginados = $proyectosEncontrados->paginate(15);
-    //     return Response::json($proyectosPaginados,200);
-    // }
+    public function buscarEstudiante($terminoBusqueda,$pagina)
+    {
+         $terminoBusqueda = $this->normaliza($terminoBusqueda);
+         $primerTermino = $terminoBusqueda.'%';
+         $segundoTermino = '%'.$terminoBusqueda.'%';
+         $tercerTermino = '%'.$terminoBusqueda;
+         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
+         $estudiantesEncontrados = Estudiante::where(function($consulta) use ($terminosClave) {
+             foreach($terminosClave as $terminoClave)
+             {
+                 $consulta->orWhere('indice','like',$terminoClave);
+             }
+         });
+         $estudiantesEncontrados = $estudiantesEncontrados->get(['id'])->toArray();
+         $idProyectos = ProyectoEstudiante::whereIn('estudiante_id',$estudiantesEncontrados)->get(['proyecto_id'])->toArray();
+         $proyectosEstudiante = PerfilProyecto::whereIn('id',$idProyectos)->get();
+         //dd($proyectosEstudiante);
+         $proyectosValidos = collect();
+         foreach ($proyectosEstudiante as $proyecto)
+         {
+
+            $idProyecto = $proyecto->id;
+            $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
+            $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();
+            $tribunales = AsignaTribunal::where('proyecto_id',$idProyecto)->where('renuncia',false)->get()->toArray();
+            if($tutores != [] && $estudiantes != [] && count($tribunales)<4)
+            {
+                $proyectosValidos->push($proyecto); 
+            } 
+         }
+         $tamResultados = $proyectosValidos->count();
+         $resPorPagina = 15;
+         $proyectosPaginados = $proyectosValidos->forPage($pagina,$resPorPagina);
+         $resultados = array("numeroResultados"=>$resPorPagina,"totalResultados"=>$tamResultados,"proyectos"=>$proyectosPaginados);
+         return Response::json($resultados,200);
+    }
 }

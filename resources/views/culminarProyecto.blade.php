@@ -11,7 +11,7 @@
     <p id="mensaje">Mensaje</p>
   </div>
   <div class="modal-footer">
-    <a href="#" id="modalAccion" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
+    <a href="#" id="aceptarHref" class="modal-action modal-close waves-effect btn-flat">Aceptar</a>
   </div>
 </div>
 
