@@ -112,6 +112,10 @@ class BouncerSeeder extends Seeder
             'name' => 'acceder-tab-usr',
         ]);
 
+        $accederPendiente = Bouncer::ability()->create([
+            'name' => 'acceder-pendiente',
+        ]);
+
         Bouncer::allow($rolAdmin)->everything();
 
         $rolUsuario = Bouncer::role()->create([
