@@ -160,7 +160,7 @@ class ControllerCulminacionproyecto extends Controller
 
   public function buscar($terminoBusqueda,$pagina)
   {
-      $terminoBusqueda = $this->normaliza($terminoBusqueda);
+      $terminoBusqueda = normaliza($terminoBusqueda);
       $primerTermino = $terminoBusqueda.'%';
       $segundoTermino = '%'.$terminoBusqueda.'%';
       $tercerTermino = '%'.$terminoBusqueda;
@@ -225,7 +225,7 @@ class ControllerCulminacionproyecto extends Controller
 
     public function buscarProyectos($terminoBusqueda,$pagina)
     {
-        $terminoBusqueda = $this->normaliza($terminoBusqueda);
+        $terminoBusqueda = normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;

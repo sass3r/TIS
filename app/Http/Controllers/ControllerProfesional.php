@@ -31,7 +31,7 @@ class ControllerProfesional extends Controller
     public function registrar(Request $requiere){
         $mensaje = Array();
         $nombre = $requiere->nomProf." ".$requiere->apellido_paterno." ".$requiere->apellido_materno;
-        $normalice = $this->normaliza($nombre);
+        $normalice = normaliza($nombre);
         $profesional = Profesional::where('indice',$normalice)->get()->toArray();
         // dd($profesional);
         if($profesional == []){
@@ -59,7 +59,7 @@ public function registracion(Request $request)
     $ci = $request->ci;
     $telefono = $request->phone;
     $index = $nombre . " " . $apellido_paterno . " " . $apellido_materno;
-    $index = $this->normaliza($index);
+    $index = normaliza($index);
     $carga_horaria = 0;
     $nombre_cuenta = $request->nombre_cuenta;
     $direccion = $request->direccion;
@@ -69,9 +69,9 @@ public function registracion(Request $request)
     $estado = true ;
     $profesional->ci = $ci;
     $profesional->titulo_id = $titulo;
-    $profesional->nombre = $this->normaliza($nombre);
-    $profesional->apellido_paterno =$this->normaliza($apellido_paterno);
-    $profesional->apellido_materno = $this->normaliza($apellido_materno);
+    $profesional->nombre = normaliza($nombre);
+    $profesional->apellido_paterno =normaliza($apellido_paterno);
+    $profesional->apellido_materno = normaliza($apellido_materno);
     $index = $profesional->nombre ." ". $profesional->apellido_paterno ." ".$profesional->apellido_materno;
     $profesional->indice = $index;
     $profesional->telefono = $telefono;
@@ -102,7 +102,7 @@ private function gradoAcademico(Request $request){
 /******************************************************************/
 public function buscar($terminoBusqueda)
     {
-        $terminoBusqueda = $this->normaliza($terminoBusqueda);
+        $terminoBusqueda = normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;
@@ -246,9 +246,9 @@ public function buscar($terminoBusqueda)
             $nombre = $fila->nombre;
             $apellidoPaterno = $fila->ape_pat;
             $apellidoMaterno = $fila->ape_mat;
-            $nombreNormal = $this->normaliza($nombre);
-            $apellidoPatNormal = $this->normaliza($apellidoPaterno);
-            $apellidoMatNormal = $this->normaliza($apellidoMaterno);
+            $nombreNormal = normaliza($nombre);
+            $apellidoPatNormal = normaliza($apellidoPaterno);
+            $apellidoMatNormal = normaliza($apellidoMaterno);
             $indice = $nombreNormal . " " . $apellidoPatNormal . " " . $apellidoMatNormal;
             $correo = $fila->correo;
             $telefono = $fila->telefono;
@@ -302,16 +302,6 @@ public function buscar($terminoBusqueda)
         if($profesional != null)
             $respuesta = true;
         return $respuesta;
-    }
-
-    public function normaliza ($cadena)
-    {
-        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-        $cadena = utf8_decode($cadena);
-        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-        $cadena = strtolower($cadena);
-        return utf8_encode($cadena);
     }
 
     public function proyectosDeprofesional($profesional)

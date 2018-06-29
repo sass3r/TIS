@@ -97,7 +97,7 @@ class ControllerRenunciaTribunal extends Controller
 
     // public function buscarProfesional($terminoBusqueda)
     // {
-    //     $terminoBusqueda = $this->normaliza($terminoBusqueda);
+    //     $terminoBusqueda = normaliza($terminoBusqueda);
     //     $primerTermino = $terminoBusqueda.'%';
     //     $segundoTermino = '%'.$terminoBusqueda.'%';
     //     $tercerTermino = '%'.$terminoBusqueda;
@@ -118,7 +118,7 @@ class ControllerRenunciaTribunal extends Controller
     public function buscarProfesional($nombreProfesional, $pagina){
         $proyectos = Array();
         $proyecto = array("titulo"=>"profesinal","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda");
-        $nombreProfesional = $this->normaliza($nombreProfesional);
+        $nombreProfesional = normaliza($nombreProfesional);
         $profesional = Profesional::where('indice',$nombreProfesional)->where('estado',true)->get()->last();
         if($profesional != null){
             $idProfesional = $profesional->id;

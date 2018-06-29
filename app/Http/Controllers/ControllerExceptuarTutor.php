@@ -22,7 +22,7 @@ class ControllerExceptuarTutor extends Controller
        {
          Log::info("Tutor: " . $tutor->nombre . $tutor->apellido_paterno . $tutor->apellido_materno);
          $nombre = trim($tutor->nombre);
-         $nombre = $this->normaliza($nombre);
+         $nombre = normaliza($nombre);
          $nombres = $this->splitCadena($nombre);
          $tutorPrimerNombre = $nombres[0];
          $tutorSegundoNombre = "";
@@ -30,11 +30,11 @@ class ControllerExceptuarTutor extends Controller
          if($numeroNomTutor>1)
            $tutorSegundoNombre = $nombres[1];
          $apellidoPaterno = trim($tutor->apellido_paterno);
-         $apellidoPaterno = $this->normaliza($apellidoPaterno);
+         $apellidoPaterno = normaliza($apellidoPaterno);
          $apellidoPaterno = $this->quitarEspacioPunto($apellidoPaterno);
 
          $apellidoMaterno = trim($tutor->apellido_materno);
-         $apellidoMaterno = $this->normaliza($apellidoMaterno);
+         $apellidoMaterno = normaliza($apellidoMaterno);
          $apellidoMaterno = $this->quitarEspacioPunto($apellidoMaterno);
          $profEncontrado = false;
          $profesionalEncontrado = null;
@@ -49,7 +49,7 @@ class ControllerExceptuarTutor extends Controller
            $encontrado = $profesionalesEncontrados[$contador];
            Log::info("Profesional: " . $encontrado->nombre . $encontrado->apellido_paterno . $encontrado->apellido_materno);
            $profNombre = trim($encontrado->nombre);
-           $profNombre = $this->normaliza($profNombre);
+           $profNombre = normaliza($profNombre);
            $profNombres = $this->splitCadena($profNombre);
            $profPrimerNombre = $profNombres[0];
            $profSegundoNombre = "";
@@ -144,7 +144,7 @@ class ControllerExceptuarTutor extends Controller
                        }
                        else
                        {
-                         $nombreNuevo = $this->normaliza($tutorPrimerNombre . $tutorSegundoNombre);
+                         $nombreNuevo = normaliza($tutorPrimerNombre . $tutorSegundoNombre);
                          if($nombreNuevo == $profPrimerNombre)
                          {
                              $profEncontrado = true;

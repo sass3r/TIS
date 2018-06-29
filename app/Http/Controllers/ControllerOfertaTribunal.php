@@ -159,7 +159,7 @@ class ControllerOfertaTribunal extends Controller
 
     public function verificarRenunciante($nombreProf,$idProy){
         $response = Array();
-        $indiceProf = $this->normaliza($nombreProf);
+        $indiceProf = normaliza($nombreProf);
         $idProfesional = Profesional::where('indice',$indiceProf)->get(['id'])->toArray();
         $renuncia = AsignaTribunal::whereIn('profesional_id',$idProfesional)->where('proyecto_id',$idProy)->get(['renuncia'])->toArray();
         //dd($renuncia[0]["renuncia"]);

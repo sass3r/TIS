@@ -151,7 +151,7 @@ class ControllerAsignacionTribunal extends Controller
 
     public function buscarProfesional($nombreProfesional, $pagina){
         $proyectos = Array();
-        $nombreProfesional = $this->normaliza($nombreProfesional);
+        $nombreProfesional = normaliza($nombreProfesional);
         $profesional = Profesional::where('indice',$nombreProfesional)->get()->last();
         if($profesional != null){
           // dd($profesional->id);
@@ -210,7 +210,7 @@ class ControllerAsignacionTribunal extends Controller
 
     public function buscar($terminoBusqueda,$pagina)
     {
-        $terminoBusqueda = $this->normaliza($terminoBusqueda);
+        $terminoBusqueda = normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;

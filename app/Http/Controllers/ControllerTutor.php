@@ -21,9 +21,9 @@ class ControllerTutor extends Controller
             $apellidoPaterno = $fila->ape_pat;
             $apellidoMaterno = $fila->ape_mat;
             $codigoTitulo = $fila->cod_tit;
-            $nombreNormal = $this->normaliza($nombre);
-            $apellidoPatNormal = $this->normaliza($apellidoPaterno);
-            $apellidoMatNormal = $this->normaliza($apellidoMaterno);
+            $nombreNormal = normaliza($nombre);
+            $apellidoPatNormal = normaliza($apellidoPaterno);
+            $apellidoMatNormal = normaliza($apellidoMaterno);
             $indice = $nombreNormal . " " . $apellidoPatNormal . " " . $apellidoMatNormal;
             if(!$this->existeTutor($codigo))
             {

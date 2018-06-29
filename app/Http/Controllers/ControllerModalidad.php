@@ -17,8 +17,8 @@ class ControllerModalidad extends Controller
     {   $modalidad = new Modalidad;
         $existe = existe($modalidad);
         if($existe == NULL){
-            $modalidad->nombre = $now->nombre;
-            $nodalidad->descripcion= $row->descripcion;
+            $modalidad->nombre = $row->nombre;
+            $modalidad->descripcion= $row->descripcion;
             save();
         }
         else{
@@ -58,12 +58,12 @@ class ControllerModalidad extends Controller
             $perfil = $excel;
             $this->proyecto = $this->migrar($excel);
         });
-        return $proyecto;
+        //return $proyecto;
     }
     public function migrar($excel)
     {
       $mensaje = "no se a podido leer el archivo Excel";
-      foreach ($excel => $value)
+      foreach ($excel as $value)
       {
         if($value->nombre != NULL)
         {
@@ -76,7 +76,7 @@ class ControllerModalidad extends Controller
             $mensaje = "modalidad se inserto con exito";
           }
           else{
-            $mensaje = "la modalidad ya existe"
+            $mensaje = "la modalidad ya existe";
           }
         }
       }

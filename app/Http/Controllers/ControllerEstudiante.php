@@ -86,9 +86,9 @@ class ControllerEstudiante extends Controller
        $nombre = $excel->nombre;
        $apellidoPaterno = $excel->ape_pat;
        $apellidoMaterno = $excel->ape_mat;
-       $nombreNormalizado = $this->normaliza($nombre);
-       $apellidoPatNormalizado = $this->normaliza($apellidoPaterno);
-       $apellidoMatNormalizado = $this->normaliza($apellidoMaterno);
+       $nombreNormalizado = normaliza($nombre);
+       $apellidoPatNormalizado = normaliza($apellidoPaterno);
+       $apellidoMatNormalizado = normaliza($apellidoMaterno);
        $indice = $nombreNormalizado . " " . $apellidoPatNormalizado . " " . $apellidoMatNormalizado;
        $estudiante = new Estudiante;
        $estudiante->nombre = $excel->nombre;
