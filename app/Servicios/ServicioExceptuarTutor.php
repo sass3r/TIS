@@ -16,7 +16,6 @@ class ServicioExceptuarTutor
 {
     public function relacionarProfesionalTutor()
     {
-        $profesionales = Profesional::all();
         $tutores = Tutor::all();
         foreach($tutores as $tutor)
         {
@@ -39,8 +38,6 @@ class ServicioExceptuarTutor
             $profEncontrado = false;
             $profesionalEncontrado = null;
             $contador = 0;
-
-            //$profesionalesEncontrados = Profesional::where('indice','like',$primerNombre.'%')->where('indice','like','%'.$apellidoPaterno.'%')->get();
             $profesionalesEncontrados = Profesional::where('indice','like','%'. $apellidoPaterno . ' ' . $apellidoMaterno)->orWhere('indice','like','%'. $apellidoPaterno . ' ' . $apellidoMaterno .'%')->get();
             $numeroProfesionalesEncontrados = count($profesionalesEncontrados);
             Log::info("Profesionales encontrados " . $numeroProfesionalesEncontrados);
@@ -56,7 +53,6 @@ class ServicioExceptuarTutor
                 $numeroNomProf = count($profNombres);
                 if($numeroNomProf>1)
                     $profSegundoNombre = $profNombres[1];
-                //$profesionalEncontrado = $encontrado;
                 if(count($profesionalesEncontrados)!=0)
                 {
                     if($numeroNomTutor == $numeroNomProf)
@@ -170,7 +166,12 @@ class ServicioExceptuarTutor
         }
     }
 
-    public function verificarRegistroExistente($idTutor,$idProf)
+    /**
+     * @param $idTutor
+     * @param $idProf
+     * @return bool
+     */
+    public function verificarRegistroExistente($idTutor, $idProf)
     {
         $respuesta = false;
         $registroEncontrado = ExceptuarTutor::where('tutor_id',$idTutor)->where('profesional_id',$idProf)->get()->first();
@@ -182,20 +183,13 @@ class ServicioExceptuarTutor
 
     }
 
-    public function normaliza($cadena)
-    {
-        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-        $cadena = utf8_decode($cadena);
-        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-        $cadena = strtolower($cadena);
-        return utf8_encode($cadena);
-    }
-
+    /**
+     * @param $cadena
+     * @return array
+     */
     public function splitCadena($cadena)
     {
         $nombres = explode(" ",$cadena);
-        Log::info('Tamanio nombres' . count($nombres));
         $primerNombre = $nombres[0];
         $primerNombre = $this->quitarEspacioPunto($primerNombre);
         $nombres[0] = $primerNombre;
@@ -208,6 +202,10 @@ class ServicioExceptuarTutor
         return $nombres;
     }
 
+    /**
+     * @param $cadena
+     * @return bool|string
+     */
     public function quitarEspacioPunto($cadena)
     {
         $cadena = trim($cadena);
@@ -219,9 +217,16 @@ class ServicioExceptuarTutor
         return $cadena;
     }
 
-    public function char_at($cadena,$pos)
+    /**
+     * @param $cadena
+     * @param $pos
+     * @return mixed
+     */
+    public function char_at($cadena, $pos)
     {
+        $res = null;
         if(strlen($cadena)>0)
-            return $cadena{$pos};
+            $res = $cadena{$pos};
+        return $res;
     }
 }

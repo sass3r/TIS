@@ -1,31 +1,28 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: FAMILY
- * Date: 28/6/2018
- * Time: 19:01
- */
+
 namespace App\Servicios;
 
 use Maatwebsite\Excel\Collections\CellCollection;
-use Maatwebsite\Excel\Collections\RowCollection;
 use App\ProyectoTutor;
-use Log;
 
 class ServicioProyectoTutor
 {
+    /**
+     * @param $excel
+     */
     public function procesarProyectoTutor($excel)
     {
-        // dd($excel);
         $validacionExcelProyectoTutor = $this->validarExcelProyectoTutor($excel);
-        // dd($validacionExcelProyectoTutor);
         if($validacionExcelProyectoTutor)
         {
             $this->migrar($excel);
         }
-        //return $mensaje;
     }
 
+    /**
+     * @param $hojaExcel
+     * @return bool
+     */
     private function validarExcelProyectoTutor($hojaExcel)
     {
         $respuesta = false;
@@ -35,15 +32,10 @@ class ServicioProyectoTutor
         {
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
-            Log::info("array size: ".$arraySize);
             if($arraySize >= 1)
             {
                 $columnas = array_keys($arrayFila);
-                // dd($columnas);
                 $columna01 = ($columnas['0'] == "cod_tes" && $columnas['1'] == "cod_res") ? true : false;
-                //$columna2 = ($columnas['2'] == "cod_tip_res") ? true : false;
-                // $res = ($columna01 && $columna2) ? true : false;
-                // if($res){
                 if($columna01)
                 {
                     $respuesta = true;
@@ -53,11 +45,16 @@ class ServicioProyectoTutor
         return $respuesta;
     }
 
+    /**
+     * @param $excel
+     */
     public function migrar($excel)
     {
-        $repetidos = array();
-        foreach ($excel as $lista)
+        $mientras = true;
+        $cont = 0;
+        while($mientras && $cont < count($excel))
         {
+            $lista = $excel[$cont];
             if($lista->cod_tes != NULL)
             {
                 $existe = $this->existe($lista);
@@ -65,14 +62,17 @@ class ServicioProyectoTutor
                 {
                     $this->insertarTutorProyecto($lista);
                 }
-
             }
             else{
-                break;
+                $mientras = false;
             }
+            $cont++;
         }
     }
 
+    /**
+     * @param $lista
+     */
     public function insertarTutorProyecto($lista){
         $tutorProyecto = new ProyectoTutor;
         $tutorProyecto->proyecto_id = $lista->cod_tes;
@@ -80,6 +80,10 @@ class ServicioProyectoTutor
         $tutorProyecto->save();
     }
 
+    /**
+     * @param $lista
+     * @return bool
+     */
     public function existe($lista){
         $respuesta = false;
         $existe = ProyectoTutor::where("proyecto_id",$lista->cod_tes)

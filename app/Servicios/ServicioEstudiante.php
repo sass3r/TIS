@@ -1,22 +1,17 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: FAMILY
- * Date: 28/6/2018
- * Time: 18:15
- */
 
 namespace App\Servicios;
 use Maatwebsite\Excel\Collections\CellCollection;
-use Maatwebsite\Excel\Collections\RowCollection;
 use App\Estudiante;
 use Log;
 
 class ServicioEstudiante
 {
+    /**
+     * @param $excel
+     */
     public function procesarEstudiante($excel)
     {
-        Log::info("Procesando Servicio Estudiante");
         $validacionExcelEstudiante = $this->validarExcelEstudiante($excel);
         if($validacionExcelEstudiante)
         {
@@ -24,6 +19,10 @@ class ServicioEstudiante
         }
     }
 
+    /**
+     * @param $hojaExcel
+     * @return bool
+     */
     private function validarExcelEstudiante($hojaExcel)
     {
         $respuesta = false;
@@ -33,11 +32,9 @@ class ServicioEstudiante
         {
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
-            Log::info("array size: ".$arraySize);
             if($arraySize >= 1)
             {
                 $columnas = array_keys($arrayFila);
-                // dd($columnas);
                 $columna01 = ($columnas['0'] == "codigo" && $columnas['1'] == "codigo_sis") ? true : false;
                 $columna23 = ($columnas['2'] == "nombre" && $columnas['3'] =="ape_pat") ? true : false;
                 $columna45 =($columnas['4'] == "ape_mat" && $columnas['5']=="telefono") ? true : false;
@@ -53,12 +50,16 @@ class ServicioEstudiante
         return $respuesta;
     }
 
+    /**
+     * @param $excel
+     */
     public function migrar($excel)
     {
-
-        $repetidos = array();
-        foreach ($excel as $lista)
+        $mientras = true;
+        $cont = 0;
+        while($mientras && $cont < count($excel))
         {
+            $lista = $excel[$cont];
             if($lista->codigo != NULL)
             {
                 $existe = $this->existe($lista);
@@ -68,12 +69,17 @@ class ServicioEstudiante
                 }
 
             }
-            else{
-                break;
+            else
+            {
+                $mientras = false;
             }
+            $cont++;
         }
     }
 
+    /**
+     * @param $excel
+     */
     public function insertarEstudiante($excel)
     {
         $nombre = $excel->nombre;
@@ -98,8 +104,13 @@ class ServicioEstudiante
         $estudiante->indice = $indice;
         $estudiante->save();
     }
-    //codigo	codigo_sis	nombre	ape_pat	ape_mat	telefono	direccion	correo	ci	dir_foto	cod_cue
-    public function existe($estudiante){
+
+    /**
+     * @param $estudiante
+     * @return bool
+     */
+    public function existe($estudiante)
+    {
         $existe = false;
         $verifica = Estudiante::where('nombre',$estudiante->nombre)
             ->where('id',$estudiante->codigo)->get()->last();
@@ -107,15 +118,5 @@ class ServicioEstudiante
             $existe = true;
         }
         return $existe;
-    }
-
-    public function normaliza($cadena)
-    {
-        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-        $cadena = utf8_decode($cadena);
-        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-        $cadena = strtolower($cadena);
-        return utf8_encode($cadena);
     }
 }

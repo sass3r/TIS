@@ -6,50 +6,49 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
 use Maatwebsite\Excel\Collections\CellCollection;
-use Maatwebsite\Excel\Collections\RowCollection;
 use Maatwebsite\Excel\Collections\SheetCollection;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
-use App\Http\Controllers\ControllerTitulo;
-use App\Http\Controllers\ControllerTutor;
 use App\Profesional;
 use App\Titulo;
-use App\PerfilProyecto;
-use App\AsignaTribunal;
-use Log;
 
 class ControllerProfesional extends Controller
 {
+    /**
+     * @return mixed
+     */
     public function obtenerProfesionales()
     {
         $profesionales = Profesional::all();
         return Response::json($profesionales,200);
     }
 
-/******************************************************************/
-    public function registrar(Request $requiere){
+    /**
+     * @param Request $requiere
+     * @return mixed
+     */
+    public function registrar(Request $requiere)
+    {
         $mensaje = Array();
         $nombre = $requiere->nomProf." ".$requiere->apellido_paterno." ".$requiere->apellido_materno;
         $normalice = normaliza($nombre);
         $profesional = Profesional::where('indice',$normalice)->get()->toArray();
-        // dd($profesional);
-        if($profesional == []){
-            //$mensaje = array("titulo"=>"mensaje","mensaje"=>"El profesional no esta registrado");
+        if($profesional == [])
+        {
             $mensaje = $this->registracion($requiere);
         }
-        else{
+        else
+        {
           $mensaje = array("titulo"=>"mensaje","mensaje"=>"El profesional ya esta registrado en el sistema");
         }
         return Response::json($mensaje,200);
     }
-/*******************************************************************/
-public function registracion(Request $request)
-{
-    // dd($request->grado_academico);
-    //$codigo_sis = $request->nomProf;
-    //problema al resivir este campo titulo llega null
 
+    /**
+     * @param Request $request
+     * @return array
+     */
+    public function registracion(Request $request)
+{
     $titulo = $this->gradoAcademico($request);
     $profesional= new Profesional;
     $profesional->id = $this->maximo();
@@ -79,35 +78,47 @@ public function registracion(Request $request)
     $profesional->email = $email;
     $profesional->fotografia = $fotografia;
     $profesional->estado = $estado;
-
     $profesional->save();
     //$titulo->profesional_id = $profesional->id;
     //$titulo->grado_academico = $grado_academico;
     //$titulo->save();
     return array("titulo"=>"Exito","mensaje"=>"Profesional registrado ");
 }
-private function maximo(){
+
+    /**
+     * @return int
+     */
+    private function maximo()
+{
     $profesionaId = Profesional::get(['id'])->toArray();
     $idMasUno = (collect($profesionaId)->max());
     $resultado = $idMasUno['id'] +1;
-    // dd($resultado);
     return $resultado;
 }
-private function gradoAcademico(Request $request){
+
+    /**
+     * @param Request $request
+     * @return mixed
+     */
+    private function gradoAcademico(Request $request)
+{
    $gradoAcademico = Titulo::where('nombre',$request->grado_academico)->get(['id'])->last();
-   // dd($gradoAcademico);
    return $gradoAcademico->id;
 }
 
-/******************************************************************/
-public function buscar($terminoBusqueda)
+    /**
+     * @param $terminoBusqueda
+     * @return mixed
+     */
+    public function buscar($terminoBusqueda)
     {
         $terminoBusqueda = normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;
         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-        $profesionalesEncontrados = Profesional::where(function($consulta) use ($terminosClave) {
+        $profesionalesEncontrados = Profesional::where(function($consulta) use ($terminosClave)
+        {
             foreach($terminosClave as $terminoClave)
             {
                 $consulta->orWhere('indice','like',$terminoClave);
@@ -116,7 +127,11 @@ public function buscar($terminoBusqueda)
         $profesionalesPaginados = $profesionalesEncontrados->paginate(10);
         return Response::json($profesionalesPaginados,200);
     }
-/******************************************************************/
+
+    /**
+     * @param Request $solicitud
+     * @return mixed
+     */
     public function importarExcel(Request $solicitud)
     {
 		$mensaje = Array();
@@ -125,11 +140,9 @@ public function buscar($terminoBusqueda)
 			$archivo = $solicitud->file('excel');
 			if($archivo->isValid())
 			{
-				Log::info("archivo valido: " .$archivo);
 				$validacionTipoArchivo = $this->validarTipoArchivo($archivo);
 				if($validacionTipoArchivo)
 				{
-					Log::info("Archivo correcto: ".$validacionTipoArchivo);
 					$archivoExcel = $solicitud->excel;
 					\Excel::load($archivoExcel,function($lector) use (&$mensaje)
 					{
@@ -148,14 +161,12 @@ public function buscar($terminoBusqueda)
                         }
                         else
                         {
-                            Log::info("Archivo incorrecto");
                             $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                         }
 					});
 				}
 				else
 				{
-					Log::info("Archivo incorrecto");
                     $mensaje = array("titulo"=>"Error","mensaje"=>"El formato del archivo enviado debe ser Excel");
 				}
 
@@ -170,6 +181,10 @@ public function buscar($terminoBusqueda)
 		return Response::json($mensaje,200);
     }
 
+    /**
+     * @param $excel
+     * @return bool
+     */
     private function validarExcel($excel)
     {
       $res = false;
@@ -194,6 +209,10 @@ public function buscar($terminoBusqueda)
       return $res;
     }
 
+    /**
+     * @param $hojaExcel
+     * @return bool
+     */
     private function validarExcelProfesional($hojaExcel)
     {
         $respuesta = false;
@@ -203,7 +222,6 @@ public function buscar($terminoBusqueda)
         {
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
-            Log::info("array size: ".$arraySize);
             if($arraySize >= 13)
             {
                 $columnas = array_keys($arrayFila);
@@ -227,6 +245,10 @@ public function buscar($terminoBusqueda)
         return $respuesta;
     }
 
+    /**
+     * @param $archivo
+     * @return bool
+     */
     private function validarTipoArchivo($archivo)
     {
         $respuesta = false;
@@ -236,9 +258,12 @@ public function buscar($terminoBusqueda)
         return $respuesta;
     }
 
-    public function procesarDatosExcel($hojaExcel,&$mensaje)
+    /**
+     * @param $hojaExcel
+     * @param $mensaje
+     */
+    public function procesarDatosExcel($hojaExcel, &$mensaje)
     {
-		Log::info("Iniciando importacion profesionales");
         $repetidos = Array();
         foreach($hojaExcel as $fila)
         {
@@ -279,13 +304,15 @@ public function buscar($terminoBusqueda)
             {
                 $repetido = "profesional existente indice: " .$indice;
                 array_push($repetidos,array("repetido"=>$repetido));
-                Log::info($repetido);
-
             }
         }
 		$mensaje = array("titulo"=>"Correcto","mensaje"=>"Proceso Completado","repetidos"=>$repetidos);
     }
 
+    /**
+     * @param $indice
+     * @return bool
+     */
     private function existeIndiceProfesional($indice)
     {
         $respuesta = false;
@@ -295,6 +322,10 @@ public function buscar($terminoBusqueda)
         return $respuesta;
     }
 
+    /**
+     * @param $codigo
+     * @return bool
+     */
     private function existeIdProfesional($codigo)
     {
         $respuesta = false;
@@ -303,24 +334,4 @@ public function buscar($terminoBusqueda)
             $respuesta = true;
         return $respuesta;
     }
-
-    public function proyectosDeprofesional($profesional)
-    {
-      $mensaje = Array();
-      //solucionar problema entidad no coresponde a lo que quieres
-      $idProyectos = AsignaTribunal::where('profesional_id',$profesional)->get()->toArray();
-      //$idProyectos = [1,2,3];
-      if($idProyectos == [])
-      {
-        $mensaje = array("mensaje"=>'el profesional no tiene proyectos asignados');
-      }
-      else{
-        $proyectos = PerfilProyecto::whereIn('id',$idProyectos)
-        ->where('estado',false)->get();
-        dd($proyectos);
-      }
-      //return view('noEcho',compact($proyectos,$otrasVariables);
-      //return $proyectos;
-    }
-
 }

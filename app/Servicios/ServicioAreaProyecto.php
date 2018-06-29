@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: FAMILY
- * Date: 28/6/2018
- * Time: 18:58
- */
 
 namespace App\Servicios;
 use Maatwebsite\Excel\Collections\CellCollection;
@@ -15,17 +9,22 @@ use Log;
 
 class ServicioAreaProyecto
 {
+    /**
+     * @param $excel
+     */
     public function procesarAreaProyecto($excel)
     {
-        // dd($excel);
         $validacionExcelAreaProyecto = $this->validarExcelAreaProyecto($excel);
-        // dd($validacionExcelAreaProyecto);
         if($validacionExcelAreaProyecto)
         {
             $this->migrar($excel);
         }
     }
 
+    /**
+     * @param $hojaExcel
+     * @return bool
+     */
     private function validarExcelAreaProyecto($hojaExcel)
     {
         $respuesta = false;
@@ -35,7 +34,6 @@ class ServicioAreaProyecto
         {
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
-            Log::info("array size: ".$arraySize);
             if($arraySize >= 2)
             {
                 $columnas = array_keys($arrayFila);
@@ -49,34 +47,48 @@ class ServicioAreaProyecto
         return $respuesta;
     }
 
+    /**
+     * @param $excel
+     */
     public function migrar($excel)
     {
-        $repetidos = array();
-        // dd($excel);
-        foreach ($excel as $lista)
+        $mientras = true;
+        $cont = 0;
+        while($mientras && $cont < count($excel))
         {
+            $lista = $excel[$cont];
             if($lista->cod_tes != NULL)
             {
                 $existe = $this->existe($lista);
-                //dd($existe);
-                if($existe == false){
+                if($existe == false)
+                {
                     $this->insertarAreaProyecto($lista);
                 }
             }
             else{
-                break;
+                $mientras = false;
             }
+            $cont++;
         }
     }
 
-    public function insertarAreaProyecto($lista){
+    /**
+     * @param $lista
+     */
+    public function insertarAreaProyecto($lista)
+    {
         $areaProyecto = new AreaProyecto;
         $areaProyecto->proyecto_id = $lista->cod_tes;
         $areaProyecto->area_id = $lista->cod_are;
         $areaProyecto->save();
     }
 
-    public function existe($lista){
+    /**
+     * @param $lista
+     * @return bool
+     */
+    public function existe($lista)
+    {
         $respuesta = false;
         $existe = AreaProyecto::where("proyecto_id",'=',$lista->cod_tes)
             ->where('area_id','=',$lista->cod_are)->get()->last();

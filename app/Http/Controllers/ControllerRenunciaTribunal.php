@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
-use App\Http\Controllers\Controller;
 use Illuminate\Pagination\Paginator;
 use App\AsignaTribunal;
 use App\RenunciaTribunal;
@@ -15,12 +14,17 @@ use App\Estudiante;
 use App\ProyectoTutor;
 use App\Tutor;
 use DB;
-use Log;
 
 class ControllerRenunciaTribunal extends Controller
 {
 
-    public function index( Request $request,$idProf,$idProy)
+    /**
+     * @param Request $request
+     * @param $idProf
+     * @param $idProy
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function index(Request $request, $idProf, $idProy)
     {
         $nombreProy = \DB::table('proyectos')
             ->select('titulo')
@@ -70,7 +74,7 @@ class ControllerRenunciaTribunal extends Controller
             ->select('*')
             ->whereIn('id',$uno);
         $nombreAreas = $dos->get();
-        //enlazamos todas las aras y subareas relacionadas con el proyecto
+        //enlazamos todas las areas y subareas relacionadas con el proyecto
         $tres = \DB::table('areas')
             ->select('id')
             ->whereIn('indice', $dos->select('indice')); 
@@ -95,29 +99,15 @@ class ControllerRenunciaTribunal extends Controller
 
     }
 
-    // public function buscarProfesional($terminoBusqueda)
-    // {
-    //     $terminoBusqueda = normaliza($terminoBusqueda);
-    //     $primerTermino = $terminoBusqueda.'%';
-    //     $segundoTermino = '%'.$terminoBusqueda.'%';
-    //     $tercerTermino = '%'.$terminoBusqueda;
-    //     $terminosClave = [$primerTermino,$tercerTermino];
-    //     $profesionalesEncontrados = Profesional::where(function($consulta) use ($terminosClave) {
-    //         foreach($terminosClave as $terminoClave)
-    //         {
-    //             $consulta->orWhere('indice','like',$terminoClave);
-    //         }
-    //     });
-    //     $profesionalesPaginados = $profesionalesEncontrados->paginate(10)->first();
-    //     $idProfesional = $profesionalesPaginados->id;
-    //     $proyectos = $this->renunciaProyectoProfesional($idProfesional);
-    //     return Response::json($proyectos,200);
-    // }
-    //Muestra todos los proyectos que un profesional ReflectionFunction
-    //Ordenados por fehca de creacion de forma descendente
-    public function buscarProfesional($nombreProfesional, $pagina){
+    /**
+     * @param $nombreProfesional
+     * @param $pagina
+     * @return mixed
+     */
+    public function buscarProfesional($nombreProfesional, $pagina)
+    {
         $proyectos = Array();
-        $proyecto = array("titulo"=>"profesinal","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda");
+        $proyecto = array("titulo"=>"profesional","mensaje"=> "Ningun profesional habilitado coincide con esta busquesda");
         $nombreProfesional = normaliza($nombreProfesional);
         $profesional = Profesional::where('indice',$nombreProfesional)->where('estado',true)->get()->last();
         if($profesional != null){
@@ -136,15 +126,24 @@ class ControllerRenunciaTribunal extends Controller
         return Response::json($proyectosPaginados,200);
     }
 
-    private function renunciaProyectoProfesional($profesionalId){//resive el id del tribunal o del profesional
+    /**
+     * @param $profesionalId
+     * @return mixed
+     */
+    private function renunciaProyectoProfesional($profesionalId)
+    {
         $proyectoId = AsignaTribunal::where('profesional_id',$profesionalId)
             ->where('renuncia',true)->get(['proyecto_id'])->toArray();
-        //  dd($proyectoId);
         $proyectos = PerfilProyecto::whereIn('id',$proyectoId)->orderBy('created_at', 'desc');
         return $proyectos;
     }
 
-    public function renuncia(Request $peticion){
+    /**
+     * @param Request $peticion
+     * @return array
+     */
+    public function renuncia(Request $peticion)
+    {
         $respuesta = Array();
         $idProfesional = $peticion->idProf;
         $idProyecto = $peticion->idProyecto;
@@ -156,28 +155,42 @@ class ControllerRenunciaTribunal extends Controller
         return $respuesta;
     }
 
-    public function proyectoTribunal($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyectoTribunal($idProyecto)
+    {
         $tribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['profesional_id'])->toArray();
-        //$tribunal1 = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['renuncia'])->toArray();
         $tribunal = Profesional::whereIn('id',$tribunalId)->get(['indice'])->toArray();
         return $tribunal;
     }
-    public function proyectoEstudiante($idProyecto){
+
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyectoEstudiante($idProyecto)
+    {
         $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])-> toArray();
         $estudiante = Estudiante:: whereIn('id',$estudianteId)->get()->toArray();
         return $estudiante;
     }
 
-    public function proyectoTutor($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyectoTutor($idProyecto)
+    {
         $tutorId = ProyectoTutor::where('proyecto_id',$idProyecto)->get(['tutor_id'])->toArray();
         $tutor = Tutor:: whereIn('id',$tutorId)->get()->toArray();
         return $tutor;
     }
-    //  public function verificaProyecto()
 
     /**
-     * Registra la renuncia de un proyecto recibe como parametro el id del profesional y del proyecto
-     * como tambien los campos del formulario de renucia
+     * @param Request $request
+     * @return mixed
      */
     public function registroRenuncia(Request $request)
     {
@@ -187,42 +200,59 @@ class ControllerRenunciaTribunal extends Controller
         $mensaje = Array();
         $nombreProyecto = PerfilProyecto::where('id',$proyectoId)->get(['titulo'])->first();
         $listaProyectos = PerfilProyecto::where('titulo',$nombreProyecto->titulo)->get()->toArray();
-        foreach ($listaProyectos as $proy){
+        foreach ($listaProyectos as $proy)
+        {
             $proyectoId = $proy["id"];
-            if(!$this->existeRenuncia($profesionalId,$proyectoId)){
-                Log::info("Registrando renuncia ". $forRenuncia . $profesionalId . $proyectoId);
+            if(!$this->existeRenuncia($profesionalId,$proyectoId))
+            {
                 $this->registrarRenunciaProfesional($profesionalId,$proyectoId,$forRenuncia);
                 $mensaje = array('titulo'=>'Correcto','mensaje'=>'La renuncia fue registrada');
-            }else{
+            }else
+            {
                 $mensaje = array('titulo'=>'Error','mensaje'=>'La renuncia ya fue registrada anteriormente');
             }
         }
         return Response::json($mensaje,200);
     }
 
-    public function existeRenuncia($profesionalId,$proyectoId)
+    /**
+     * @param $profesionalId
+     * @param $proyectoId
+     * @return bool
+     */
+    public function existeRenuncia($profesionalId, $proyectoId)
     {
         $renuncia = AsignaTribunal::where('profesional_id',$profesionalId)->where('proyecto_id',$proyectoId)->where('renuncia',true)->get()->last();
         return ($renuncia != null); 
     }
 
-    public function registrarRenunciaProfesional($profesionalId,$proyectoId,$forRenuncia){
+    /**
+     * @param $profesionalId
+     * @param $proyectoId
+     * @param $forRenuncia
+     */
+    public function registrarRenunciaProfesional($profesionalId, $proyectoId, $forRenuncia)
+    {
         $asingacionRenuncia = AsignaTribunal::where('profesional_id',$profesionalId)
             ->where('proyecto_id',$proyectoId)
             ->get()->last();
         $asingacionRenuncia->renuncia = true;
-        $asingacionRenuncia->save(); // actualiza el campo renuncia de asigna_tribunales
-        //Registar el formulario de renuncia e la base de datos
+        $asingacionRenuncia->save();
         $renuncia = new RenunciaTribunal;
         $mensaje = Array();
         $renuncia->descripcion = $forRenuncia;
         $renuncia->fecha_renuncia = date("D M d, Y G:i");
         $renuncia->asigna_tribunales_id = $asingacionRenuncia->id;
         $renuncia->save();
-    
     }
 
-    public function proyectoDetalles($idProyecto,$idProfesional){
+    /**
+     * @param $idProyecto
+     * @param $idProfesional
+     * @return mixed
+     */
+    public function proyectoDetalles($idProyecto, $idProfesional)
+    {
         $respuesta = Array();
         $estudiante = $this->proyectoEstudiante($idProyecto);
         $renuncia = $this->renunciaProyecto($idProyecto,$idProfesional);
@@ -230,19 +260,15 @@ class ControllerRenunciaTribunal extends Controller
         return Response::json($respuesta,200);
     }
 
-    public function renunciaProyecto($idProyecto,$idProfesional){
+    /**
+     * @param $idProyecto
+     * @param $idProfesional
+     * @return mixed
+     */
+    public function renunciaProyecto($idProyecto, $idProfesional)
+    {
         $asignaTribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->where('profesional_id',$idProfesional)->get(['id'])->toArray();
         $renuncia = RenunciaTribunal::whereIn('asigna_tribunales_id',$asignaTribunalId)->get();
         return $renuncia; 
-    }
-
-    public function normaliza($cadena)
-    {
-        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-        $cadena = utf8_decode($cadena);
-        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-        $cadena = strtolower($cadena);
-        return utf8_encode($cadena);
     }
 }

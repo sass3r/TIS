@@ -5,8 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Pagination\Paginator;
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
+
 use App\PerfilProyecto;
 use App\ProyectoTerminado;
 use App\AsignaTribunal;
@@ -17,27 +16,15 @@ use App\Estudiante;
 use App\ProyectoTutor;
 use App\Tutor;
 use DB;
-use Log;
-
 
 class ControllerCulminacionproyecto extends Controller
 {
-  //Funcion que permite el registro de un proyecto terminado
-  // public function proyectoTerminado($proyectoTerminado,&$mensaje)
-  // {
-  //   $proyecto = new PerfilProyecto;
-  //   $proyecto->id = $proyectoTerminado->id;
-  //   $proyecto->fecha_defenza = $proyectoTerminado->fecha_defenza;
-  //   $proyecto->fecha_culminacion = $proyectoTerminado->fecha_culminacion;
-  //   $proyecto->save();
-  //   $mensaje = array('titulo'=>'proyecto','mensaje'=>'registro de proyecto terminado exitoso');
-  // }
-  /*****************************************************/
-  // Funcion que verifica si el proyecto que quiero registrar como terminado
-  //ya fue registrado antes de registrarlo
-
-
-    public function index( Request $request,$idProy)
+    /**
+     * @param Request $request
+     * @param $idProy
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function index(Request $request, $idProy)
     {
         $nombreProy = \DB::table('proyectos')
             ->select('titulo')
@@ -108,7 +95,11 @@ class ControllerCulminacionproyecto extends Controller
 
     }
 
-  public function proyectoTerminado(Request $peticion)
+    /**
+     * @param Request $peticion
+     * @return mixed
+     */
+    public function proyectoTerminado(Request $peticion)
   {
     $mensaje = Array();
     $proyectoId = $peticion->idProyecto;
@@ -134,7 +125,11 @@ class ControllerCulminacionproyecto extends Controller
     return Response::json($mensaje,200);
   }
 
-  public function terminarProyecto($proyectoId,$peticion)
+    /**
+     * @param $proyectoId
+     * @param $peticion
+     */
+    public function terminarProyecto($proyectoId, $peticion)
   {
         $terminado = PerfilProyecto::find($proyectoId);
         $terminado->terminado = true;
@@ -148,24 +143,19 @@ class ControllerCulminacionproyecto extends Controller
         $proyTerminado->save(); 
   }
 
-  //por si ne necesita saber que proyectos ya fueron registrados como terminados
-  /*public function terminoProyecto(Request $peticion){
-      $fecha = $peticion->fechaDefensa;
-      $fechaRegistro = date("D M d, Y G:i");
-      $terminado = new ProyectoTerminado;
-      $terminado->fecha_defenza = fecha;
-      $terminado->fecha_culminacion = $fechaRegistro;
-      $terminado->save();
-  }*/
-
-  public function buscar($terminoBusqueda,$pagina)
+    /**
+     * @param $terminoBusqueda
+     * @param $pagina
+     * @return mixed
+     */
+    public function buscar($terminoBusqueda, $pagina)
   {
       $terminoBusqueda = normaliza($terminoBusqueda);
       $primerTermino = $terminoBusqueda.'%';
       $segundoTermino = '%'.$terminoBusqueda.'%';
       $tercerTermino = '%'.$terminoBusqueda;
       $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-      $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
+      $proyectosEncontrados = PerfilProyecto::where('terminado',false)
       ->where(function($consulta) use ($terminosClave) {
           foreach($terminosClave as $terminoClave)
           {
@@ -179,8 +169,12 @@ class ControllerCulminacionproyecto extends Controller
       return Response::json($proyectosPaginados,200);
   }
 
-/* posibles funciones para los detalles del proyecto */
-  public function proyecto($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyecto($idProyecto)
+    {
     $respuesta = Array();
     $tribunal = $this->proyectoTribunal($idProyecto);
     $estudiante = $this->proyectoEstudiante($idProyecto);
@@ -188,49 +182,64 @@ class ControllerCulminacionproyecto extends Controller
     $proyecto = PerfilProyecto::where('id',$idProyecto)->get()->toArray();
     $respuesta = array('tribunales'=>$tribunal,'estudiantes'=>$estudiante,'tutores'=>$tutor,'proyecto'=>$proyecto);
     return Response::json($respuesta,200);
-  }
+    }
 
-  public function proyectoTribunal($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyectoTribunal($idProyecto)
+  {
       $tribunalId = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['profesional_id'])->toArray();
-      //$tribunal1 = AsignaTribunal::where('proyecto_id',$idProyecto)->get(['renuncia'])->toArray();
       $tribunal = Profesional::whereIn('id',$tribunalId)->get()->toArray();
       return $tribunal;
   }
 
-  public function proyectoEstudiante($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyectoEstudiante($idProyecto)
+  {
        $estudianteId = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get(['estudiante_id'])->toArray();
        $estudiante = Estudiante::whereIn('id',$estudianteId)->get()->toArray();
        return $estudiante;
   }
 
-  public function fechaDefensa($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function fechaDefensa($idProyecto)
+  {
       $fechaDefensa = ProyectoTerminado::where('proyecto_id',$idProyecto)->get(['fecha_defenza'])->toArray();
       return $fechaDefensa; 
   }
 
-  public function proyectoTutor($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return mixed
+     */
+    public function proyectoTutor($idProyecto)
+  {
     $tutorId = ProyectoTutor::where('proyecto_id',$idProyecto)->get(['tutor_id'])->toArray();
     $tutor = Tutor::whereIn('id',$tutorId)->get()->toArray();
     return $tutor;
   }
 
-   public function normaliza($cadena){
-      $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-      $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-      $cadena = utf8_decode($cadena);
-      $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-      $cadena = strtolower($cadena);
-      return utf8_encode($cadena);
-   }
-
-    public function buscarProyectos($terminoBusqueda,$pagina)
+    /**
+     * @param $terminoBusqueda
+     * @param $pagina
+     * @return mixed
+     */
+    public function buscarProyectos($terminoBusqueda, $pagina)
     {
         $terminoBusqueda = normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;
         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-        $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
+        $proyectosEncontrados = PerfilProyecto::where('terminado',false)
         ->where(function($consulta) use ($terminosClave) {
             foreach($terminosClave as $terminoClave)
             {
@@ -257,7 +266,11 @@ class ControllerCulminacionproyecto extends Controller
         return Response::json($resultados,200);
     }
 
-  public function obtenerProyectosPendientes(){
+    /**
+     * @return mixed
+     */
+    public function obtenerProyectosPendientes()
+    {
       $proyectos = PerfilProyecto::select('id')->where('terminado',false)->get()->toArray();
       $proyectosCollect = collect();
       foreach ($proyectos as $proyecto){
@@ -267,9 +280,14 @@ class ControllerCulminacionproyecto extends Controller
           }
       }
       return Response::json($proyectosCollect,200);
-  }
+    }
 
-  public function verificarRestricciones($idProyecto){
+    /**
+     * @param $idProyecto
+     * @return bool
+     */
+    public function verificarRestricciones($idProyecto)
+  {
         $respuesta = false;
         $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
         $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();

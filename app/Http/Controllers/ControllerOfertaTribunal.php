@@ -1,17 +1,13 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Controllers\ControllerAsignacionTribunal;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
-
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
 
 use App\Profesional;
 use App\AsignaTutor;
 use App\AsignaTribunal;
-use App\Area;
 use App\PerfilProyecto;
 use App\ProyectoTutor;
 use App\ExceptuarTutor;
@@ -20,7 +16,12 @@ use App\AsignaTrinunal;
 class ControllerOfertaTribunal extends Controller
 {
 
-    public function index( Request $request,$idProy)
+    /**
+     * @param Request $request
+     * @param $idProy
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function index(Request $request, $idProy)
     {
         $nombreProy = \DB::table('proyectos')
             ->select('titulo')
@@ -34,7 +35,8 @@ class ControllerOfertaTribunal extends Controller
                         ->select('estudiante_id')
                         ->where('proyecto_id',$idProy)->first();
 
-        if($idTutor != null){
+        if($idTutor != null)
+        {
             $nombreTutor = \DB::table('tutores')
                                       ->select('nombre','apellido_paterno','apellido_materno')
                                       ->where('id',$idTutor->tutor_id)->first();
@@ -44,7 +46,8 @@ class ControllerOfertaTribunal extends Controller
             $nombreTutor = (object) array("nombre"=>"undefined","apellido_paterno"=>"undefined","apellido_materno"=>"undefined");
         }
 
-        if($idEstudiante != null){
+        if($idEstudiante != null)
+        {
            $nombreEstudiante = \DB::table('estudiantes')
                           ->select('*')
                           ->where('id',$idEstudiante->estudiante_id)->first();
@@ -66,17 +69,18 @@ class ControllerOfertaTribunal extends Controller
                 ->select('*')
                 ->whereIn('id',$uno);
       $nombreAreas = $dos->get();
-      //enlazamos todas las aras y subareas relacionadas con el proyecto
+      //enlazamos todas las areas y subareas relacionadas con el proyecto
       $tres = \DB::table('areas')
                 ->select('id')
-                ->whereIn('indice', $dos->select('indice')); 
+                ->whereIn('indice', $dos->select('indice'));
       //encontramos los id de los profesionales
       $cuatro =\DB::table('asigna_areas')
                 ->select('profesional_id')
                 ->whereIn('area_id',$tres->select('id'));
-      //obtenemos los profecionales
+      //obtenemos los profesionales
       //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
-      if($nombreProy != null){
+      if($nombreProy != null)
+      {
           $oferta = $this->exceptuarRenunciaTribunalTutor($idProy)
                     ->select('*')
                     ->whereIn('id',$cuatro)->limit(10)->get();
@@ -85,7 +89,8 @@ class ControllerOfertaTribunal extends Controller
                     ->select('*')
                     ->orderBy('apellido_paterno')->paginate(10);
       }
-        try {
+      try
+      {
         $arrayProy[] = $idProy;
         $tribunal =\DB::table('asigna_tribunales')
                   ->select('profesional_id')
@@ -94,15 +99,23 @@ class ControllerOfertaTribunal extends Controller
         /*$nombresTribunal = $this->exceptuarTutores($nombreProy->titulo)
                     ->select('*')
                     ->whereIn('id',$tribunal);*/
-		$nombresTribunal=\DB::table('profesionales')->select('*')->whereIn('id',$idTribunales)->get();
-      } catch (\Exception $e) {
+        $nombresTribunal=\DB::table('profesionales')->select('*')->whereIn('id',$idTribunales)->get();
+      }
+      catch (\Exception $e)
+      {
 
       }
-      return view('profPropuestos', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas'));
 
+      return view('profPropuestos', compact('nombreProy','nombreTutor','idProy','nombreEstudiante','nombresTribunal','nombreAreas'));
     }
 
-    public function obtenerOferta(Request $request,$idProy,$pagina){
+    /**
+     * @param Request $request
+     * @param $idProy
+     * @param $pagina
+     * @return mixed
+     */
+    public function obtenerOferta(Request $request, $idProy, $pagina){
         $nombreProy = \DB::table('proyectos')
             ->select('titulo')
             ->where('id',$idProy)->first();
@@ -117,7 +130,7 @@ class ControllerOfertaTribunal extends Controller
       $dos = \DB::table('areas')
                 ->select('*')
                 ->whereIn('id',$uno);
-      //enlazamos todas las aras y subareas relacionadas con el proyecto
+      //enlazamos todas las areas y subareas relacionadas con el proyecto
       $tres = \DB::table('areas')
                 ->select('id')
                 ->whereIn('indice', $dos->select('indice'));
@@ -125,8 +138,8 @@ class ControllerOfertaTribunal extends Controller
       $cuatro =\DB::table('asigna_areas')
                 ->select('profesional_id')
                 ->whereIn('area_id',$tres->select('id'));
-      //obtenemos los profecionales
-    //  $oferta = $this->exceptuarTutores($nombreProy->titulo);
+      //obtenemos los profesionales
+      //$oferta = $this->exceptuarTutores($nombreProy->titulo);
       $oferta = $this->exceptuarRenunciaTribunalTutor($idProy)
                 ->select('*')
                 ->whereIn('id',$cuatro)->limit(10)->get();
@@ -143,27 +156,16 @@ class ControllerOfertaTribunal extends Controller
     
     }
 
-    public function exceptuarTutores($tituloProyecto)
-    {
-      $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
-      $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
-      $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
-      if($idExceptionTutor != [] && count($idExceptionTutor) < 2){
-        $profesional = Profesional::where('id','<>',$idExceptionTutor);
-      }
-      else{
-        $profesional = Profesional::select('*');
-      }
-      return $profesional;
-    }
-
-    public function verificarRenunciante($nombreProf,$idProy){
+    /**
+     * @param $nombreProf
+     * @param $idProy
+     * @return mixed
+     */
+    public function verificarRenunciante($nombreProf, $idProy){
         $response = Array();
         $indiceProf = normaliza($nombreProf);
         $idProfesional = Profesional::where('indice',$indiceProf)->get(['id'])->toArray();
         $renuncia = AsignaTribunal::whereIn('profesional_id',$idProfesional)->where('proyecto_id',$idProy)->get(['renuncia'])->toArray();
-        //dd($renuncia[0]["renuncia"]);
-        //dd($renuncia);
         if($renuncia != []){
             if($renuncia[0]["renuncia"]== true){
                 $response = array("renunciante"=>"true");
@@ -173,7 +175,11 @@ class ControllerOfertaTribunal extends Controller
         }
         return Response::json($response,200);
     }
-    
+
+    /**
+     * @param $tituloProyecto
+     * @return mixed
+     */
     public function renunciaTribunal($tituloProyecto){
       $idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
       $idTutor = ProyectoTutor::whereIn('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
@@ -189,31 +195,30 @@ class ControllerOfertaTribunal extends Controller
       return $profesional;
     }
 
+    /**
+     * @param $idproyecto
+     * @return mixed
+     */
     public function exceptuarRenunciaTribunalTutor($idproyecto){
-      //$idproyecto = PerfilProyecto::where('titulo',$tituloProyecto)->get(['id'])->toArray();
       $idTutor = ProyectoTutor::where('proyecto_id',$idproyecto)->get(['tutor_id'])->toArray();
       $idExceptionTutor = ExceptuarTutor::whereIn('tutor_id',$idTutor)->get(['profesional_id'])->toArray();
       $idProfesionalRenuncia = AsignaTribunal::where('proyecto_id',$idproyecto)->where('renuncia',true)->get(['profesional_id'])->toArray();
       $profesional = Profesional::select('*');
       if($idExceptionTutor != []){
-          //$profesional = Profesional::where('id','<>',$idExceptionTutor);
           $profesional = Profesional::where(function($consulta) use ($idExceptionTutor) {
               foreach($idExceptionTutor as $idTutor){
                   $consulta->where('id','<>',$idTutor);
               }
-          
           });
       }
       if($idProfesionalRenuncia !=[]){
         if($idExceptionTutor != []){
-            //$profesional->where('id','<>',$idProfesionalRenuncia);
             $profesional = $profesional->where(function($consulta) use ($idProfesionalRenuncia) {
                   foreach($idProfesionalRenuncia as $idRenuncia){
                       $consulta->where('id','<>',$idRenuncia);
                   }
             });
         }else{
-            //$profesional = Profesional::where('id','<>',$idProfesionalRenuncia);
             $profesional = Profesional::where(function($consulta) use ($idProfesionalRenuncia) {
                   foreach($idProfesionalRenuncia as $idRenuncia){
                       $consulta->where('id','<>',$idRenuncia);
@@ -224,6 +229,10 @@ class ControllerOfertaTribunal extends Controller
       return $profesional;
     }
 
+    /**
+     * @param $idProfesional
+     * @return mixed
+     */
     public function obtenerDetallesProf($idProfesional){
       $cuatro =\DB::table('asigna_areas')
                 ->select('*')
@@ -239,16 +248,5 @@ class ControllerOfertaTribunal extends Controller
                   ->where('profesional_id',$idProfesional)->where('renuncia',false)->count();
       $respuesta = array("areas"=>$areasTribunal,"numeroProyectos"=>$tribunal);
       return Response::json($respuesta,200);
-
-    }
-
-    public function normaliza($cadena)
-    {
-        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-        $cadena = utf8_decode($cadena);
-        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-        $cadena = strtolower($cadena);
-        return utf8_encode($cadena);
     }
 }

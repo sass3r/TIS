@@ -69,7 +69,6 @@ class ControllerProyectoFinal extends Controller
                       $excel_proyecto = $excel['2'];
                       $excel_estudiante = $excel['3'];
                       $this->servicioEstudiante->procesarEstudiante($excel_estudiante);
-
                       $validacionExcelProyectos = $this->validarExcelProyecto($excel_proyecto);
                       if($validacionExcelProyectos)
                       {
@@ -77,7 +76,6 @@ class ControllerProyectoFinal extends Controller
                       }
                       else
                       {
-                          Log::info("Archivo no corresponde a proyectos");
                           $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                       }
                       $excelAreaProyecto = $excel['4'];
@@ -90,14 +88,12 @@ class ControllerProyectoFinal extends Controller
                   }
                   else
                   {
-                      Log::info("Archivo no corresponde a proyectos");
                       $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo no corresponde a la categoría seleccionada");
                   }
               });
             }
             else
     				{
-    					Log::info("Archivo incorrecto");
               $mensaje = array("titulo"=>"Error","mensaje"=>"El archivo enviado no corresponde al formato Excel");
     				}
           }
@@ -111,6 +107,10 @@ class ControllerProyectoFinal extends Controller
         return Response::json($mensaje);
     }
 
+    /**
+     * @param $hojaExcel
+     * @return bool
+     */
     private function validarExcelProyecto($hojaExcel)
     {
         $respuesta = false;
@@ -121,26 +121,17 @@ class ControllerProyectoFinal extends Controller
         {
             $arrayFila = json_decode(json_encode($primeraFila),true);
             $arraySize = count($arrayFila);
-            Log::info("array size: ".$arraySize);
             if($arraySize >= 14)
             {
                 $columnas = array_keys($arrayFila);
                 $columna01 = ($columnas['0'] == "codigo" && $columnas['1'] == "codigo_tesis") ? true : false;
-                //$codigo_proyecto = ($columnas['1'] == "") ? true : false;
                 $columna23 = ($columnas['2'] == "nombre" && $columnas['3'] == "descripcion") ? true : false;
-                //$descripcion = ($columnas['3'] == "") ? true : false;
                 $columna46 = ($columnas['4'] == "estado" && $columnas['6'] == "cod_ges_fec") ? true : false;
-                // $codigo_gestion_ini_proyecto = ($columnas['5'] == "") ? true : false;
                 $columna78 = ($columnas['7'] == "cod_ges_per_ini" && $columnas['8'] == "cod_ges_per_fin") ? true : false;
-                // $cod_ges_fec = ($columnas['7'] == "") ? true : false;
                 $columna910 = ($columnas['9'] == "fecha_registro" && $columnas['10'] == "cod_mod") ? true : false;
-                // $cod_mod = ($columnas['9'] == "") ? true : false;
                 $columna1112 = ($columnas['11'] == "cod_emp" && $columnas['12'] == "cod_are_emp") ? true : false;
-                // $fecha_registro = ($columnas['11'] == "") ? true : false;
                 $columna1314 = ($columnas['13'] == "objetivo_gral") ? true : false;
-                // $objetivo_general = ($columnas['13'] == "") ? true : false;
                 $res = ($columna01 && $columna23 && $columna46 && $columna78 && $columna910 && $columna1112 && $columna1314);
-                // dd($res);
                 if($res)
                 {
                   $respuesta = true;
@@ -150,6 +141,10 @@ class ControllerProyectoFinal extends Controller
         return $respuesta;
     }
 
+    /**
+     * @param $excel
+     * @return bool
+     */
     private function validarExcel($excel)
     {
       $res = false;
@@ -182,6 +177,10 @@ class ControllerProyectoFinal extends Controller
       return $res;
     }
 
+    /**
+     * @param $archivo
+     * @return bool
+     */
     private function validarTipoArchivo($archivo)
     {
       $respuesta = false;
@@ -193,7 +192,11 @@ class ControllerProyectoFinal extends Controller
       return $respuesta;
     }
 
-    public function migrar($excel,&$mensaje)
+    /**
+     * @param $excel
+     * @param $mensaje
+     */
+    public function migrar($excel, &$mensaje)
     {
           $repetidos = array();
           foreach ($excel as $lista)
@@ -216,7 +219,12 @@ class ControllerProyectoFinal extends Controller
          }
          $mensaje = array('titulo'=>"Correcto",'mensaje'=>"Proceso Completado", 'repetidos'=>$repetidos);
     }
-    public function insertarproyecto($lista){
+
+    /**
+     * @param $lista
+     */
+    public function insertarproyecto($lista)
+    {
       $proyecto = new PerfilProyecto;
       $proyecto->id = $lista->codigo;
       $proyecto->codigo_proyecto = $lista->codigo_tesis;
@@ -228,8 +236,7 @@ class ControllerProyectoFinal extends Controller
       $proyecto->terminado = false;
       $proyecto->codigo_gestion_ini_proyecto = $lista->cod_ges_per_ini;
       $proyecto->codigo_gestion_fin_proyecto = $lista->cod_ges_per_fin;
-      $proyecto->cod_ges_fec = $lista->cod_ges_fec;// codigo de la fecha
-
+      $proyecto->cod_ges_fec = $lista->cod_ges_fec;
       $proyecto->fecha_registro = $lista->fecha_registro;
       $proyecto->cod_mod = $lista->cod_mod;
       $proyecto->cod_emp = $lista->cod_emp;
@@ -239,7 +246,12 @@ class ControllerProyectoFinal extends Controller
       $proyecto->save();
     }
 
-    public function existe($lista){
+    /**
+     * @param $lista
+     * @return bool
+     */
+    public function existe($lista)
+    {
         $respuesta = false;
         $existe = PerfilProyecto::where("titulo",'=',$lista->nombre)
                                 ->where('id','=',$lista->codigo)
@@ -251,7 +263,12 @@ class ControllerProyectoFinal extends Controller
         return $respuesta;
     }
 
-    public function existeProyecto($id){
+    /**
+     * @param $id
+     * @return bool
+     */
+    public function existeProyecto($id)
+    {
         $respuesta = false;
         $existe = PerfilProyecto::where('id',$id)->get()->last();
         if($existe != NULL)
@@ -261,7 +278,12 @@ class ControllerProyectoFinal extends Controller
         return $respuesta;
     }
 
-    public function verificarRegistroExistente($idTutor,$idProf)
+    /**
+     * @param $idTutor
+     * @param $idProf
+     * @return bool
+     */
+    public function verificarRegistroExistente($idTutor, $idProf)
     {
         $respuesta = false;
         $registroEncontrado = ExceptuarTutor::where('tutor_id',$idTutor)->where('profesional_id',$idProf)->get()->first();
@@ -273,7 +295,12 @@ class ControllerProyectoFinal extends Controller
 
     }
 
-    public function mensaje($fecha,&$mensaje)
+    /**
+     * @param $fecha
+     * @param $mensaje
+     * @return array
+     */
+    public function mensaje($fecha, &$mensaje)
     {
         $rangoInicial ='';
         $rangoFinal   ='';
@@ -307,7 +334,13 @@ class ControllerProyectoFinal extends Controller
                );
         return $mensaje;
     }
-    public function mensajeProfesional($rangoInicio,$rangoFinal)
+
+    /**
+     * @param $rangoInicio
+     * @param $rangoFinal
+     * @return string
+     */
+    public function mensajeProfesional($rangoInicio, $rangoFinal)
     {
       $mensaje = "No se a modificado los Profesionales";
       $tamanio = Profesional::whereBetween('created_at',[$rangoInicio,$rangoFinal])->count();
@@ -318,7 +351,12 @@ class ControllerProyectoFinal extends Controller
       return $mensaje;
     }
 
-    public function mensajeAsignaTutor($rangoInicio,$rangoFinal)
+    /**
+     * @param $rangoInicio
+     * @param $rangoFinal
+     * @return string
+     */
+    public function mensajeAsignaTutor($rangoInicio, $rangoFinal)
     {
       $mensaje = "No se a modificado las Asignacion de Tutor";
       $tamanio = AsignaTutor::whereBetween('created_at',[$rangoInicio,$rangoFinal])->count();
@@ -329,7 +367,12 @@ class ControllerProyectoFinal extends Controller
       return $mensaje;
     }
 
-    public function mensajeCarrera($rangoInicio,$rangoFinal)
+    /**
+     * @param $rangoInicio
+     * @param $rangoFinal
+     * @return string
+     */
+    public function mensajeCarrera($rangoInicio, $rangoFinal)
     {
         $mensaje = "No se a modificado las Carreras";
         $tamanio = Carrera::whereBetween('created_at',[$rangoInicio,$rangoFinal])->count();
@@ -340,7 +383,12 @@ class ControllerProyectoFinal extends Controller
         return $mensaje;
     }
 
-    public function mensajeModalidad($rangoInicio,$rangoFinal)
+    /**
+     * @param $rangoInicio
+     * @param $rangoFinal
+     * @return string
+     */
+    public function mensajeModalidad($rangoInicio, $rangoFinal)
     {
         $mensaje = "No se a modificado ninguna Modalidad";
         $tamanio = Modalidad::whereBetween('created_at',[$rangoInicio,$rangoFinal])->count();
@@ -351,7 +399,12 @@ class ControllerProyectoFinal extends Controller
         return $mensaje;
     }
 
-    public function mensajeProyecto($rangoInicio,$rangoFinal)
+    /**
+     * @param $rangoInicio
+     * @param $rangoFinal
+     * @return string
+     */
+    public function mensajeProyecto($rangoInicio, $rangoFinal)
     {
         $mensaje = "No se a modificado ninguna Proyecto";
         $tamanio = PerfilProyecto::whereBetween('created_at',[$rangoInicio,$rangoFinal])->count();
@@ -362,7 +415,12 @@ class ControllerProyectoFinal extends Controller
         return $mensaje;
     }
 
-    public function mensajeArea($rangoInicio,$rangoFinal)
+    /**
+     * @param $rangoInicio
+     * @param $rangoFinal
+     * @return string
+     */
+    public function mensajeArea($rangoInicio, $rangoFinal)
     {
         $mensaje = "No se a modificado ninguna Area";
         $tamanio = Area::whereBetween('created_at',[$rangoInicio,$rangoFinal])->count();
@@ -373,15 +431,21 @@ class ControllerProyectoFinal extends Controller
         return $mensaje;
     }
 
-    public function buscar($terminoBusqueda,$pagina)
+    /**
+     * @param $terminoBusqueda
+     * @param $pagina
+     * @return mixed
+     */
+    public function buscar($terminoBusqueda, $pagina)
     {
         $terminoBusqueda = normaliza($terminoBusqueda);
         $primerTermino = $terminoBusqueda.'%';
         $segundoTermino = '%'.$terminoBusqueda.'%';
         $tercerTermino = '%'.$terminoBusqueda;
         $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-        $proyectosEncontrados = PerfilProyecto::where('terminado',false)// exceptua proyecto terminado
-        ->where(function($consulta) use ($terminosClave) {
+        $proyectosEncontrados = PerfilProyecto::where('terminado',false)
+        ->where(function($consulta) use ($terminosClave)
+        {
             foreach($terminosClave as $terminoClave)
             {
                 $consulta->orWhere('indice','like',$terminoClave);
@@ -389,20 +453,25 @@ class ControllerProyectoFinal extends Controller
         });
         Paginator::currentPageResolver(function() use ($pagina){
                 return $pagina;
-
         });
         $proyectosPaginados = $proyectosEncontrados->paginate(15);
         return Response::json($proyectosPaginados,200);
     }
 
-    public function buscarEstudiante($terminoBusqueda,$pagina)
+    /**
+     * @param $terminoBusqueda
+     * @param $pagina
+     * @return mixed
+     */
+    public function buscarEstudiante($terminoBusqueda, $pagina)
     {
          $terminoBusqueda = normaliza($terminoBusqueda);
          $primerTermino = $terminoBusqueda.'%';
          $segundoTermino = '%'.$terminoBusqueda.'%';
          $tercerTermino = '%'.$terminoBusqueda;
          $terminosClave = [$primerTermino,$segundoTermino,$tercerTermino];
-         $estudiantesEncontrados = Estudiante::where(function($consulta) use ($terminosClave) {
+         $estudiantesEncontrados = Estudiante::where(function($consulta) use ($terminosClave)
+         {
              foreach($terminosClave as $terminoClave)
              {
                  $consulta->orWhere('indice','like',$terminoClave);
@@ -411,11 +480,9 @@ class ControllerProyectoFinal extends Controller
          $estudiantesEncontrados = $estudiantesEncontrados->get(['id'])->toArray();
          $idProyectos = ProyectoEstudiante::whereIn('estudiante_id',$estudiantesEncontrados)->get(['proyecto_id'])->toArray();
          $proyectosEstudiante = PerfilProyecto::whereIn('id',$idProyectos)->get();
-         //dd($proyectosEstudiante);
          $proyectosValidos = collect();
          foreach ($proyectosEstudiante as $proyecto)
          {
-
             $idProyecto = $proyecto->id;
             $tutores = ProyectoTutor::where('proyecto_id',$idProyecto)->get()->toArray();
             $estudiantes = ProyectoEstudiante::where('proyecto_id',$idProyecto)->get()->toArray();

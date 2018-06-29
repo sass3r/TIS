@@ -3,17 +3,16 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
 use App\Titulo;
-use Log;
 
 class ControllerTitulo extends Controller
 {
-    public function procesarDatosExcel($hojaExcel,&$mensaje)
+    /**
+     * @param $hojaExcel
+     * @param $mensaje
+     */
+    public function procesarDatosExcel($hojaExcel, &$mensaje)
     {
-        Log::info("Iniciando importacion de titulos");
         foreach($hojaExcel as $fila)
         {
             $codigo = $fila->codigo;
@@ -26,9 +25,12 @@ class ControllerTitulo extends Controller
                 $titulo->save(); 
             } 
         }
-    
     }
 
+    /**
+     * @param $codigo
+     * @return bool
+     */
     public function existeTitulo($codigo)
     {
         $respuesta = false;

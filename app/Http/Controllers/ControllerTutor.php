@@ -3,17 +3,16 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
 use App\Tutor;
-use Log;
 
 class ControllerTutor extends Controller
 {
-    public function procesarDatosExcel($hojaExcel,&$mensaje)
+    /**
+     * @param $hojaExcel
+     * @param $mensaje
+     */
+    public function procesarDatosExcel($hojaExcel, &$mensaje)
     {
-        Log::info("Iniciando importacion de tutores");
         foreach($hojaExcel as $fila)
         {
             $codigo = $fila->codigo;
@@ -37,9 +36,12 @@ class ControllerTutor extends Controller
                 $tutor->save(); 
             } 
         }
-    
     }
 
+    /**
+     * @param $codigo
+     * @return bool
+     */
     public function existeTutor($codigo)
     {
         $respuesta = false;
@@ -47,15 +49,6 @@ class ControllerTutor extends Controller
         if($tutor != null)
             $respuesta = true;
         return $respuesta; 
-    }
-
-    public function normaliza ($cadena){
-        $originales = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿŔŕ';
-        $modificadas = 'aaaaaaaceeeeiiiidnoooooouuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr';
-        $cadena = utf8_decode($cadena);
-        $cadena = strtr($cadena, utf8_decode($originales), $modificadas);
-        $cadena = strtolower($cadena);
-        return utf8_encode($cadena);
     }
 }
 

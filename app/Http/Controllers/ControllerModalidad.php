@@ -6,50 +6,31 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Log;
 
 class ControllerModalidad extends Controller
 {
-    public function index()
-    {
-    }
-
+    /**
+     * @param $row
+     */
     public function create($row)
     {   $modalidad = new Modalidad;
         $existe = existe($modalidad);
-        if($existe == NULL){
+        if($existe == NULL)
+        {
             $modalidad->nombre = $row->nombre;
             $modalidad->descripcion= $row->descripcion;
             save();
         }
-        else{
+        else
+        {
           Log::info("La Modalidad".$existe."Ya existe");
         }
     }
 
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show($id)
-    {
-        //
-    }
-
-    public function edit($id)
-    {
-        //
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
-    }
+    /**
+     * @param Request $request
+     */
     public function importarModalidad(Request $request)
     {
         \Excel::load($request->excel,function($reader)
@@ -58,8 +39,12 @@ class ControllerModalidad extends Controller
             $perfil = $excel;
             $this->proyecto = $this->migrar($excel);
         });
-        //return $proyecto;
     }
+
+    /**
+     * @param $excel
+     * @return string
+     */
     public function migrar($excel)
     {
       $mensaje = "no se a podido leer el archivo Excel";

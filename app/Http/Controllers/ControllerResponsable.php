@@ -3,19 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-use App\Http\Requests;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Response;
 use App\Responsable;
 
 class ControllerResponsable extends Controller
 {
     /**
-     * Registra un nuevo responsable en la base de datos
-     * 
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Support\Facades\Response
+     * @param Request $request
+     * @return mixed
      */
     public function registrarResponsable(Request $request)
     {
@@ -38,12 +33,11 @@ class ControllerResponsable extends Controller
     }
 
     /**
-     * Verifica si el responsable no existe en la base de datos
-     * 
-     * @param  String,String
-     * @return Boolean
+     * @param $nombreCompleto
+     * @param $correo
+     * @return bool
      */
-    public function existeResponsable($nombreCompleto,$correo)
+    public function existeResponsable($nombreCompleto, $correo)
     {
         $existe = Responsable::where('nombre_completo',$nombreCompleto)->where('correo',$correo)->get()->first();
         return ($existe != null);
