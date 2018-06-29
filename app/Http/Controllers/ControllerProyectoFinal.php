@@ -27,7 +27,7 @@ use DB;
 use Log;
 use Response;
 
-class ControllerProyectoFinal extends ServicioEstudiante
+class ControllerProyectoFinal extends Controller
 {
     protected $servicioEstudiante;
     protected $servicioAreaProyecto;
