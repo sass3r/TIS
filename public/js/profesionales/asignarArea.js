@@ -97,36 +97,27 @@ function search(termino,modelo){
                 console.log(dataArray);
                 if(modelo == "areas")
                     procesarAreas(dataArray);
+                    llenarAutoCompleteAreas();
                 if(modelo == "profesionales")
                     procesarProfesionales(dataArray);
+                    llenarAutoCompleteProfesionales();
             }
         }
     };
     xhttp.open("GET",url,true);
     xhttp.send();
-
-    if(modelo == "areas")
-        setTimeoutAreas();
-    if(modelo == "profesionales")
-        setTimeoutProfesionales();
 }
 
-function setTimeoutAreas(){
-    setTimeout(function(){
-        console.log("Timeout");
-        console.log(modelAreas);
-        areaAutocomplete.autocomplete({
-            data: modelAreas,
-        });
-    },50);
+function llenarAutoCompleteAreas(){
+    areaAutocomplete.autocomplete({
+        data: modelAreas,
+    });
 }
 
-function setTimeoutProfesionales(){
-    setTimeout(function(){
-        profesionalAutocomplete.autocomplete({
-            data: modelProfesionales,
-        });
-    },50);
+function llenarAutoCompleteProfesionales(){
+    profesionalAutocomplete.autocomplete({
+        data: modelProfesionales,
+    });
 }
 
 function procesarAreas(areas){

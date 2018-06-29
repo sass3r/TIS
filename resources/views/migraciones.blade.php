@@ -101,5 +101,5 @@
     </div>
   </div>
 
-  <script type="text/javascript" src="{{ asset('js/migraciones/events.js') }}"></script>
+  <script type="text/javascript" src="{{ asset('js/migraciones/migraciones.js') }}"></script>
 @stop

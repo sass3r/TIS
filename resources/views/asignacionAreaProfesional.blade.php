@@ -36,11 +36,11 @@
               {{csrf_field()}}
 
               <div class="row">
-			          <div class="col s12">
+                <div class="col s12">
                   <div class="row">
                     <div class="input-field col s11">
                       <i class="material-icons prefix">search</i>
-                      <input type="text" name="profesional" id="autocomplete-profesional" onKeyDown="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
+                      <input type="text" name="profesional" id="autocomplete-profesional" onkeyup="queryProfesional()" onchange="correccionProfesional()" class="autocomplete" autocomplete="off">
                       <label for="autocomplete-profesional">Buscar profesional</label>
                        <!--<i class="material-icons">add</i>-->
                       <p class="mensaje" id="mensaje-profesional">Ingrese un nombre de profesional v&aacute;lido</p>
@@ -52,27 +52,26 @@
                     </div>
 
                   </div>
-  			        </div>
-  		        </div>
+                </div>
+              </div>
 
-		          <div class="row">
-  			        <div class="col s12">
-  			          <div class="row">
-  			            <div class="input-field col s11">
-  			              <i class="material-icons prefix">search</i>
-  			              <input type="text" name="area" id="autocomplete-area" onKeyDown="queryArea()" onchange="correccionArea()" class="autocomplete" autocomplete="off">
-  			              <label for="autocomplete-area">Buscar &aacute;rea</label>
+              <div class="row">
+                <div class="col s12">
+                  <div class="row">
+                    <div class="input-field col s11">
+                      <i class="material-icons prefix">search</i>
+                      <input type="text" name="area" id="autocomplete-area" onkeyup="queryArea()" onchange="correccionArea()" class="autocomplete" autocomplete="off">
+                      <label for="autocomplete-area">Buscar &aacute;rea</label>
                       <p class="mensaje" id="mensaje-area">Ingrese un nombre de area valida</p>
-  			              <input id="id_area" type="number" name="area_id" style="display: none;"/>
-  			            </div>
+                      <input id="id_area" type="number" name="area_id" style="display: none;"/>
+                    </div>
 
                     <div class="col s1">
                       <i class="material-icons cancel" id="verificar-area">cancel</i>
                     </div>
-  			          </div>
-
-            		</div>
-  		        </div>
+                  </div>
+                </div>
+              </div>
 
               <div class="row">
                 <div class="card-content">
@@ -88,7 +87,6 @@
                     </center>
                   </div><br><br>
                 </div>
-
               </div>
             </form>
           </div>
@@ -97,6 +95,6 @@
     </div>
   </div>
 
-  <script type="text/javascript" src="{{ asset('js/profesionales/events.js') }}"></script>
+  <script type="text/javascript" src="{{ asset('js/profesionales/asignarArea.js') }}"></script>
 
 @stop
