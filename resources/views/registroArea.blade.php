@@ -71,7 +71,7 @@
                   </div>
                 </div>
               </div>
-            <!--/form-->
+            </form>
 
               <center>
                 <div class="row">

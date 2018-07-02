@@ -136,11 +136,11 @@ function registrarTribunal(profId,proyId,profNombre){
             tribunalMax = tribunalMax+1;
         }
         else {
-            mensaje("Error","Profesional ya Asignado");
+            mensaje("Error","El profesional ya está asignado");
         }
     }
     else {
-        mensaje("Error","Tribunales máximos");
+        mensaje("Error","Alcanzó la cantidad máxima de asignaciones posibles");
     }
     //submitForm();
 }
@@ -327,14 +327,13 @@ function verificarTribunal(){
 
 function subirFormulario(){
     if (idTribunales.length < 3) {
-        mensaje("Error","minimo 3 tribunales");
+        mensaje("Error","Se requiere un mínimo de tres (3) tribunales");
     }
     else {
         let inputProf = $('#tribunalform');
         inputProf.val(idTribunales.toString());
         submitForm();
     }
-    //pasar el formulario
 }
 
 function submitForm(){
@@ -393,7 +392,7 @@ function verificarProfesionalRenunciante(cadena){
                     console.log(json);
                     if(json.renunciante){	
                         if(!mensajeMostrado){
-                            mensaje("Advertencia","El profesional: " + cadena + " renuncio al proyecto no esta habilitado para la asignacion");
+                            mensaje("Advertencia","El profesional: " + cadena + " renunció al proyecto, no está habilitado para la asignación");
                             mensajeMostrado = true;
                         }
                     }else{
@@ -415,7 +414,7 @@ function activarEspera(){
     if(plantillaCarga){
         htmlCarga = plantillaCarga.html();
     }
-    console.log(htmlCarga);
+    console.log(htmlCarga); 
     tbody.html(htmlCarga);
     cargador = $('#tableLoad')[0];
     if(cargador)
