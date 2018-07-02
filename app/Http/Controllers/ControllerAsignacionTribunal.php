@@ -86,9 +86,9 @@ class ControllerAsignacionTribunal extends Controller
         $nombreEstudiante = $estudiante->nombre . " " . $estudiante->apellido_paterno . " " . $estudiante->apellido_materno;
         $nombreResponsable = $responsable->nombre_completo;
         $nombreProyecto = $perfil->titulo;
-        Mail::send('emails.notificacionResponsable', ['nombreEstudiante' => $nombreEstudiante,'profesionales'=>$profesionales,'nombreProyecto'=>$nombreProyecto,'nombreResponsable'=>$nombreResponsable], function ($m) use ($responsable) {
+        Mail::send('emails.notificacionResponsable', ['nombreEstudiante' => $nombreEstudiante,'profesionales'=>$profesionales,'nombreProyecto'=>$nombreProyecto,'nombreResponsable'=>$nombreResponsable], function ($m) use ($responsable,$nombreEstudiante) {
             $m->from('soporte@capsulesrl.org', 'Sistema Asignador de Tribunales');
-            $m->to($responsable->correo, $responsable->nombre_completo)->subject('Asignacion de tribunal estudiante');
+            $m->to($responsable->correo, $responsable->nombre_completo)->subject('Asignacion de tribunal: ' . $nombreEstudiante);
         });
     }
 

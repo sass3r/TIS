@@ -9,11 +9,13 @@ use App\AsignaTribunal;
 use App\RenunciaTribunal;
 use App\PerfilProyecto;
 use App\Profesional;
+use App\Responsable;
 use App\ProyectoEstudiante;
 use App\Estudiante;
 use App\ProyectoTutor;
 use App\Tutor;
 use DB;
+use Mail;
 
 class ControllerRenunciaTribunal extends Controller
 {
@@ -207,12 +209,33 @@ class ControllerRenunciaTribunal extends Controller
             {
                 $this->registrarRenunciaProfesional($profesionalId,$proyectoId,$forRenuncia);
                 $mensaje = array('titulo'=>'Correcto','mensaje'=>'La renuncia fue registrada');
+                $this->enviarCorreo($proyectoId,$request);
             }else
             {
                 $mensaje = array('titulo'=>'Error','mensaje'=>'La renuncia ya fue registrada anteriormente');
             }
         }
         return Response::json($mensaje,200);
+    }
+
+    /**
+     * @param $proyectoId
+     * @param $proyecto
+     */
+    function enviarCorreo($proyectoId, $proyecto){
+        $profesionalId = $proyecto->profesional_id;
+        $responsable = Responsable::all()->last();
+        $idEstudiante = ProyectoEstudiante::where('proyecto_id',$proyectoId)->get(['estudiante_id'])->toArray();
+        $estudiante = Estudiante::where('id',$idEstudiante)->first();
+        $profesional = Profesional::where('id',$profesionalId)->get()->toArray();
+        $perfil = PerfilProyecto::where('id',$proyectoId)->first();
+        $nombreEstudiante = $estudiante->nombre . " " . $estudiante->apellido_paterno . " " . $estudiante->apellido_materno;
+        $nombreResponsable = $responsable->nombre_completo;
+        $nombreProyecto = $perfil->titulo;
+        Mail::send('emails.notificacionRenuncia', ['nombreEstudiante' => $nombreEstudiante,'profesional'=>$profesional,'nombreProyecto'=>$nombreProyecto,'nombreResponsable'=>$nombreResponsable], function ($m) use ($responsable,$nombreEstudiante) {
+            $m->from('soporte@capsulesrl.org', 'Sistema Asignador de Tribunales');
+            $m->to($responsable->correo, $responsable->nombre_completo)->subject('Asignacion de tribunal: ' . $nombreEstudiante);
+        });
     }
 
     /**
