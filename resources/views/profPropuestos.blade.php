@@ -158,12 +158,12 @@
           </div>
         </li>
 
-          <!--<li><div class="divider"></div></li><br>
+          <li><div class="divider"></div></li><br>
           <li>
             <div class="container" >
-              <h6>Proyectos sin asignaci&oacute;n:</h6>
+              <h6>Capsule</h6>
             </div>
-          </li>-->
+          </li>
       </ul>
     </div>
   </div>
