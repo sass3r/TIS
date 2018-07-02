@@ -12,7 +12,7 @@
           <div class="container"><br>
             <form method="POST" action="/password/email">
               {!! csrf_field() !!}<br>
-              <h2>Recuperar Contraseña</h2>
+              <h2>Recuperar contraseña</h2>
               <p>Por favor ingrese su correo electr&oacute;nico y le enviaremos un mensaje para restablecer su contraseña</p><br>
               @if (count($errors) > 0)
                 <ul>
