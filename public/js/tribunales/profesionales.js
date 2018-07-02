@@ -188,11 +188,12 @@ function aderirTribunal(profNombre,profId){
     let divId = document.createAttribute("id");
     let cont = document.getElementsByClassName(".tribunales")[0];
     let iconoId = "eliminar"+profId;
+    let itemId = "prof" + profId;
     iconoClass.value = "col s2 material-icons minus-circle";
     iconoIdAttr.value = iconoId;
     iconoEliminar.innerHTML = "do_not_disturb_on";
     divClass.value = "row";
-    divId.value = profId;
+    divId.value = itemId;
     div.setAttributeNode(divClass);
     div.setAttributeNode(divId);
     iconoEliminar.setAttributeNode(iconoClass);
@@ -206,7 +207,7 @@ function aderirTribunal(profNombre,profId){
     cont.appendChild(div);
     $(iconoEliminar).click(function(){
         console.log("eliminar prof id " + profId);
-        eliminarProf(profId,iconoId);
+        eliminarProf(itemId,profId);
     });
 }
 
@@ -297,13 +298,11 @@ function verificarSeleccionValida(clave){
     return res;
 }
 
-function eliminarProf(id,iconoId){
-    $('#'+id).remove();
-    //$('#'+iconoId).remove();
-    idTribunales.splice(idTribunales.indexOf(id),1);
+function eliminarProf(itemId,profId){
+    $('#'+itemId).remove();
+    idTribunales.splice(idTribunales.indexOf(profId),1);
     tribunalMax = tribunalMax - 1;
     console.log(idTribunales);
-
 }
 
 function verificarTribunal(){
