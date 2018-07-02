@@ -39,7 +39,7 @@
                   <!-- formulario nombre -->
                   <div class="row">
                     <div class="input-field col s11">
-                      <input id="firstName" name="nomProf" method="post" type="text"  pattern="[a-zA-Z]*" class="validate"  data-length="50" maxlength="50" spellcheck="true" onchange="ValidaNombre()" >
+                      <input id="firstName" name="nomProf" method="post" type="text" class="validate"  data-length="50" maxlength="50" spellcheck="true" onchange="ValidaNombre()" >
                       <label for="firstName">Nombre(s) *</label>
                       <p class="mensaje" id="mensaje-nombre">Este campo es obligatorio</p>
                       <p class="mensaje" id="s">Sólo se admiten caracteres alfabéticos</p>
@@ -51,7 +51,7 @@
                   <!-- formulario  apellidos paterno y materno  -->
                   <div class="row">
                     <div class="input-field col s5">
-                      <input id="patLastname" method="post" type="text" pattern="[a-zA-Z]*" class="validate" name="apellido_paterno" autocomplete="on" data-length="25" maxlength="25" spellcheck="true" onchange="validatePatLastName">
+                      <input id="patLastname" method="post" type="text" class="validate" name="apellido_paterno" autocomplete="on" data-length="25" maxlength="25" spellcheck="true" onchange="validatePatLastName">
                       <label for="patLastname">Apellido Paterno *</label>
                       <p class="mensaje" id="mensaje-apellido">Este campo es obligatorio</p>
                       <p class="mensaje" id="mensaje-nombre">Sólo se admiten caracteres alfabéticos</p>
@@ -62,7 +62,7 @@
 
 
                     <div class="input-field col s5">
-                        <input id="matLastname" method="post" type="text" pattern="^[a-zA-Z]*" class="validate" name="apellido_materno" data-length="25" maxlength="25" spellcheck="true" autocomplete="on" onchange="validateMonLastName()">
+                        <input id="matLastname" method="post" type="text" class="validate" name="apellido_materno" data-length="25" maxlength="25" spellcheck="true" autocomplete="on" onchange="validateMonLastName()">
                       <label for="matLastName">Apellido Materno</label>
                       <p class="mensaje" id="apellidoMaterno">Este campo es obligatorio</p>
                       <p class="mensaje" id="mensaje-nombre">Sólo se admiten caracteres alfabéticos</p>
@@ -222,10 +222,4 @@
       </div>
   </div>
   <script src="{{ asset('js/profesionales/registrar.js') }}"></script>
-  <script>
-    /*$(document).ready(function(){
-      $('select').formSelect();
-    });*/
-  </script>
-  <script src="{{ asset('js/migraciones/events.js') }}"></script>
 @stop
