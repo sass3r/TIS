@@ -4,28 +4,28 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
-   <div id="modal" class="modal">
-      <div class="modal-content">
-        <h4 id="titulo">Titulo</h4>
-        <p id="mensaje">Mensaje</p>
-      </div>
-      <div class="modal-footer">
-        <a href="" class="modal-action modal-close waves-effect btn">Aceptar</a>
-      </div>
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
     </div>
+    <div class="modal-footer">
+      <a href="" class="modal-action modal-close waves-effect btn">Aceptar</a>
+    </div>
+  </div>
 
   <div id="block-div" style="height: 50px; display: none;">
-      <div>
-        <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
-      </div>
-      <div>
-        <strong>Cargando...</strong> 
-      </div>
+    <div>
+      <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
+    </div>
+    <div>
+      <strong>Cargando...</strong> 
+    </div>
   </div>
   
   <div class="row"> 
     <div class="col l3"></div>
-    <div class="col l6 s12 m12"><br><br>
+    <div class="col l6 m11 s12"><br><br>
       <div class="card grey lighten-5">
         <div class="card-content">
           <div class="container"><br>
@@ -55,7 +55,7 @@
                     <i class="material-icons cancel" id="verificar-correo">cancel</i> 
                   </div>
                 </div><br>
-                <p>* Campos requeridos</p><br><br>
+                <p>* Todos los campos son requeridos</p><br><br>
                 
                 <div class="row">
                   <div class="col l6 m6 s6">

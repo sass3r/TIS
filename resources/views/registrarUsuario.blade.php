@@ -4,23 +4,23 @@
   <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
 @stop
 @section('content')
-   <div id="modal" class="modal">
-      <div class="modal-content">
-        <h4 id="titulo">Titulo</h4>
-        <p id="mensaje">Mensaje</p>
-      </div>
-      <div class="modal-footer">
-        <a href="#" class="modal-action modal-close waves-effect btn">Aceptar</a>
-      </div>
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h4 id="titulo">Titulo</h4>
+      <p id="mensaje">Mensaje</p>
     </div>
+    <div class="modal-footer">
+      <a href="#" class="modal-action modal-close waves-effect btn">Aceptar</a>
+    </div>
+  </div>
 
   <div id="block-div" style="height: 50px; display: none;">
-      <div>
-        <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
-      </div>
-      <div>
-        <strong>Cargando...</strong> 
-      </div>
+    <div>
+      <img src="{{asset('images/spin.png')}}" style="animation: fa-spin 1s infinite steps(12);"/>
+    </div>
+    <div>
+      <strong>Cargando...</strong> 
+    </div>
   </div>
   
   <div class="row"> 
@@ -55,12 +55,11 @@
                   </div>
                 </div>
 
-
               <div class="row">
                 <div class="input-field col l11 m11 s11">
                   <select id="option" name="rol">
                     <option value="" disabled selected><a>Seleccionar rol</a></option>
-                    <option value="usuario"><a>Usuario</a></option>
+                    <option value="usuario"><a>Usuario invitado</a></option>
                     <option value="administrador"><a>Administrador</a></option>
                   </select>
                   <p class="mensaje" id="mensaje-rol">Este campo es obligatorio</p>
@@ -77,7 +76,7 @@
                     <p class="mensaje" id="mensaje-password">Este campo es obligatorio</p>
                   </div>
                   <div class="col l1 m1 s1">
-                        <i class="material-icons cancel" id="verificar-pass">cancel</i> 
+                    <i class="material-icons cancel" id="verificar-pass">cancel</i> 
                   </div>
                 </div>
                 
@@ -97,20 +96,18 @@
                 <!--Add captcha-->
                 
                 <div class="row">
-                  
                   <div class="col l6 m6 s6">
                     <center>
                       <button class="waves-effect waves-blue btn" id="submit-usuario">Registrar</button>
                     </center>
                   </div>
-                  
                   <div class="col l6 m6 s6">
                     <center>
-                      <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a><!--cambiar a /proyectos-->
+                      <a class="waves-effect waves-blue btn" href="/gestorDatos">Cancelar</a>
                     </center>
                   </div>
-                
                 </div>
+
               </form>
             </div>
           </div>      
