@@ -1,8 +1,8 @@
 @extends('app1')
 @section('head')
-<link href="{{ asset('css/app.css') }}" rel="stylesheet">
-<link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
-<link href="{{ asset('css/autocompletado.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/validaciones.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/autocompletado.css') }}" rel="stylesheet">
 @stop
 @section('content')
 
@@ -30,7 +30,7 @@
     <div class="col l2"></div>
     <div class="col l7">
       {{csrf_field()}}<br><br>
-      <h2>Registrar Renuncia de Tribunal</h2>
+      <h2>Registrar renuncia de tribunal</h2>
 
       <div class="row">
         <div class="input-field col l11 s11 m11">
@@ -58,9 +58,7 @@
                     <th>Renuncia</th>
                   </tr>
                 </thead>
-                <!--carlos considera js/tribunales/proyectos.js para ver como se agrega el boton-->
-                <tbody id="tBody">
-                </tbody>
+                <tbody id="tBody"></tbody>
               </table>
             </div> 
 
@@ -72,10 +70,8 @@
             <div>
               <table>
                 <tr id="plantillaCarga">
-                  <td>
-                  </td>
-                  <td>
-                  </td>
+                  <td></td>
+                  <td></td>
                   <td>
                     <div id="tableLoad" style="height: 50px; display: none;">
                       <div>
@@ -90,8 +86,7 @@
             <div class="row">
               <center>
                 <div class="col l12 m12 s12">
-                  <ul class="pagination">
-                  </ul>
+                  <ul class="pagination"></ul>
                 </div>
               </center>
             </div>

@@ -187,7 +187,7 @@ function agregarNumero() {
     let asignar = document.getElementById('numero');
     let num = document.createElement('p');
     asignar.innerHTML = "";
-    num.innerText = "Numero de proyectos: "+ proyectosRenunciados;
+    num.innerText = "N&uacute;mero de proyectos: "+ proyectosRenunciados;
     asignar.appendChild(num);
 }
 
