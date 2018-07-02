@@ -22,6 +22,7 @@ use App\Profesional;
 use App\Area;
 use App\ExceptuarTutor;
 use App\ProyectoTutor;
+use asigna_areasSeeder;
 
 use DB;
 use Log;
@@ -34,6 +35,7 @@ class ControllerProyectoFinal extends Controller
     protected $servicioProyectoTutor;
     protected $servicioProyectoEstudiante;
     protected $servicioExceptuarTutor;
+    protected $seederAsignaAreas;
 
     public function __construct()
     {
@@ -42,6 +44,7 @@ class ControllerProyectoFinal extends Controller
         $this->servicioProyectoEstudiante = new ServicioProyectoEstudiante;
         $this->servicioProyectoTutor = new ServicioProyectoTutor;
         $this->servicioExceptuarTutor = new ServicioExceptuarTutor;
+        $this->seederAsignaAreas = new asigna_areasSeeder;
     }
 
     /**
@@ -85,6 +88,7 @@ class ControllerProyectoFinal extends Controller
                       $this->servicioProyectoTutor->procesarProyectoTutor($excelProyectoTutor);
                       $this->servicioProyectoEstudiante->procesarProyectoEstudiante($excelProyectoEstudiante);
                       $this->servicioExceptuarTutor->relacionarProfesionalTutor();
+                      $this->seederAsignaAreas->run();
                   }
                   else
                   {
