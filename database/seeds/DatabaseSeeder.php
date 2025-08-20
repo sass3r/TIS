@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        // $this->call('UserTableSeeder');
+        $this->call('BouncerSeeder');
         $this->call('AreaSeeder');
         $this->call('ProfesionalSeeder');
         $this->call('TituloSeeder');

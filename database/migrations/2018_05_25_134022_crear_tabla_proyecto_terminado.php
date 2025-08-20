@@ -12,7 +12,7 @@ class CrearTablaProyectoTerminado extends Migration
         //$table->text('descripcion')->nullable();
         $table->date('fecha_defenza');
         $table->date('fecha_culminacion');
-        $table->integer('proyecto_id');
+        $table->unsignedInteger('proyecto_id');
         $table->foreign('proyecto_id')->references('id')->on('proyectos');
         $table->timestamp('updated_at');
         $table->timestamp('created_at');

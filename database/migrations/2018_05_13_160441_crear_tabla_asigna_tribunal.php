@@ -9,9 +9,9 @@ class CrearTablaAsignaTribunal extends Migration
   {
     Schema::create('asigna_tribunales', function (Blueprint $table) {
         $table->increments('id');
-        $table->integer('profesional_id');
+        $table->unsignedInteger('profesional_id');
         $table->foreign('profesional_id')->references('id')->on('profesionales');
-        $table->integer('proyecto_id');
+        $table->unsignedInteger('proyecto_id');
         $table->boolean('renuncia');
         $table->foreign('proyecto_id')->references('id')->on('proyectos');
         $table->timestamp('created_at');

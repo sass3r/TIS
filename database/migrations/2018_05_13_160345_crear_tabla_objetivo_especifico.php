@@ -11,7 +11,7 @@ class CrearTablaObjetivoEspecifico extends Migration
             $table->increments('id');
             $table->string('nombre');
             $table->text('descripcion');
-            $table->integer('proyecto_id');
+            $table->unsignedInteger('proyecto_id');
             $table->foreign('proyecto_id')->references('id')->on('proyectos');
             $table->timestamp('updated_at');
             $table->timestamp('created_at');

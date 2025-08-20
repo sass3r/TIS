@@ -14,9 +14,9 @@ class CrearTablaAsignaAreas extends Migration
     {
         Schema::create('asigna_areas', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('profesional_id');
+            $table->unsignedInteger('profesional_id');
             $table->foreign('profesional_id')->references('id')->on('profesionales');
-            $table->integer('area_id');
+            $table->unsignedInteger('area_id');
             $table->foreign('area_id')->references('id')->on('areas');
             $table->timestamp('created_at');
             $table->timestamp('updated_at');

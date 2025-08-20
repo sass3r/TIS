@@ -9,10 +9,10 @@ class CrearTablaProyectoTutor extends Migration
   {
       Schema::create('asigna_tutores', function (Blueprint $table) {
           $table->increments('id');
-          $table->integer('tutor_id');
+          $table->unsignedInteger('tutor_id');
           $table->foreign('tutor_id')->references('id')->on('tutores');
 
-          $table->integer('proyecto_id');
+          $table->unsignedInteger('proyecto_id');
           $table->foreign('proyecto_id')->references('id')->on('proyectos');
           // $table->boolean('tutor');
           $table->timestamp('created_at');

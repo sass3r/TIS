@@ -12,7 +12,7 @@ class CrearTablaTutor extends Migration
             $table->string('nombre');
             $table->string('apellido_paterno');
             $table->string('apellido_materno')->nullable();
-            $table->integer('titulo_id');
+            $table->unsignedInteger('titulo_id');
             $table->foreign('titulo_id')->references('id')->on('titulos');
             $table->string('indice');
             $table->timestamp('updated_at');

@@ -33,7 +33,7 @@ class CrearTablaPerfilProyecto extends Migration
 
 
 
-        $table->integer('modalidad_id')->nullable();
+        $table->integer('modalidad_id')->unsigned()->nullable();
         $table->foreign('modalidad_id')->references('id')->on('modalidades');
 
         $table->timestamp('updated_at');

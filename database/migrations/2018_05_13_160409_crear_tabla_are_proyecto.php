@@ -9,10 +9,10 @@ class CrearTablaAreProyecto extends Migration
   {
         Schema::create('areas_proyectos',function(Blueprint $table){
           $table->increments('id');
-          $table->integer('proyecto_id');
+          $table->unsignedInteger('proyecto_id');
           $table->foreign('proyecto_id')->references('id')->on('proyectos');
 
-          $table->integer('area_id');
+          $table->unsignedInteger('area_id');
           $table->foreign('area_id')->references('id')->on('areas');
 
           $table->timestamp('updated_at');

@@ -9,9 +9,9 @@ class CrearTablaExceptuarTutor extends Migration
     {
         Schema::create('exceptuar_tutores', function (Blueprint $table){
             $table->increments('id');
-            $table->integer('profesional_id');
+            $table->unsignedInteger('profesional_id');
             $table->foreign('profesional_id')->references('id')->on('profesionales');
-            $table->integer('tutor_id');
+            $table->unsignedInteger('tutor_id');
             $table->foreign('tutor_id')->references('id')->on('tutores');
             $table->timestamp('updated_at');
             $table->timestamp('created_at');
